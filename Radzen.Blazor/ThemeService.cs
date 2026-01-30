@@ -252,6 +252,40 @@ namespace Radzen
                 SeriesC = "#f68769"
             },
             new Theme {
+                Text = "Quality Bytes",
+                Value = "qb",
+                Primary = "#2233AA",
+                Secondary = "#35a0d7",
+                Base = "#f6f7fa",
+                Selection = "#3193c6",
+                SelectionText = "#ffffff",
+                Content = "#ffffff",
+                TitleText = "#28363c",
+                ContentText = "#95a4a8",
+                ButtonRadius = "2",
+                CardRadius = "4",
+                SeriesA = "#0479cc",
+                SeriesB = "#68d5c8",
+                SeriesC = "#ff6d41"
+            },    
+                      new Theme {
+                Text = "Odysys",
+                Value = "odysys",
+                Primary = "#2233AA",
+                Secondary = "#35a0d7",
+                Base = "#f6f7fa",
+                Selection = "#3193c6",
+                SelectionText = "#ffffff",
+                Content = "#ffffff",
+                TitleText = "#28363c",
+                ContentText = "#95a4a8",
+                ButtonRadius = "2",
+                CardRadius = "4",
+                SeriesA = "#0479cc",
+                SeriesB = "#68d5c8",
+                SeriesC = "#ff6d41"
+            },          
+            new Theme {
                 Text = "Default",
                 Value = "default",
                 Primary = "#ff6d41",
@@ -487,6 +521,8 @@ namespace Radzen
             "software-dark" => true,
             "default" => true,
             "dark" => true,
+            "qb" => true,
+            "odysys" => true,
             _ => false
         };
 
