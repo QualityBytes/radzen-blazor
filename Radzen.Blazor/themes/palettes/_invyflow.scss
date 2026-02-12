@@ -1,0 +1,9 @@
+// InvyFlow Color Palette
+// ======================
+// Builds on top of QualityBytes corporate palette.
+// Override specific values here as InvyFlow branding evolves.
+
+@import 'qb';
+
+// InvyFlow-specific overrides go here (no !default – wins over _qb.scss):
+// $rz-primary: #...;

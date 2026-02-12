@@ -1,0 +1,72 @@
+// QualityBytes Corporate Color Palette
+// =====================================
+// Abgeleitet aus dem Quality Bytes Corporate Design.
+// Diese Datei definiert ausschliesslich Farben – OHNE !default,
+// damit sie in _qb-shared-tokens.scss immer gewinnen.
+//
+// Farbquellen:
+//   Blue   ← #2097C8 (Primary Blue 400 ★)
+//   Navy   ← #091F35 (Navy 600 ★)
+//   Orange ← #F79330 (Orange 400 ★)
+//   Gray   ← #76787A (Gray 500 ★)
+
+// Black & White
+$rz-white: #ffffff;
+$rz-black: #000000;
+
+// Primary (Blue)
+$rz-primary: #2097C8;          // Blue 400 ★
+
+// Secondary (Navy)
+$rz-secondary: #1A3550;        // Navy 400
+
+// Semantic Accent Colors
+$rz-info: #2BB5B8;             // Teal, distinct from primary blue
+$rz-success: #2DB553;
+$rz-warning: #F79330;          // Orange 400 ★
+$rz-danger: #E74C3C;
+
+// Base (Gray Scale)
+// Niedrige Werte: Hintergruende | Mittlere: Borders, Disabled | Hohe: Text, Icons
+$rz-base: #D5D7D9;             // Gray 200
+$rz-base-50: #ffffff;
+$rz-base-100: #F7F8F8;         // Gray 50
+$rz-base-200: #EDEEF0;         // Gray 100
+$rz-base-300: #D5D7D9;         // Gray 200
+$rz-base-400: #B0B2B5;         // Gray 300
+$rz-base-500: #8D9093;         // Gray 400
+$rz-base-600: #76787A;         // Gray 500 ★
+$rz-base-700: #5E6062;         // Gray 600
+$rz-base-800: #46484A;         // Gray 700
+$rz-base-900: #2E3032;         // Extrapolated
+$rz-base-light: #EDEEF0;       // = base-200
+$rz-base-lighter: #F7F8F8;     // = base-100
+$rz-base-dark: #76787A;        // = base-600
+$rz-base-darker: #2E3032;      // = base-900
+
+// Series Colors (Charts & Data Visualization)
+// Keine semantische Bedeutung – optimiert fuer visuelle Unterscheidbarkeit.
+$rz-series-1: #2097c8;
+$rz-series-2: #5bb5da;
+$rz-series-3: #f5a623;
+$rz-series-4: #e74c3c;
+$rz-series-5: #2db553;
+$rz-series-6: #9b59b6;
+$rz-series-7: #34495e;
+$rz-series-8: #7dc8e3;
+$rz-series-9: #175d7a;
+$rz-series-10: #a3d5e8;
+$rz-series-11: #f8c471;
+$rz-series-12: #ec7063;
+$rz-series-13: #58d68d;
+$rz-series-14: #bb8fce;
+$rz-series-15: #5d6d7e;
+$rz-series-16: #99d3e8;
+$rz-series-17: #0d4459;
+$rz-series-18: #1abc9c;
+$rz-series-19: #e67e22;
+$rz-series-20: #c0392b;
+$rz-series-21: #f39c12;
+$rz-series-22: #d35400;
+$rz-series-23: #27ae60;
+$rz-series-24: #2097c8;
