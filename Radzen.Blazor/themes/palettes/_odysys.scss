@@ -1,0 +1,76 @@
+// Odysys Corporate Color Palette  –  SKAI4 Design System
+// =========================================================
+// Abgeleitet aus dem SKAI4 Design System (Farbwelt).
+// Diese Datei definiert ausschliesslich Farben – OHNE !default,
+// damit sie in _odysys-shared-tokens.scss immer gewinnen.
+//
+// Farbquellen (Light Mode):
+//   Brand  ← HSB(183, 32, 85)  = #93D5D9  (SKAI4 Markenfarbe)
+//   Grey   ← HSB(180, 32, 33)  = #395454  (Monochrom, Teal-Stich)
+//   Red    ← HSB(0,   71, 78)  = #C73A3A  (Error / Danger)
+//   Amber  ← HSB(42,  82, 56)  = #8F6C1A  (Warning)
+//   Green  ← HSB(162, 95, 48)  = #067A58  (Success)
+//   Teal   ← HSB(202, 85, 66)  = #1974A8  (Info)
+//   Dark   ← HSB(230, 30, 10)  = #12131A  (Inverse / Secondary)
+
+// Black & White
+$rz-white: #ffffff;
+$rz-black: #000000;
+
+// Primary (Brand – SKAI4 Teal / Cyan)
+$rz-primary: #93D5D9;          // Brand HSB(183, 32, 85)
+
+// Secondary (Dark Base – Inverse / dunkle Kontexte)
+$rz-secondary: #12131A;        // grey.solid.900 HSB(230, 30, 10)
+
+// Semantic Accent Colors (System-Farben)
+$rz-info: #1974A8;             // Teal HSB(202, 85, 66) – neutrale Meldungen
+$rz-success: #067A58;          // Green HSB(162, 95, 48) – positive Meldungen
+$rz-warning: #8F6C1A;          // Amber HSB(42, 82, 56) – Warnhinweise
+$rz-danger: #C73A3A;           // Red HSB(0, 71, 78) – Fehler / Danger
+
+// Base (Monochrome Grey Scale – HSB(180, 32, 33) auf Weiss komposiert)
+// Die Werte entsprechen den Design-System-Stufen grey.25 … grey.1000,
+// jeweils als Deckfarbe auf #FFFFFF berechnet.
+$rz-base: #D7DDDD;             // ≈ 20 % Deckkraft
+$rz-base-50: #ffffff;          // Background base (light mode)
+$rz-base-100: #F7F8F8;         // grey.50  (4 % auf Weiss)
+$rz-base-200: #EBEEEE;         // grey.100 (10 % auf Weiss)
+$rz-base-300: #D7DDDD;         // interpoliert 20 %
+$rz-base-400: #C4CCCC;         // interpoliert 30 %
+$rz-base-500: #A6B2B2;         // grey.500 (45 % auf Weiss)
+$rz-base-600: #92A1A1;         // interpoliert 55 %
+$rz-base-700: #7E8F8F;         // grey.700 (65 % auf Weiss)
+$rz-base-800: #617676;         // interpoliert 80 %
+$rz-base-900: #4D6565;         // grey.1000 (90 % auf Weiss)
+$rz-base-light: #EBEEEE;       // = base-200
+$rz-base-lighter: #F7F8F8;     // = base-100
+$rz-base-dark: #7E8F8F;        // = base-700
+$rz-base-darker: #4D6565;      // = base-900
+
+// Series Colors (Charts & Data Visualization)
+// Keine semantische Bedeutung – optimiert fuer visuelle Unterscheidbarkeit.
+$rz-series-1: #2097c8;
+$rz-series-2: #5bb5da;
+$rz-series-3: #f5a623;
+$rz-series-4: #e74c3c;
+$rz-series-5: #2db553;
+$rz-series-6: #9b59b6;
+$rz-series-7: #34495e;
+$rz-series-8: #7dc8e3;
+$rz-series-9: #175d7a;
+$rz-series-10: #a3d5e8;
+$rz-series-11: #f8c471;
+$rz-series-12: #ec7063;
+$rz-series-13: #58d68d;
+$rz-series-14: #bb8fce;
+$rz-series-15: #5d6d7e;
+$rz-series-16: #99d3e8;
+$rz-series-17: #0d4459;
+$rz-series-18: #1abc9c;
+$rz-series-19: #e67e22;
+$rz-series-20: #c0392b;
+$rz-series-21: #f39c12;
+$rz-series-22: #d35400;
+$rz-series-23: #27ae60;
+$rz-series-24: #2097c8;
