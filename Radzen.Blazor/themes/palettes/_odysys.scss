@@ -30,23 +30,32 @@ $rz-warning: #8F6C1A;          // Amber HSB(42, 82, 56) – Warnhinweise
 $rz-danger: #C73A3A;           // Red HSB(0, 71, 78) – Fehler / Danger
 
 // Base (Monochrome Grey Scale – HSB(180, 32, 33) auf Weiss komposiert)
-// Die Werte entsprechen den Design-System-Stufen grey.25 … grey.1000,
-// jeweils als Deckfarbe auf #FFFFFF berechnet.
+// Gewichte aus dem SKAI4 Design System (§2.2):
+//   grey.25 (2.5 %), grey.50 (5 %), grey.100 (10 %),
+//   grey.500 (50 %), grey.700 (70 %), grey.1000 (100 %).
+// Zwischenwerte (20 %, 30 %, 60 %, 80 %) sind interpoliert.
 $rz-base: #D7DDDD;             // ≈ 20 % Deckkraft
-$rz-base-50: #ffffff;          // Background base (light mode)
-$rz-base-100: #F7F8F8;         // grey.50  (4 % auf Weiss)
+$rz-base-50: #ffffff;          // background.base (light mode)
+$rz-base-100: #F5F6F6;         // grey.50  (5 % auf Weiss)
 $rz-base-200: #EBEEEE;         // grey.100 (10 % auf Weiss)
 $rz-base-300: #D7DDDD;         // interpoliert 20 %
 $rz-base-400: #C4CCCC;         // interpoliert 30 %
-$rz-base-500: #A6B2B2;         // grey.500 (45 % auf Weiss)
-$rz-base-600: #92A1A1;         // interpoliert 55 %
-$rz-base-700: #7E8F8F;         // grey.700 (65 % auf Weiss)
+$rz-base-500: #9CAAAA;         // grey.500 (50 % auf Weiss)
+$rz-base-600: #889898;         // interpoliert 60 %
+$rz-base-700: #748787;         // grey.700 (70 % auf Weiss)
 $rz-base-800: #617676;         // interpoliert 80 %
-$rz-base-900: #4D6565;         // grey.1000 (90 % auf Weiss)
+$rz-base-900: #395454;         // grey.1000 (100 % – Vollfarbton)
 $rz-base-light: #EBEEEE;       // = base-200
-$rz-base-lighter: #F7F8F8;     // = base-100
-$rz-base-dark: #7E8F8F;        // = base-700
-$rz-base-darker: #4D6565;      // = base-900
+$rz-base-lighter: #F5F6F6;     // = base-100
+$rz-base-dark: #748787;        // = base-700
+$rz-base-darker: #395454;      // = base-900
+
+// Solide Akzentfarben (SKAI4 Design System §2.3)
+$rz-yellow: #FFC72E;             // HSB(44,82,100) – Sterne, Badge-Punkte
+
+// Hintergrund-Varianten (SKAI4 Design System §2.3)
+$rz-background-sunken: #F5F6FA;  // HSB(230,2,98)  – background.sunken
+$rz-background-overlay: #292B33; // HSB(230,20,20) – background.overlay
 
 // Series Colors (Charts & Data Visualization)
 // Keine semantische Bedeutung – optimiert fuer visuelle Unterscheidbarkeit.
