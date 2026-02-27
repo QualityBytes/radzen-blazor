@@ -1,73 +1,165 @@
-// Odysys Corporate Color Palette  –  SKAI4 Design System
+// Odysys [SKAI4] Corporate Color Palette
 // =========================================================
-// Abgeleitet aus dem SKAI4 Design System (Farbwelt).
+// Nachfolgend werden die Farbwerte für Odysys [SKAI4] definiert.
 // Diese Datei definiert ausschliesslich Farben – OHNE !default,
-// damit sie in _odysys-shared-tokens.scss immer gewinnen.
-//
-// Farbquellen (Light Mode):
-//   Brand  ← HSB(183, 32, 85)  = #93D5D9  (SKAI4 Markenfarbe)
-//   Grey   ← HSB(180, 32, 33)  = #395454  (Monochrom, Teal-Stich)
-//   Red    ← HSB(0,   71, 78)  = #C73A3A  (Error / Danger)
-//   Amber  ← HSB(42,  82, 56)  = #8F6C1A  (Warning)
-//   Green  ← HSB(162, 95, 48)  = #067A58  (Success)
-//   Teal   ← HSB(202, 85, 66)  = #1974A8  (Info)
-//   Dark   ← HSB(230, 30, 10)  = #12131A  (Inverse / Secondary)
+// damit sie in _qb-shared-tokens.scss immer bevorzugt werden.
 
-// Black & White
+// Struktur:
+// §1: Farben – Farbwerte
+// §2: Farbtoken
+// §3: Chart Series (Datenvisualisierung)
+
+// ═══════════════════════════════════════════════════════════
+//  §1  Farbwerte
+// ═══════════════════════════════════════════════════════════
+
+// ── Base ───────────────────────────────────────────────
 $rz-white: #ffffff;
 $rz-black: #000000;
 
-// Primary (Brand – SKAI4 Teal / Cyan)
-$rz-primary: #93D5D9;          // Brand HSB(183, 32, 85)
+// ── Brand ───────────────────────────────────────────────
+// Grundfarbe: HSB 180, 32, 33
+$brand-light-1000: #93D5D9FF;           // 100 % – Markenfarbe voll deckend
+$brand-light-800:  #93D5D9D9;           //  85 % – Brand abgeschwächt
+$brand-light-200:  #93D5D933;           //  20 % – Brand sehr leicht
+$brand-light-50:   #93D5D90D;           //   5 % – Brand Hauch
 
-// Secondary (Dark Base – Inverse / dunkle Kontexte)
-$rz-secondary: #12131A;        // grey.solid.900 HSB(230, 30, 10)
+// ── Red – Error / Danger ───────────────────────────────────────────────
+// Grundfarbe: HSB 0, 68, 78 
+$red-light-1000: #C73A3AFF;             // 100 % – Fehler voll deckend
+$red-light-800:  #C73A3ACC;             //  80 % – Fehler abgeschwächt
+$red-light-200:  #C73A3A24;             //  14 % – Fehler sehr leicht
+$red-light-50:   #C73A3A0D;             //   5 % – Fehler Hauch
+ 
+// ── Amber – Warning ───────────────────────────────────────────────
+// Grundfarbe: HSB 42, 82, 56
+$amber-light-1000: #8F701AFF;           // 100 % – Warnung voll deckend
+$amber-light-800:  #8F701ACC;           //  80 % – Warnung abgeschwächt
+$amber-light-200:  #8F701A33;           //  20 % – Warnung sehr leicht
+$amber-light-50:   #8F701A0D;           //   5 % – Warnung Hauch
 
-// Semantic Accent Colors (System-Farben)
-$rz-info: #1974A8;             // Teal HSB(202, 85, 66) – neutrale Meldungen
-$rz-success: #067A58;          // Green HSB(162, 95, 48) – positive Meldungen
-$rz-warning: #8F6C1A;          // Amber HSB(42, 82, 56) – Warnhinweise
-$rz-danger: #C73A3A;           // Red HSB(0, 71, 78) – Fehler / Danger
+// ── Green – Success ───────────────────────────────────────────────
+// Grundfarbe: HSB 162, 95, 48
+$green-light-1000: #067A58FF;           // 100 % – Erfolg voll deckend
+$green-light-800:  #067A58CC;           //  80 % – Erfolg abgeschwächt
+$green-light-200:  #067A5833;           //  20 % – Erfolg sehr leicht
+$green-light-50:   #067A580D;           //   5 % – Erfolg Hauch
 
-// Base (Monochrome Grey Scale – HSB(180, 32, 33) auf Weiss komposiert)
-// Gewichte aus dem SKAI4 Design System (§2.2):
-//   grey.25 (2.5 %), grey.50 (5 %), grey.100 (10 %),
-//   grey.500 (50 %), grey.700 (70 %), grey.1000 (100 %).
-// Zwischenwerte (20 %, 30 %, 60 %, 80 %) sind interpoliert.
-$rz-base: #D7DDDD;             // ≈ 20 % Deckkraft
-$rz-base-50: #ffffff;          // background.base (light mode)
-$rz-base-100: #F5F6F6;         // grey.50  (5 % auf Weiss)
-$rz-base-200: #EBEEEE;         // grey.100 (10 % auf Weiss)
-$rz-base-300: #D7DDDD;         // interpoliert 20 %
-$rz-base-400: #C4CCCC;         // interpoliert 30 %
-$rz-base-500: #9CAAAA;         // grey.500 (50 % auf Weiss)
-$rz-base-600: #889898;         // interpoliert 60 %
-$rz-base-700: #748787;         // grey.700 (70 % auf Weiss)
-$rz-base-800: #617676;         // interpoliert 80 %
-$rz-base-900: #395454;         // grey.1000 (100 % – Vollfarbton)
-$rz-base-light: #EBEEEE;       // = base-200
-$rz-base-lighter: #F5F6F6;     // = base-100
-$rz-base-dark: #748787;        // = base-700
-$rz-base-darker: #395454;      // = base-900
+// ── Teal – Info ───────────────────────────────────────────────
+// Grundfarbe: HSB 202, 85, 66
+$teal-light-1000: #1974A8FF;            // 100 % – Info voll deckend
+$teal-light-800:  #1974A8CC;            //  80 % – Info abgeschwächt
+$teal-light-200:  #1974A833;            //  20 % – Info sehr leicht
+$teal-light-50:   #1974A80D;            //   5 % – Info Hauch
 
-// Solide Akzentfarben (SKAI4 Design System §2.3)
-$rz-yellow: #FFC72E;             // HSB(44,82,100) – Sterne, Badge-Punkte
+// ── Grey ───────────────────────────────────────────────
+$grey-light-1000: #395454E6;            // 180, 32, 33, 0.90
+$grey-light-700:  #4A5454A6;            // 180, 32, 33, 0.65
+$grey-light-500:  #4A545473;            // 180, 32, 33, 0.45
+$grey-light-100:  #4A54541A;            // 180, 32, 33, 0.10
+$grey-light-50:  #4A54540A;             // 180, 32, 33, 0.04
+$grey-light-25:  #4A545405;             // 180, 32, 33, 0.02
 
-// Hintergrund-Varianten (SKAI4 Design System §2.3)
-$rz-background-sunken: #F5F6FA;  // HSB(230,2,98)  – background.sunken
-$rz-background-overlay: #292B33; // HSB(230,20,20) – background.overlay
 
-// Series Colors (Charts & Data Visualization)
-// Keine semantische Bedeutung – optimiert fuer visuelle Unterscheidbarkeit.
-$rz-series-1: #2097c8;
-$rz-series-2: #5bb5da;
-$rz-series-3: #f5a623;
-$rz-series-4: #e74c3c;
-$rz-series-5: #2db553;
-$rz-series-6: #9b59b6;
-$rz-series-7: #34495e;
-$rz-series-8: #7dc8e3;
-$rz-series-9: #175d7a;
+// ── Grey Solid ───────────────────────────────────────────────
+$grey-solid-1000: #000000;              // HSB 0,0,0 - Darkmode
+$grey-solid-900: #12171A;               // HSB 230, 30, 10 - Darkmode
+$grey-solid-850: #1D2426;               // HSB 230, 25, 15  - Darkmode
+$grey-solid-800: #293133;               // HSB 230, 20, 20  - Darkmode
+$grey-solid-50: #F5F6FA;                // HSB 0, 0, 98 - Lightmode
+$grey-solid-0:  #FFFFFF;                // HSB 0, 0, 100 - Lightmode
+
+// ── Yellow Solid ───────────────────────────────────────────────
+$yellow-solid-1000: #FFEB00;           // HSB(55, 100, 100) – Sterne, Badges
+
+
+
+// ═══════════════════════════════════════════════════════════
+//  §2 Farbtoken
+// ═══════════════════════════════════════════════════════════
+// Design-System-Semantik – können in _qb-shared-tokens.scss
+// oder direkt in Komponenten referenziert werden.
+
+
+// ── Text ───────────────────────────────────────────────
+$text-strong:      $grey-light-1000;      // primärer Text (Überschriften, Fließtext)
+$text-weak:        $grey-light-700;       // sekundärer Text
+$text-brand:       $brand-light-1000;     // Textlinks, interaktive Elemente
+$text-disabled:    $grey-light-100;       // deaktivierter Text
+$text-error:       $red-light-1000;       // Fehler-Text
+$text-warning:     $amber-light-1000;     // Warnungs-Text
+$text-success:     $green-light-1000;     // Erfolgs-Text
+$text-information: $teal-light-1000;      // Informations-Text
+
+// ── Stroke ─────────────────────────────────────────────
+$stroke-strong:             $grey-light-500;      // kräftiger Rahmen
+$stroke-weak:               $grey-light-100;      // dezenter Rahmen
+$stroke-selected:           $brand-light-1000;    // ausgewählter Rahmen
+$stroke-focused:            $brand-light-1000;    // fokussierter Rahmen
+$stroke-disabled:           $grey-light-100;      // deaktivierter Rahmen
+$stroke-brand-strong:       $brand-light-800;     // Brand kräftig
+$stroke-brand-weak:         $brand-light-200;     // Brand dezent
+$stroke-error-strong:       $red-light-800;       // Fehler kräftig
+$stroke-error-weak:         $red-light-200;       // Fehler dezent
+$stroke-warning-strong:     $amber-light-800;     // Warnung kräftig
+$stroke-warning-weak:       $amber-light-200;     // Warnung dezent
+$stroke-success-strong:     $green-light-800;     // Erfolg kräftig
+$stroke-success-weak:       $green-light-200;     // Erfolg dezent
+$stroke-information-strong: $teal-light-800;      // Info kräftig
+$stroke-information-weak:   $teal-light-200;      // Info dezent
+
+// ── Icon ───────────────────────────────────────────────
+$icon-neutral:     $grey-light-500;       // neutrales Icon
+$icon-brand:       $brand-light-800;      // Brand-Icon
+$icon-disabled:    $grey-light-100;       // deaktiviertes Icon
+$icon-error:       $red-light-800;        // Fehler-Icon
+$icon-warning:     $amber-light-800;      // Warnungs-Icon
+$icon-success:     $green-light-800;      // Erfolgs-Icon
+$icon-information: $teal-light-800;       // Info-Icon
+
+// ── Fill ───────────────────────────────────────────────
+$fill-strong:             $grey-light-1000;      // starke Füllung
+$fill-weak:               $grey-light-50;        // dezente Füllung
+$fill-weaker:             $grey-light-25;        // minimalste Füllung
+$fill-hover:              $grey-light-50;        // Hover-Füllung
+$fill-press:              $grey-light-1000; 
+$fill-selected:           $brand-light-200;     // Press-Füllung -> von brand-light-1000
+$fill-disabled:           $grey-light-100;       // deaktivierte Füllung
+$fill-overlay:            $grey-light-500;       // Overlay-Füllung
+$fill-brand-strong:       $brand-light-1000;     // Brand stark
+$fill-brand-weak:         $brand-light-50;       // Brand dezent
+$fill-error-strong:       $red-light-1000;       // Fehler stark
+$fill-error-weak:         $red-light-50;         // Fehler dezent
+$fill-warning-strong:     $amber-light-1000;     // Warnung stark
+$fill-warning-weak:       $amber-light-50;       // Warnung dezent
+$fill-success-strong:     $green-light-1000;     // Erfolg stark
+$fill-success-weak:       $green-light-50;       // Erfolg dezent
+$fill-information-strong: $teal-light-1000;      // Info stark
+$fill-information-weak:   $teal-light-50;        // Info dezent
+
+// ── Background ─────────────────────────────────────────
+$background-base:      $grey-solid-0;            // Standard-Hintergrund
+$background-raised:    $grey-solid-50;            // erhöhter Hintergrund (Cards, Modals) // TODO: Farbe prüfen -> gleich wie background-base gewesen?
+$background-overlay:   $grey-solid-50;            // Overlay-Oberfläche (Dropdowns, Modal-Inhalt) // TODO: Farbe prüfen -> gleich wie background-base gewesen?
+$background-sunken:    $grey-solid-50;           // gesunkener Hintergrund (Inputs, aktive Elemente)
+$background-alternate: $grey-solid-50;           // alternativer Hintergrund
+$background-brand:     $brand-light-1000;        // Markenfarben-Hintergrund (Header, Primary Buttons)
+$background-inverse:   $grey-solid-900;          // invertierter Hintergrund
+
+
+// ═══════════════════════════════════════════════════════════
+//  §3  Chart Series (Datenvisualisierung)
+// ═══════════════════════════════════════════════════════════
+// Keine semantische Bedeutung – optimiert für visuelle Unterscheidbarkeit.
+$rz-series-1:  #2097c8;
+$rz-series-2:  #5bb5da;
+$rz-series-3:  #f5a623;
+$rz-series-4:  #e74c3c;
+$rz-series-5:  #2db553;
+$rz-series-6:  #9b59b6;
+$rz-series-7:  #34495e;
+$rz-series-8:  #7dc8e3;
+$rz-series-9:  #175d7a;
 $rz-series-10: #a3d5e8;
 $rz-series-11: #f8c471;
 $rz-series-12: #ec7063;
@@ -83,3 +175,40 @@ $rz-series-21: #f39c12;
 $rz-series-22: #d35400;
 $rz-series-23: #27ae60;
 $rz-series-24: #2097c8;
+
+
+// ═══════════════════════════════════════════════════════════
+//  §4  RADZEN PALETTE MAPPING
+// ═══════════════════════════════════════════════════════════
+// TODO: Hier muss geschaut werdne, wie wir gegeben falls die 
+//       die Variablen von Radzen nicht mehr verwenden müssen (s. a. _utilities.scss)
+// Aktuell ist ein einfaches Mapping zwischen Radzen-Variablen und den definierten Farbwerten
+$rz-primary: $brand-light-1000;                    
+$rz-secondary: $brand-light-800;                  
+$rz-info:    $teal-light-1000;                    
+$rz-success: $green-light-1000;                    
+$rz-warning: $amber-light-1000;                    
+$rz-danger:  $red-light-1000;                    
+$rz-base:         #D7E2E2;               
+$rz-base-50:      #FFFFFF;               
+$rz-base-100:     #F7F9F9;               
+$rz-base-200:     #EBF0F0;               
+$rz-base-300:     #D7E2E2;               
+$rz-base-400:     #C4D4D4;               
+$rz-base-500:     #A6BFBF;               
+$rz-base-600:     #88A9A9;               
+$rz-base-700:     #7EA2A2;               
+$rz-base-800:     #618D8D;               
+$rz-base-900:     #4C7E7E;               
+$rz-base-light:   #EBF0F0;              
+$rz-base-lighter: #F7F9F9;              
+$rz-base-dark:    #7EA2A2;               
+$rz-base-darker:  #4C7E7E;              
+$rz-primary-lighter: $brand-light-200;   
+$rz-info-lighter:    $teal-light-200;    
+$rz-success-lighter: $green-light-200;   
+$rz-warning-lighter: $amber-light-200;   
+$rz-danger-lighter:  $red-light-200;     
+$rz-yellow: $yellow-solid-1000;                   
+$rz-background-sunken:  $background-sunken;        
+$rz-background-overlay: $background-overlay;       
