@@ -4,8 +4,11 @@
 // Wird NACH der Palette importiert – alle Farbvariablen sind bereits gesetzt.
 // Alles hier verwendet !default, damit Paletten bei Bedarf ueberschreiben koennen.
 
-// --- Shade Variants (computed from palette colors) ---
+// Struktur:
+// §1: Theme Constants
+// §2: definierte Komponenten
 
+// --- Shade Variants (computed from palette colors) ---
 $rz-primary-light: mix($rz-white, $rz-primary, 12%) !default;
 $rz-primary-lighter: rgba($rz-primary, .16) !default;
 $rz-primary-dark: mix($rz-black, $rz-primary, 8%) !default;
@@ -36,23 +39,29 @@ $rz-danger-lighter: rgba($rz-danger, .20) !default;
 $rz-danger-dark: mix($rz-black, $rz-danger, 16%) !default;
 $rz-danger-darker: mix($rz-black, $rz-danger, 25%) !default;
 
-// --- Theme Constants ---
+// ═══════════════════════════════════════════════════════════
+//  §1  Theme Constants
+// ═══════════════════════════════════════════════════════════
 
+// TODO: Hier muss geschaut werdne, wie wir gegeben falls die 
+//       die Variablen von Radzen nicht mehr verwenden müssen (s. a. _utilities.scss)
+
+// ── Theme Constants ───────────────────────────────────────────────
 $rz-border-width: 1px !default;
 $rz-border-radius: 8px !default;
 $rz-root-font-size: 16px !default;
 $rz-body-font-size: 0.875rem !default;
 $rz-body-line-height: 1.429 !default;
-$rz-body-background-color: var(--rz-base-100) !default;
+$rz-body-background-color: $background-base !default; 
 $rz-text-font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont,
 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji',
 'Segoe UI Emoji', 'Segoe UI Symbol' !default;
 $rz-outline-offset: 2px !default;
 $rz-outline-width: 2px !default;
-$rz-outline-color: var(--rz-secondary) !default;
+$rz-outline-color: $stroke-brand-strong !default;
 
-// --- Theme Colors Map (on-* contrast entries for accessibility) ---
-
+// ── Theme Colors Map ───────────────────────────────────────────────
+// on-* contrast entries for accessibility
 $rz-theme-colors-map: () !default;
 $rz-theme-colors-map: map-merge(
   (
@@ -70,46 +79,15 @@ $rz-theme-colors-map: map-merge(
     "base-700": $rz-base-700,
     "base-800": $rz-base-800,
     "base-900": $rz-base-900,
+
+    // TODO: Design-Entscheidung
+    /*
+    * Aktuell gibt es keine "base"- Farbe (siehe Buttons)
+    */
     "base-light": $rz-base-light,
     "base-lighter": $rz-base-lighter,
     "base-dark": $rz-base-dark,
     "base-darker": $rz-base-darker,
-
-    "primary": $rz-primary,
-    "primary-light": $rz-primary-light,
-    "primary-lighter": $rz-primary-lighter,
-    "primary-dark": $rz-primary-dark,
-    "primary-darker": $rz-primary-darker,
-
-    "secondary": $rz-secondary,
-    "secondary-light": $rz-secondary-light,
-    "secondary-lighter": $rz-secondary-lighter,
-    "secondary-dark": $rz-secondary-dark,
-    "secondary-darker": $rz-secondary-darker,
-
-    "info": $rz-info,
-    "info-light": $rz-info-light,
-    "info-lighter": $rz-info-lighter,
-    "info-dark": $rz-info-dark,
-    "info-darker": $rz-info-darker,
-
-    "success": $rz-success,
-    "success-light": $rz-success-light,
-    "success-lighter": $rz-success-lighter,
-    "success-dark": $rz-success-dark,
-    "success-darker": $rz-success-darker,
-
-    "warning": $rz-warning,
-    "warning-light": $rz-warning-light,
-    "warning-lighter": $rz-warning-lighter,
-    "warning-dark": $rz-warning-dark,
-    "warning-darker": $rz-warning-darker,
-
-    "danger": $rz-danger,
-    "danger-light": $rz-danger-light,
-    "danger-lighter": $rz-danger-lighter,
-    "danger-dark": $rz-danger-dark,
-    "danger-darker": $rz-danger-darker,
 
     "on-base": $rz-base-900,
     "on-base-light": $rz-base-900,
@@ -117,39 +95,111 @@ $rz-theme-colors-map: map-merge(
     "on-base-dark": $rz-white,
     "on-base-darker": $rz-white,
 
+
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * primary-dark, primary-darker
+    */
+    "primary": $brand-light-1000,
+    "primary-light": $brand-light-800,
+    "primary-lighter": $brand-light-200,
+    "primary-dark": $rz-primary-dark,
+    "primary-darker": $rz-primary-darker, 
+
     "on-primary": $rz-white,
     "on-primary-light": $rz-white,
-    "on-primary-lighter": $rz-primary,
+    "on-primary-lighter": $brand-light-1000,
     "on-primary-dark": $rz-white,
     "on-primary-darker": $rz-white,
 
+
+    // TODO: Design-Entscheidung
+    /*
+    * Aktuell gibt es keine "secondary"- Farbe (s.a. Buttons)
+    * Für die sekundären Farben werden die gleichen Farbwerte wie für
+    * die primären Farben verwendet, um die Konsistenz zu wahren.
+    * Folgende Farben müssen angepasst werden:
+    * - secondary, secondary-light, secondary-lighter, secondary-dark, secondary-darker
+    */
+    "secondary":  $brand-light-1000,
+    "secondary-light": $brand-light-800,
+    "secondary-lighter": $brand-light-200,
+    "secondary-dark": $rz-secondary-dark,
+    "secondary-darker": $rz-secondary-darker, 
+
     "on-secondary": $rz-white,
     "on-secondary-light": $rz-white,
-    "on-secondary-lighter": $rz-secondary,
+    "on-secondary-lighter": $brand-light-1000,
     "on-secondary-dark": $rz-white,
     "on-secondary-darker": $rz-white,
 
-    "on-info": $rz-black,
-    "on-info-light": $rz-black,
-    "on-info-lighter": $rz-info,
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * info-dark, info-darker
+    */
+    "info": $teal-light-1000,
+    "info-light": $teal-light-800,
+    "info-lighter": $teal-light-200,
+    "info-dark": $rz-info-dark,
+    "info-darker": $rz-info-darker, 
+
+    "on-info": $rz-white,
+    "on-info-light": $rz-white,
+    "on-info-lighter": $teal-light-1000,
     "on-info-dark": $rz-white,
     "on-info-darker": $rz-white,
 
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * success-dark, success-darker
+    */
+    "success": $green-light-1000,
+    "success-light": $green-light-800,
+    "success-lighter": $green-light-200,
+    "success-dark": $rz-success-dark, 
+    "success-darker": $rz-success-darker,
+
     "on-success": $rz-white,
     "on-success-light": $rz-white,
-    "on-success-lighter": $rz-success,
+    "on-success-lighter": $green-light-1000,
     "on-success-dark": $rz-white,
     "on-success-darker": $rz-white,
 
-    "on-warning": $rz-black,
-    "on-warning-light": $rz-black,
-    "on-warning-lighter": $rz-warning,
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * warning-dark, warning-darker
+    */
+    "warning": $amber-light-1000,
+    "warning-light": $amber-light-800,
+    "warning-lighter": $amber-light-200,
+    "warning-dark": $rz-warning-dark, 
+    "warning-darker": $rz-warning-darker,  
+
+    "on-warning": $rz-white,
+    "on-warning-light": $rz-white,
+    "on-warning-lighter": $amber-light-1000,
     "on-warning-dark": $rz-white,
     "on-warning-darker": $rz-white,
 
+
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * danger-dark, danger-darker
+    */
+    "danger": $red-light-1000,
+    "danger-light": $red-light-800,
+    "danger-lighter": $red-light-200,
+    "danger-dark": $rz-danger-dark,  
+    "danger-darker": $rz-danger-darker, 
+    
     "on-danger": $rz-white,
     "on-danger-light": $rz-white,
-    "on-danger-lighter": $rz-danger,
+    "on-danger-lighter": $red-light-1000,
     "on-danger-dark": $rz-white,
     "on-danger-darker": $rz-white,
 
@@ -181,24 +231,21 @@ $rz-theme-colors-map: map-merge(
   $rz-theme-colors-map
 );
 
-// --- Semantic Text Colors ---
+// ── Semantic Text Colors ───────────────────────────────────────────────
+$rz-text-title-color: $brand-light-1000 !default;
+$rz-text-color: $text-strong !default;
+$rz-text-secondary-color: $text-weak !default;
+$rz-text-tertiary-color: $text-weak !default;
+$rz-text-disabled-color: $text-disabled !default;
+$rz-text-contrast-color: $text-weak !default;
 
-$rz-text-title-color: var(--rz-base-900) !default;
-$rz-text-color: var(--rz-base-800) !default;
-$rz-text-secondary-color: var(--rz-base-700) !default;
-$rz-text-tertiary-color: var(--rz-base-600) !default;
-$rz-text-disabled-color: var(--rz-base-400) !default;
-$rz-text-contrast-color: var(--rz-white) !default;
-
-// --- Borders ---
-
+// ── Borders ───────────────────────────────────────────────
 $rz-border-normal: var(--rz-border-width) solid var(--rz-base-400) !default;
 $rz-border-hover: var(--rz-border-width) solid var(--rz-base-900) !default;
 $rz-border-focus: var(--rz-border-width) solid var(--rz-primary) !default;
 $rz-border-disabled: var(--rz-border-width) solid var(--rz-base-300) !default;
 
-// --- Shadows ---
-
+// ── Shadows ───────────────────────────────────────────────
 $rz-shadow-0: none !default;
 $rz-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.08) !default;
 $rz-shadow-2: 0 2px 6px rgba(0, 0, 0, 0.10) !default;
@@ -215,8 +262,7 @@ $rz-shadow-10: 0 24px 48px rgba(0, 0, 0, 0.20) !default;
 // COMPONENTS
 // ============================================================
 
-// --- Typography ---
-
+// ── Typography ───────────────────────────────────────────────
 $text: (
   display-h1: (font-size: clamp(3rem, 5vw, 4rem), line-height: 1.2, font-weight: 700, letter-spacing: -0.5px, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 1rem),
   display-h2: (font-size: clamp(2.5rem, 4vw, 3.5rem), line-height: 1.2, font-weight: 700, letter-spacing: -0.3px, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 1rem),
@@ -238,420 +284,6 @@ $text: (
   caption: (font-size: 0.75rem, line-height: 1.4, font-weight: 400, letter-spacing: 0, color: var(--rz-text-secondary-color), margin-block-start: 0, margin-block-end: 0.5rem),
   overline: (font-size: 0.625rem, line-height: 1.4, font-weight: 600, letter-spacing: 1px, text-transform: uppercase, color: var(--rz-text-secondary-color), margin-block-start: 0, margin-block-end: 0.5rem),
 ) !default;
-
-// --- Icon ---
-
-$rz-icon-size: 1.5rem !default;
-$rz-icon-optical-size: 40 !default;
-
-// --- Button ---
-
-$button-shadow: var(--rz-shadow-1) !default;
-$button-hover-shadow: var(--rz-shadow-2) !default;
-$button-hover-gradient: none !default;
-$button-focus-shadow: var(--rz-shadow-2) !default;
-$button-focus-gradient: none !default;
-$button-focus-outline: 0 0 0 3px rgba(32, 151, 200, 0.2) !default;
-$button-active-shadow: var(--rz-shadow-1) !default;
-$button-active-gradient: none !default;
-$button-border-radius: var(--rz-border-radius) !default;
-$button-sizes: (
-  lg: (
-    font-size: 1rem,
-    padding: 0.75rem 1.5rem,
-    line-height: 1.5rem,
-    height: auto,
-    min-height: 3rem,
-    min-width: 3rem,
-    font-weight: 600,
-    letter-spacing: 0.3px,
-    text-transform: none,
-    gap: 0.5rem,
-    icon: (
-      font-size: 1.5rem,
-      height: 1.5rem,
-      line-height: 1.5rem,
-      width: 1.5rem
-    ),
-    text-with-icon-padding: 0 1.375rem,
-    icon-only-padding: 0.75rem
-  ),
-  md: (
-    font-size: 0.875rem,
-    padding: 0.625rem 1.25rem,
-    line-height: 1.25rem,
-    height: auto,
-    min-height: 2.5rem,
-    min-width: 2.5rem,
-    font-weight: 600,
-    letter-spacing: 0.3px,
-    text-transform: none,
-    gap: 0.5rem,
-    icon: (
-      font-size: 1.25rem,
-      height: 1.25rem,
-      line-height: 1.25rem,
-      width: 1.25rem
-    ),
-    text-with-icon-padding: 0 1.25rem,
-    icon-only-padding: 0.625rem
-  ),
-  sm: (
-    font-size: 0.813rem,
-    padding: 0.5rem 1rem,
-    line-height: 1rem,
-    height: auto,
-    min-height: 2rem,
-    min-width: 2rem,
-    font-weight: 600,
-    letter-spacing: 0.2px,
-    text-transform: none,
-    gap: 0.375rem,
-    icon: (
-      font-size: 1rem,
-      height: 1rem,
-      line-height: 1rem,
-      width: 1rem
-    ),
-    text-with-icon-padding: 0 1rem,
-    icon-only-padding: 0.5rem
-  ),
-  xs: (
-    font-size: 0.75rem,
-    padding: 0.375rem 0.75rem,
-    line-height: 1rem,
-    height: auto,
-    min-height: 1.5rem,
-    min-width: 1.5rem,
-    font-weight: 600,
-    letter-spacing: 0,
-    text-transform: none,
-    gap: 0.25rem,
-    icon: (
-      font-size: 0.875rem,
-      height: 0.875rem,
-      line-height: 0.875rem,
-      width: 0.875rem
-    ),
-    text-with-icon-padding: 0 0.75rem,
-    icon-only-padding: 0.375rem
-  )
-) !default;
-
-.rz-button {
-  transition: all 0.2s ease;
-}
-
-// --- Header ---
-
-$header-background-color: var(--rz-primary) !default;
-$header-border: none !default;
-$header-color: var(--rz-white) !default;
-$header-shadow: var(--rz-shadow-2) !default;
-
-.rz-header {
-  a,
-  a:hover,
-  a:focus {
-    color: var(--rz-white);
-  }
-}
-
-// --- Footer ---
-
-$footer-border: var(--rz-border-base-300) !default;
-$footer-color: var(--rz-text-secondary-color) !default;
-
-// --- Sidebar ---
-
-$sidebar-z: 1 !default;
-$sidebar-border-inline-end: var(--rz-border-base-300) !default;
-$sidebar-width: 280px !default;
-$sidebar-background-color: var(--rz-base-background-color) !default;
-$sidebar-color: var(--rz-text-color) !default;
-
-// --- Panel ---
-
-$panel-padding: 1.25rem !default;
-$panel-title-line-height: 1.5rem !default;
-$panel-title-font-weight: 600 !default;
-$panel-toggle-icon-background-color: transparent !default;
-$panel-hover-color: var(--rz-primary) !default;
-$panel-shadow: var(--rz-shadow-1) !default;
-
-// --- SidebarToggle ---
-
-$sidebar-toggle-border: none !default;
-$sidebar-toggle-color: var(--rz-white) !default;
-$sidebar-toggle-background-color: transparent !default;
-$sidebar-toggle-hover-color: var(--rz-white) !default;
-$sidebar-toggle-hover-background-color: rgba(255, 255, 255, 0.1) !default;
-$sidebar-toggle-hover-border-radius: var(--rz-border-radius) !default;
-
-.sidebar-toggle {
-  transition: all 0.2s ease;
-}
-
-// --- Menu ---
-
-$menu-background-color: var(--rz-base-background-color) !default;
-$menu-border: var(--rz-border-base-300) !default;
-$menu-border-radius: var(--rz-border-radius) !default;
-$menu-item-padding-block: 0.625rem !default;
-$menu-item-padding-inline: 1rem !default;
-$menu-item-color: var(--rz-text-color) !default;
-$menu-item-hover-color: var(--rz-primary) !default;
-$menu-item-hover-background-color: var(--rz-base-100) !default;
-$menu-item-selected-color: var(--rz-primary) !default;
-$menu-item-icon-color: $menu-item-color !default;
-$menu-item-icon-hover-color: $menu-item-hover-color !default;
-$menu-top-item-padding-block: 0.625rem !default;
-$menu-top-item-padding-inline: 1rem !default;
-$menu-top-item-color: var(--rz-white) !default;
-$menu-top-item-background-color: var(--rz-primary) !default;
-$menu-top-item-hover-color: var(--rz-white) !default;
-$menu-top-item-hover-background-color: rgba(255, 255, 255, 0.1) !default;
-$menu-top-item-selected-color: var(--rz-white) !default;
-$menu-top-item-icon-color: $menu-top-item-color !default;
-$menu-top-item-icon-hover-color: $menu-top-item-hover-color !default;
-$context-menu-padding-block: 0.5rem !default;
-$context-menu-padding-inline: 0 !default;
-$context-menu-box-shadow: var(--rz-shadow-4) !default;
-
-.rz-navigation-item-link,
-.rz-menu-toggle {
-  transition: all 0.2s ease;
-}
-
-// --- PanelMenu ---
-
-$panel-menu-font-size: 0.875rem !default;
-$panel-menu-font-weight: 400 !default;
-$panel-menu-item-line-height: 1.5rem !default;
-$panel-menu-item-padding-block: 0.75rem !default;
-$panel-menu-item-padding-inline: 1rem !default;
-$panel-menu-item-border: 0 !default;
-$panel-menu-item-color: var(--rz-primary) !default;
-$panel-menu-item-background-color: var(--rz-base-background-color) !default;
-$panel-menu-item-hover-color: var(--rz-primary) !default;
-$panel-menu-item-hover-background-color: var(--rz-base-100) !default;
-$panel-menu-item-active-color: var(--rz-primary) !default;
-$panel-menu-item-active-background-color: var(--rz-primary-lighter) !default;
-$panel-menu-item-offset: 0 !default;
-$panel-menu-2nd-level-vertical-offset: 0.5rem !default;
-$panel-menu-item-2nd-level-padding-block: 0.5rem !default;
-$panel-menu-item-2nd-level-padding-inline: 1rem 0.5rem !default;
-$panel-menu-item-2nd-level-margin-block: 0 !default;
-$panel-menu-item-2nd-level-margin-inline: 0.5rem !default;
-$panel-menu-item-2nd-level-border-radius: var(--rz-border-radius) !default;
-$panel-menu-item-2nd-level-offset: 2.5rem !default;
-$panel-menu-item-2nd-level-color: var(--rz-text-secondary-color) !default;
-$panel-menu-item-2nd-level-background-color: var(--rz-base-background-color) !default;
-$panel-menu-item-2nd-level-font-size: 0.875rem !default;
-$panel-menu-item-2nd-level-font-weight: 400 !default;
-$panel-menu-item-2nd-level-hover-color: var(--rz-primary) !default;
-$panel-menu-item-2nd-level-hover-background-color: var(--rz-base-100) !default;
-$panel-menu-item-2nd-level-active-color: var(--rz-primary) !default;
-$panel-menu-item-2nd-level-active-background-color: var(--rz-primary-lighter) !default;
-$panel-menu-item-2nd-level-active-font-weight: 600 !default;
-$panel-menu-item-3rd-level-color: var(--rz-text-secondary-color) !default;
-$panel-menu-item-3rd-level-background-color: var(--rz-base-background-color) !default;
-$panel-menu-item-3rd-level-hover-color: var(--rz-primary) !default;
-$panel-menu-item-3rd-level-hover-background-color: var(--rz-base-100) !default;
-$panel-menu-item-3rd-level-active-color: var(--rz-primary) !default;
-$panel-menu-item-3rd-level-active-background-color: var(--rz-primary-lighter) !default;
-$panel-menu-icon-color: var(--rz-text-secondary-color) !default;
-$panel-menu-icon-margin-inline: 0 0.75rem !default;
-$panel-menu-icon-2nd-level-margin-inline: -2rem 0.75rem !default;
-
-.panel-menu {
-  .navigation-item-wrapper-active {
-    &:before {
-      display: block;
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background-color: var(--rz-primary);
-    }
-  }
-}
-
-.rz-panel-menu {
-  .rz-navigation-item-link {
-    transition: all 0.2s ease;
-  }
-  .rz-navigation-item-wrapper-active {
-    &:before {
-      display: block;
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background-color: var(--rz-primary);
-    }
-  }
-}
-
-// --- ProfileMenu ---
-
-$profile-menu-background-color: var(--rz-base-background-color) !default;
-$profile-menu-top-item-background-color: var(--rz-primary) !default;
-$profile-menu-border: var(--rz-border-base-300) !default;
-$profile-menu-padding-block: 0.5rem !default;
-$profile-menu-padding-inline: 1rem !default;
-$profile-menu-toggle-button-color: var(--rz-white) !default;
-$profile-menu-item-hover-background-color: var(--rz-base-100) !default;
-
-// --- Dropdown ---
-
-$dropdown-horizontal-padding: 1rem !default;
-$dropdown-items-margin: 0 (-$dropdown-horizontal-padding) !default;
-$dropdown-items-padding: 0.5rem 0 !default;
-$dropdown-item-padding: 0.625rem 1rem !default;
-$dropdown-item-font-size: var(--rz-input-font-size) !default;
-$dropdown-item-hover-background-color: var(--rz-base-100) !default;
-$dropdown-item-hover-color: var(--rz-primary) !default;
-$dropdown-item-selected-background-color: var(--rz-primary-lighter) !default;
-$dropdown-item-selected-shadow: none !default;
-$dropdown-item-selected-color: var(--rz-primary) !default;
-$dropdown-item-selected-hover-background-color: var(--rz-primary-lighter) !default;
-$dropdown-item-selected-hover-color: var(--rz-primary) !default;
-$dropdown-item-transition: all 0.2s ease !default;
-$dropdown-filter-border: var(--rz-border-base-300) !default;
-$dropdown-filter-padding: 1rem 0 0.5rem !default;
-$dropdown-open-background-color: var(--rz-base-background-color) !default;
-$dropdown-open-border: 2px solid var(--rz-primary) !default;
-$dropdown-panel-padding: 0 $dropdown-horizontal-padding !default;
-$dropdown-panel-border: var(--rz-border-base-300) !default;
-$dropdown-panel-shadow: var(--rz-shadow-4) !default;
-$dropdown-chips-padding-block: 0.5rem !default;
-$dropdown-chips-padding-inline: 0.5rem 0.75rem !default;
-
-$multiselect-checkbox-margin-block: 0 !default;
-$multiselect-checkbox-margin-inline: 0 0.75rem !default;
-
-// --- Grid ---
-
-$grid-cell-border: 0 !default;
-$grid-right-cell-border: none !default;
-$grid-cell-padding: 0.75rem 1rem !default;
-$grid-cell-font-size: 0.875rem !default;
-$grid-hover-background-color: var(--rz-base-100) !default;
-$grid-hover-color: var(--rz-text-title-color) !default;
-$grid-selected-background-color: var(--rz-primary-lighter) !default;
-$grid-selected-color: var(--rz-primary) !default;
-$grid-stripe-background-color: var(--rz-base-50) !default;
-
-// Grid - Header
-$grid-header-cell-border: 0 !default;
-$grid-header-cell-border-bottom: 1px !default;
-$grid-header-background-color: var(--rz-white) !default;
-$grid-header-font-size: 0.875rem !default;
-$grid-header-line-height: 1.5rem !default;
-$grid-header-font-weight: 600 !default;
-$grid-header-text-transform: none !default;
-$grid-header-color: var(--rz-text-title-color) !default;
-$grid-header-cell-padding: 0.75rem 0 !default;
-$grid-header-title-padding-inline: 1rem 0 !default;
-$grid-header-sorted-background-color: var(--rz-base-200) !default;
-
-$grid-foot-background-color: var(--rz-base-100) !default;
-$grid-filter-background-color: var(--rz-base-background-color) !default;
-$grid-filter-border: var(--rz-border-base-300) !default;
-$grid-filter-font-size: 0.875rem !default;
-$grid-filter-icon-font-size: 1rem !default;
-$grid-filter-buttons-padding: 0 1rem 1rem !default;
-$grid-filter-buttons-border: none !default;
-$grid-filter-buttons-background-color: var(--rz-base-background-color) !default;
-$grid-clear-filter-button-background-color: var(--rz-base-background-color) !default;
-$grid-clear-filter-button-color: var(--rz-text-color) !default;
-$grid-clear-filter-button-shadow: none !default;
-$grid-apply-filter-button-background-color: var(--rz-primary) !default;
-$grid-apply-filter-button-color: var(--rz-white) !default;
-$grid-apply-filter-button-shadow: none !default;
-$grid-header-filter-icon-margin-inline: auto 1rem !default;
-$grid-header-filter-icon-hover-color: var(--rz-primary) !default;
-$grid-header-filter-icon-font-size: 1.25rem !default;
-$grid-simple-filter-icon-active-color: var(--rz-primary) !default;
-$grid-simple-filter-icon-active-background-color: var(--rz-primary-lighter) !default;
-$grid-border: var(--rz-border-base-300) !default;
-$grid-sort-icon-width: 1.25rem !default;
-$grid-shadow: var(--rz-shadow-1) !default;
-$grid-column-resizer-width: 0.25rem !default;
-$grid-column-resizer-helper-width: 0.125rem !default;
-$grid-column-resizer-helper-background-color: var(--rz-primary) !default;
-$grid-detail-template-background-color: var(--rz-base-50) !default;
-$grid-group-header-padding: 1rem !default;
-$grid-group-header-item-background-color: var(--rz-base-100) !default;
-$grid-group-header-item-padding-block: 0.375rem !default;
-$grid-group-header-item-padding-inline: 0.75rem !default;
-$grid-group-header-item-border: var(--rz-border-base-300) !default;
-$grid-group-header-item-border-radius: var(--rz-border-radius) !default;
-$column-drag-handle-color: var(--rz-text-disabled-color) !default;
-$column-drag-handle-hover-color: var(--rz-primary) !default;
-$column-drag-handle-margin-inline: 0 !default;
-$column-draggable-shadow: var(--rz-shadow-4) !default;
-
-.rz-datatable {
-  .rz-col-icon {
-    border-inline-end: $grid-cell-border;
-  }
-}
-
-.rz-grid-table-composite {
-  --rz-grid-right-cell-border: #{$grid-cell-border};
-  --rz-grid-header-cell-border: #{$grid-cell-border};
-}
-
-// --- Pager ---
-
-$pager-background-color: transparent !default;
-$pager-padding: 0.5rem 1rem !default;
-$pager-border: none !default;
-$pager-button-border-radius: var(--rz-border-radius) !default;
-$pager-button-shadow: inherit !default;
-$pager-numeric-button-background-color: transparent !default;
-$pager-numeric-button-color: var(--rz-text-color) !default;
-$pager-numeric-button-border: var(--rz-border-base-300) !default;
-$pager-numeric-button-hover-background-color: var(--rz-base-100) !default;
-$pager-numeric-button-hover-color: var(--rz-primary) !default;
-$pager-numeric-button-padding: 0.5rem 0.75rem !default;
-$pager-numeric-button-selected-background-color: var(--rz-primary) !default;
-$pager-numeric-button-selected-color: var(--rz-white) !default;
-$pager-numeric-button-selected-border: var(--rz-border-primary) !default;
-$pager-numeric-button-min-width: 2.5rem !default;
-$pager-back-button-background-color: transparent !default;
-$pager-back-button-color: var(--rz-text-color) !default;
-$pager-gap: 0.5rem !default;
-$pager-next-button-background-color: transparent !default;
-$pager-next-button-color: var(--rz-text-color) !default;
-$pager-dropdown-width: 80px !default;
-$pager-summary-padding: 0.75rem !default;
-$pager-summary-font-size: 0.875rem !default;
-$pager-summary-color: var(--rz-text-secondary-color) !default;
-$pager-button-size: "%button-md" !default;
-
-.rz-pager-pages {
-  max-height: 2.5rem;
-}
-
-.rz-pager-element {
-  transition: all 0.2s ease;
-  box-shadow: var(--rz-shadow-0) !important;
-
-  &:hover {
-    box-shadow: var(--rz-shadow-0) !important;
-  }
-
-  &:active {
-    box-shadow: var(--rz-shadow-0) !important;
-  }
-}
 
 // --- Tree ---
 
@@ -762,8 +394,259 @@ $scheduler-year-slot-title-border-radius: var(--rz-border-radius) !default;
   }
 }
 
-// --- Tabs ---
 
+// ═══════════════════════════════════════════════════════════
+//  §2  definierte Komponenten
+// ═══════════════════════════════════════════════════════════
+
+// ── Icon ───────────────────────────────────────────────
+$rz-icon-size: 1.5rem !default;
+$rz-icon-optical-size: 40 !default;
+
+// ── Scrollbar ───────────────────────────────────────────────
+$scrollbar-background-color: transparent !default;
+$scrollbar-color: $stroke-weak !default;
+$scrollbar-border-radius: var(--rz-border-radius) !default;
+
+// ── Footer ───────────────────────────────────────────────
+$footer-border: $background-raised !default;
+$footer-color: $text-weak !default;
+
+// ── Header ───────────────────────────────────────────────
+$header-background-color: $rz-white !default;
+$header-border: none !default;
+$header-color: $text-strong !default;
+$header-shadow: $rz-shadow-2 !default; // TODO: rz-variable
+
+.rz-header {
+  a,
+  a:hover,
+  a:focus {
+    color: $text-strong;
+  }
+}
+
+// ── Sidebar ───────────────────────────────────────────────
+$sidebar-z: 1 !default;
+$sidebar-border-inline-end: $stroke-brand-weak !default;
+$sidebar-width: 280px !default;
+$sidebar-background-color: $background-base !default;
+$sidebar-color: $text-brand !default;
+
+// ── SidebarToggle ───────────────────────────────────────────────
+
+$sidebar-toggle-border: none !default;
+$sidebar-toggle-color: $fill-strong !default;
+$sidebar-toggle-background-color: transparent !default;
+$sidebar-toggle-hover-color: $fill-strong !default;
+$sidebar-toggle-hover-background-color: $fill-brand-weak !default;
+$sidebar-toggle-hover-border-radius: var(--rz-border-radius) !default;
+
+.sidebar-toggle {
+  transition: all 0.2s ease;
+}
+
+// ── Input ───────────────────────────────────────────────
+$input-background-color: $rz-white !default;
+$input-border: 1px solid $stroke-strong !default;
+$input-border-block-end: 1px solid $stroke-strong !default;
+$input-value-color: $text-strong !default;
+
+$input-hover-background-color: $rz-white !default;
+$input-hover-border: 1px solid $stroke-strong !default;
+
+$input-focus-background-color: $rz-white !default;
+$input-focus-border: 1px solid $stroke-focused !default;
+
+$input-disabled-border: 1px solid $stroke-strong !default;
+$input-disabled-background-color: $fill-disabled !default;
+$input-disabled-color: $text-disabled !default;
+$input-disabled-border-block-end: 1px solid $stroke-strong !default;
+
+$input-placeholder-color: $text-weak !default; 
+$input-shadow: none !default;
+$input-focus-shadow: none !default;
+
+// ── Panel ───────────────────────────────────────────────
+$panel-padding: 1.25rem !default;
+$panel-title-line-height: 1.5rem !default;
+$panel-title-font-weight: 600 !default;
+$panel-toggle-icon-background-color: transparent !default;
+$panel-hover-color: $stroke-brand-strong !default;
+$panel-shadow: var(--rz-shadow-1) !default;
+
+
+// ── PanelMenu ───────────────────────────────────────────────
+$panel-menu-font-size: 0.875rem !default;
+$panel-menu-font-weight: 400 !default;
+$panel-menu-item-line-height: 1.5rem !default;
+$panel-menu-item-padding-block: 0.75rem !default;
+$panel-menu-item-padding-inline: 1rem !default;
+$panel-menu-item-border: 0 !default;
+$panel-menu-item-color: $text-strong !default;
+$panel-menu-item-background-color: $background-base !default;
+$panel-menu-item-hover-color: $text-strong !default;
+$panel-menu-item-hover-background-color: $fill-hover !default;
+$panel-menu-item-active-color: $text-strong !default;
+$panel-menu-item-active-background-color: $fill-selected !default;
+$panel-menu-item-offset: 0 !default;
+$panel-menu-2nd-level-vertical-offset: 0.5rem !default;
+$panel-menu-item-2nd-level-padding-block: 0.5rem !default;
+$panel-menu-item-2nd-level-padding-inline: 1rem 0.5rem !default;
+$panel-menu-item-2nd-level-margin-block: 0 !default;
+$panel-menu-item-2nd-level-margin-inline: 0.5rem !default;
+$panel-menu-item-2nd-level-border-radius: var(--rz-border-radius) !default;
+$panel-menu-item-2nd-level-offset: 2.5rem !default;
+$panel-menu-item-2nd-level-color: $text-strong !default;
+$panel-menu-item-2nd-level-background-color: $background-base !default;
+$panel-menu-item-2nd-level-font-size: 0.875rem !default;
+$panel-menu-item-2nd-level-font-weight: 400 !default;
+$panel-menu-item-2nd-level-hover-color: $text-strong !default;
+$panel-menu-item-2nd-level-hover-background-color:  $fill-hover !default;
+$panel-menu-item-2nd-level-active-color: $text-strong !default;
+$panel-menu-item-2nd-level-active-background-color: $fill-selected !default;
+$panel-menu-item-2nd-level-active-font-weight: 600 !default;
+$panel-menu-item-3rd-level-color: $text-strong !default;
+$panel-menu-item-3rd-level-background-color: $background-base !default;
+$panel-menu-item-3rd-level-hover-color: $text-strong !default;
+$panel-menu-item-3rd-level-hover-background-color:  $fill-hover !default;
+$panel-menu-item-3rd-level-active-color: $text-strong !default;
+$panel-menu-item-3rd-level-active-background-color: $fill-selected !default;
+$panel-menu-icon-color: $background-inverse !default;
+$panel-menu-icon-margin-inline: 0 0.75rem !default;
+$panel-menu-icon-2nd-level-margin-inline: -2rem 0.75rem !default;
+
+.panel-menu {
+  .navigation-item-wrapper-active {
+    &:before {
+      display: block;
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: $brand-light-1000;
+    }
+  }
+}
+
+.rz-panel-menu {
+  .rz-navigation-item-link {
+    transition: all 0.2s ease;
+  }
+  .rz-navigation-item-wrapper-active {
+    &:before {
+      display: block;
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color:  $brand-light-1000;
+    }
+  }
+}
+
+// ── ProfileMenu ───────────────────────────────────────────────
+// TODO: Farben achten!
+$profile-menu-background-color: $rz-white !default;
+$profile-menu-top-item-background-color: $rz-white !default;
+$profile-menu-border: var(--rz-border-base-300) !default;
+$profile-menu-padding-block: 0.5rem !default;
+$profile-menu-padding-inline: 1rem !default;
+$profile-menu-toggle-button-color: $fill-strong !default;
+$profile-menu-item-hover-background-color: var(--rz-base-100) !default;
+
+// ── Checkbox ─────────────────────────────────────────────────
+$checkbox-checked-border: 1px solid $stroke-selected !default;
+$checkbox-border-radius: 4px !default;
+
+// ── Grid ───────────────────────────────────────────────
+$grid-border-radius: 14px !default;
+
+// Grid - Header
+$grid-header-cell-border: none !default;
+$grid-header-cell-border-bottom: 1px solid $stroke-weak !default;
+$grid-header-background-color: $background-overlay !default;
+$grid-header-color: $text-strong !default;
+
+// Grid - Row
+// TODO: Farbe fürs Hovern?
+$grid-cell-color: $text-strong !default;
+$grid-cell-border: 1px solid $stroke-weak !default;
+$grid-bottom-cell-border: 1px solid $stroke-weak !default; 
+$grid-right-cell-border: none !default;
+$grid-stripe-background-color: transparent !default;
+
+$grid-hover-background-color: $background-raised !default;
+$grid-hover-color: $text-strong !default;
+
+$grid-selected-background-color: $fill-brand-strong !default;
+$grid-selected-color: $text-strong !default;
+
+$grid-frozen-cell-border:  1px solid $stroke-weak !default;
+
+
+// ── Accordion ───────────────────────────────────────────────
+$accordion-item-border: 1px solid $stroke-weak !default;
+
+$accordion-item-padding-block: 1rem !default;
+$accordion-item-padding-inline: 1rem !default;
+$accordion-item-color: $text-strong !default;
+$accordion-item-line-height: 1.5rem !default;
+$accordion-item-font-weight: 500 !default;
+$accordion-icon-margin-inline: 0 0.75rem !default;
+$accordion-toggle-icon-margin-inline: 0.75rem 0 !default;
+$accordion-toggle-icon-order: 1 !default;
+$accordion-toggle-icon-collapsed: 'keyboard_arrow_down' !default;
+$accordion-toggle-icon-collapsed-rtl: $accordion-toggle-icon-collapsed !default;
+$accordion-toggle-icon-expanded: 'keyboard_arrow_up' !default;
+$accordion-selected-color: $text-brand !default;
+$accordion-hover-color: $accordion-selected-color !default;
+$accordion-content-padding-block: 1rem !default;
+$accordion-content-padding-inline: 1rem !default;
+$accordion-border-radius: 14px !default;
+$accordion-item-border: var(--rz-border-base-200) !default;
+$accordion-item-color: $text-strong !default;
+
+// Accordion Content 
+.rz-accordion-content {
+  color: $text-strong;
+}
+
+
+// ── Dropdown ───────────────────────────────────────────────
+$dropdown-horizontal-padding: 1rem !default;
+$dropdown-items-margin: 0 (-$dropdown-horizontal-padding) !default;
+$dropdown-items-padding: 0.5rem 0 !default;
+$dropdown-item-padding: 0.625rem 1rem !default;
+$dropdown-item-font-size: var(--rz-input-font-size) !default;
+$dropdown-item-hover-background-color: $background-overlay !default;
+$dropdown-item-hover-color: $text-brand !default;
+$dropdown-item-selected-background-color: $background-base !default;
+$dropdown-item-selected-shadow: none !default;
+$dropdown-item-selected-color: $text-brand !default;
+$dropdown-item-selected-hover-background-color: $background-base !default;
+$dropdown-item-selected-hover-color: $text-brand !default;
+$dropdown-item-transition: all 0.2s ease !default;
+$dropdown-filter-border: $stroke-brand-weak !default;
+$dropdown-filter-padding: 1rem 0 0.5rem !default;
+$dropdown-open-background-color: $background-base !default;
+$dropdown-open-border: 2px solid $stroke-brand-strong !default;
+$dropdown-panel-padding: 0 $dropdown-horizontal-padding !default;
+$dropdown-panel-border: $stroke-brand-weak !default;
+$dropdown-panel-shadow: var(--rz-shadow-4) !default;
+$dropdown-chips-padding-block: 0.5rem !default;
+$dropdown-chips-padding-inline: 0.5rem 0.75rem !default;
+
+$multiselect-checkbox-margin-block: 0 !default;
+$multiselect-checkbox-margin-inline: 0 0.75rem !default;
+
+
+
+// ── Tabs ───────────────────────────────────────────────
 $tabs-padding: 1rem !default;
 $tabs-shadow: none !default;
 $tabs-border: none !default;
@@ -777,15 +660,15 @@ $tabs-tab-letter-spacing: 0 !default;
 $tabs-tab-padding-block: 0.75rem !default;
 $tabs-tab-padding-inline: 1rem !default;
 $tabs-tab-background-color: transparent !default;
-$tabs-tab-color: var(--rz-text-secondary-color) !default;
-$tabs-tab-selected-color: var(--rz-primary) !default;
-$tabs-tab-selected-top-border-color: var(--rz-primary) !default;
-$tabs-tab-selected-bottom-border-color: var(--rz-primary) !default;
-$tabs-tab-hover-background-color: var(--rz-base-100) !default;
-$tabs-tab-hover-color: var(--rz-primary) !default;
-$tabs-tab-focus-background-color: var(--rz-base-100) !default;
-$tabs-tab-focus-color: var(--rz-primary) !default;
-$tabs-tab-panels-border: var(--rz-border-base-300) !default;
+$tabs-tab-color: $text-weak !default;
+$tabs-tab-selected-color: $brand-light-1000 !default;
+$tabs-tab-selected-top-border-color: $brand-light-1000 !default;
+$tabs-tab-selected-bottom-border-color: $brand-light-1000 !default;
+$tabs-tab-hover-background-color: $background-base !default;
+$tabs-tab-hover-color: $brand-light-1000 !default;
+$tabs-tab-focus-background-color: $background-base !default;
+$tabs-tab-focus-color: $brand-light-1000 !default;
+$tabs-tab-panels-border: $stroke-brand-weak !default;
 $tabs-icon-font-size: var(--rz-icon-size) !default;
 $tabs-icon-margin-inline: -0.25rem 0.5rem !default;
 
@@ -844,8 +727,76 @@ $tabs-icon-margin-inline: -0.25rem 0.5rem !default;
   }
 }
 
-// --- Scrollbar ---
 
-$scrollbar-background-color: transparent !default;
-$scrollbar-color: var(--rz-base-400) !default;
-$scrollbar-border-radius: var(--rz-border-radius) !default;
+// ── Pager ───────────────────────────────────────────────
+$pager-background-color: transparent !default;
+$pager-padding: 0.5rem 1rem !default;
+$pager-border: none !default;
+$pager-button-border-radius: var(--rz-border-radius) !default;
+$pager-button-shadow: inherit !default;
+$pager-numeric-button-background-color: transparent !default;
+$pager-numeric-button-border: $stroke-brand-strong !default;
+$pager-numeric-button-hover-background-color:$background-overlay !default;
+$pager-numeric-button-hover-color: $brand-light-1000 !default;
+$pager-numeric-button-padding: 0.5rem 0.75rem !default;
+$pager-numeric-button-selected-background-color: $brand-light-1000 !default;
+$pager-numeric-button-selected-color: $text-strong !default;
+$pager-numeric-button-selected-border: $brand-light-1000 !default;
+$pager-numeric-button-min-width: 2.5rem !default;
+$pager-back-button-background-color: transparent !default;
+$pager-back-button-color: $text-strong !default;
+$pager-gap: 0.5rem !default;
+$pager-next-button-background-color: transparent !default;
+$pager-next-button-color: $text-strong !default;
+$pager-dropdown-width: 80px !default;
+$pager-summary-padding: 0.75rem !default;
+$pager-summary-font-size: 0.875rem !default;
+$pager-summary-color: $text-weak !default;
+$pager-button-size: "%button-md" !default;
+
+.rz-pager-pages {
+  max-height: 2.5rem;
+}
+
+.rz-pager-element {
+  transition: all 0.2s ease;
+  box-shadow: var(--rz-shadow-0) !important;
+
+  &:hover {
+    box-shadow: var(--rz-shadow-0) !important;
+  }
+
+  &:active {
+    box-shadow: var(--rz-shadow-0) !important;
+  }
+}
+
+// ── Menu ───────────────────────────────────────────────
+$menu-background-color: $background-brand !default;
+$menu-border: $stroke-brand-strong !default;
+$menu-border-radius: var(--rz-border-radius) !default;
+$menu-item-padding-block: 0.625rem !default;
+$menu-item-padding-inline: 1rem !default;
+$menu-item-color: $text-strong !default;
+$menu-item-hover-color: $brand-light-1000 !default;
+$menu-item-hover-background-color: $background-overlay !default;
+$menu-item-selected-color: $brand-light-1000 !default;
+$menu-item-icon-color: $menu-item-color !default;
+$menu-item-icon-hover-color: $menu-item-hover-color !default;
+$menu-top-item-padding-block: 0.625rem !default;
+$menu-top-item-padding-inline: 1rem !default;
+$menu-top-item-color: $rz-white !default;
+$menu-top-item-background-color: $background-brand !default;
+$menu-top-item-hover-color: $rz-white !default;
+$menu-top-item-hover-background-color: $background-raised !default;
+$menu-top-item-selected-color: $rz-white !default;
+$menu-top-item-icon-color: $menu-top-item-color !default;
+$menu-top-item-icon-hover-color: $menu-top-item-hover-color !default;
+$context-menu-padding-block: 0.5rem !default;
+$context-menu-padding-inline: 0 !default;
+$context-menu-box-shadow: var(--rz-shadow-4) !default;
+
+.rz-navigation-item-link,
+.rz-menu-toggle {
+  transition: all 0.2s ease;
+}
