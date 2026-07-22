@@ -52,7 +52,7 @@ $rz-border-radius: 8px !default;
 $rz-root-font-size: 16px !default;
 $rz-body-font-size: 0.875rem !default;
 $rz-body-line-height: 1.429 !default;
-$rz-body-background-color: $background-base !default; 
+$rz-body-background-color: $background-raised !default;
 $rz-text-font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont,
 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji',
 'Segoe UI Emoji', 'Segoe UI Symbol' !default;
@@ -295,13 +295,14 @@ $tree-node-selected-color: var(--rz-primary) !default;
 $tree-node-selected-border-radius: var(--rz-border-radius) !default;
 $tree-node-margin-block: 0 !default;
 $tree-node-margin-inline: 0 !default;
-$tree-node-hover-background-color: var(--rz-base-100) !default;
+$tree-node-hover-background-color: $background-raised !default;
 $tree-node-hover-color: var(--rz-primary) !default;
 $tree-node-toggle-width: 2rem !default;
 $tree-node-toggle-color: var(--rz-text-secondary-color) !default;
 $tree-node-toggle-hover-color: var(--rz-primary) !default;
 $tree-icon-right: 'chevron_right' !default;
 $tree-icon-down: 'expand_more' !default;
+$tree-transition: all 0.2s ease, width 0, height 0 !default;
 
 .rz-tree-toggler {
   position: relative;
@@ -311,15 +312,17 @@ $tree-icon-down: 'expand_more' !default;
 // --- DataList ---
 
 $datalist-shadow: var(--rz-shadow-1) !default;
-$datalist-border: var(--rz-border-base-300) !default;
+$datalist-border: 1px solid $stroke-weak !default;
 $datalist-item-shadow: var(--rz-shadow-0) !default;
-$datalist-item-border: var(--rz-border-base-300) !default;
+$datalist-item-border: 1px solid $stroke-weak !default;
 
 // --- Scheduler ---
 
-$scheduler-border: var(--rz-border-base-300) !default;
-$scheduler-border-color: var(--rz-base-300) !default;
-$scheduler-minor-border-color: var(--rz-base-200) !default;
+$scheduler-border: 1px solid $stroke-weak !default;
+$scheduler-border-color: $stroke-weak !default;
+$scheduler-minor-border-color: $background-raised !default;
+$scheduler-other-month-background-color: $background-raised !default;
+$scheduler-weekend-background-color: $background-raised !default;
 $scheduler-border-radius: var(--rz-border-radius) !default;
 $scheduler-shadow: var(--rz-shadow-1) !default;
 $scheduler-background-color: var(--rz-base-background-color) !default;
@@ -346,17 +349,17 @@ $scheduler-today-button-margin-inline-start: 0.75rem !default;
 $scheduler-today-button-padding: 0.5rem 1rem !default;
 $scheduler-today-button-font-size: 0.875rem !default;
 $scheduler-today-button-text-transform: none !default;
-$scheduler-view-button-border: var(--rz-border-base-300) !default;
+$scheduler-view-button-border: 1px solid $stroke-weak !default;
 $scheduler-view-button-color: var(--rz-text-color) !default;
 $scheduler-view-button-background-color: var(--rz-base-background-color) !default;
 $scheduler-view-selected-color: var(--rz-white) !default;
 $scheduler-view-selected-background-color: var(--rz-primary) !default;
 $scheduler-view-selected-border-color: var(--rz-primary) !default;
-$scheduler-header-background-color: var(--rz-base-100) !default;
+$scheduler-header-background-color: $background-raised !default;
 $scheduler-header-font-size: 0.75rem !default;
 $scheduler-header-text-transform: uppercase !default;
 $scheduler-header-color: var(--rz-text-secondary-color) !default;
-$scheduler-header-border: var(--rz-border-base-300) !default;
+$scheduler-header-border: 1px solid $stroke-weak !default;
 $scheduler-header-padding: 0.5rem 0 !default;
 $scheduler-event-color: var(--rz-white) !default;
 $scheduler-event-background-color: var(--rz-info) !default;
@@ -460,12 +463,13 @@ $input-focus-border: 1px solid $stroke-focused !default;
 
 $input-disabled-border: 1px solid $stroke-strong !default;
 $input-disabled-background-color: $fill-disabled !default;
-$input-disabled-color: $text-disabled !default;
+$input-disabled-color: $text-strong !default;
 $input-disabled-border-block-end: 1px solid $stroke-strong !default;
 
-$input-placeholder-color: $text-weak !default; 
+$input-placeholder-color: $text-weak !default;
 $input-shadow: none !default;
 $input-focus-shadow: none !default;
+$input-transition: all 0.2s ease, width 0, height 0 !default;
 
 // ── Panel ───────────────────────────────────────────────
 $panel-padding: 1.25rem !default;
@@ -474,6 +478,7 @@ $panel-title-font-weight: 600 !default;
 $panel-toggle-icon-background-color: transparent !default;
 $panel-hover-color: $stroke-brand-strong !default;
 $panel-shadow: var(--rz-shadow-1) !default;
+$panel-border-radius: 14px !default;
 
 
 // ── PanelMenu ───────────────────────────────────────────────
@@ -565,6 +570,8 @@ $checkbox-border-radius: 4px !default;
 
 // ── Grid ───────────────────────────────────────────────
 $grid-border-radius: 14px !default;
+$grid-cell-padding: 0.75rem 1rem !default;
+$grid-shadow: var(--rz-shadow-1) !default;
 
 // Grid - Header
 $grid-header-cell-border: none !default;
@@ -583,7 +590,7 @@ $grid-stripe-background-color: transparent !default;
 $grid-hover-background-color: $background-raised !default;
 $grid-hover-color: $text-strong !default;
 
-$grid-selected-background-color: $fill-brand-strong !default;
+$grid-selected-background-color: $brand-light-50 !default;
 $grid-selected-color: $text-strong !default;
 
 $grid-frozen-cell-border:  1px solid $stroke-weak !default;
@@ -800,3 +807,217 @@ $context-menu-box-shadow: var(--rz-shadow-4) !default;
 .rz-menu-toggle {
   transition: all 0.2s ease;
 }
+
+// Nachtrag: folgende Komponenten hatten bisher keinen eigenen Abschnitt.
+// Werte rekonstruiert aus D3.Web/wwwroot/css/odysys-base.css, da die
+// lokalen Aenderungen eines Entwicklers nicht commited wurden.
+
+// ── Alert ───────────────────────────────────────────────
+$alert-background-color: $background-raised !default;
+$alert-box-shadow: none !default;
+$alert-gap: 0.75rem !default;
+$alert-padding: 1rem 1.25rem !default;
+
+// ── Badge ───────────────────────────────────────────────
+$badge-letter-spacing: 0.01rem !default;
+$badge-padding: 0.125rem 0.375rem !default;
+$badge-pill-border-radius: 1rem !default;
+$badge-pill-padding: 0.125rem 0.625rem !default;
+$badge-text-transform: none !default;
+
+// ── Button ───────────────────────────────────────────────
+$button-active-gradient: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)) !default;
+$button-active-shadow: none !default;
+$button-disabled-opacity: 0.4 !default;
+$button-focus-gradient: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) !default;
+$button-focus-shadow: none !default;
+$button-hover-gradient: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) !default;
+$button-hover-shadow: none !default;
+$button-transition: all 0.2s ease, width 0, height 0 !default;
+
+// ── Card ───────────────────────────────────────────────
+$card-border: none !default;
+$card-flat-background-color: $background-raised !default;
+$card-heading-margin-bottom: 0.75rem !default;
+$card-padding: 1.5rem !default;
+
+// ── Carousel ───────────────────────────────────────────────
+$rz-carousel-border-radius: 14px !default;
+$rz-carousel-pager-button-active-border: 0.125rem solid $rz-white !default;
+$rz-carousel-pager-button-background-color: $stroke-strong !default;
+$rz-carousel-pager-button-border: 0.125rem solid $stroke-strong !default;
+
+// ── Chart ───────────────────────────────────────────────
+$chart-axis-color: $stroke-weak !default;
+$chart-tooltip-font-size: 0.8125rem !default;
+$chart-tooltip-item-hover-background-color: $background-raised !default;
+
+// ── Chat ───────────────────────────────────────────────
+$rz-chat-border: 1px solid $stroke-weak !default;
+$rz-chat-header-bottom-border: 1px solid $stroke-weak !default;
+$rz-chat-message-assistant-background-color: $background-raised !default;
+$rz-chat-message-assistant-color: $text-strong !default;
+
+// ── Chip ───────────────────────────────────────────────
+$chip-background-color: $background-raised !default;
+$chip-padding-block: 0.25rem !default;
+$chip-padding-inline: 0.625rem 0.25rem !default;
+
+// ── ColorPicker ───────────────────────────────────────────────
+$colorpicker-panel-border: 1px solid $stroke-weak !default;
+$colorpicker-panel-shadow: var(--rz-shadow-4) !default;
+
+// ── DatePicker ───────────────────────────────────────────────
+$datepicker-calendar-border: 1px solid $stroke-weak !default;
+$datepicker-calendar-border-radius: var(--rz-border-radius) !default;
+$datepicker-calendar-selected-background-color: $brand-light-1000 !default;
+$datepicker-header-background-color: $background-raised !default;
+$datepicker-header-color: $text-strong !default;
+$datepicker-panel-border: 1px solid $stroke-weak !default;
+$datepicker-panel-shadow: var(--rz-shadow-4) !default;
+$datepicker-trigger-icon-color: $text-weak !default;
+
+// ── Dialog ───────────────────────────────────────────────
+$dialog-border-radius: 14px !default;
+$dialog-content-padding: 1.5rem !default;
+$dialog-mask-background-color: rgba(0, 0, 0, 0.4) !default;
+$dialog-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.16) !default;
+$dialog-title-background-color: $rz-white !default;
+$dialog-title-border: 1px solid $stroke-weak !default;
+$dialog-title-font-weight: 600 !default;
+$dialog-title-letter-spacing: 0 !default;
+$dialog-title-line-height: 1.75rem !default;
+$dialog-title-padding-block: 1rem !default;
+$dialog-title-padding-inline: 1.5rem !default;
+
+// ── Editor ───────────────────────────────────────────────
+$editor-separator-background-color: $stroke-weak !default;
+
+// ── Fab ───────────────────────────────────────────────
+$fab-border-radius: 50% !default;
+
+// ── Fieldset ───────────────────────────────────────────────
+$fieldset-border: 1px solid $stroke-weak !default;
+$fieldset-border-radius: var(--rz-border-radius) !default;
+$fieldset-toggle-background-color: transparent !default;
+
+// ── Form / FormField ───────────────────────────────────────────────
+$form-field-filled-background-color: $background-raised !default;
+$form-field-filled-hover-background-color: $background-raised !default;
+$form-field-margin-block: 0.75rem 0 !default;
+
+// ── Gauge ───────────────────────────────────────────────
+$gauge-arc-scale-color: $stroke-weak !default;
+$gauge-pointer-color: $text-strong !default;
+$gauge-scale-color: $stroke-weak !default;
+
+// ── Layout ───────────────────────────────────────────────
+$layout-background-color: $background-raised !default;
+$layout-body-background-color: $background-raised !default;
+$layout-body-padding: 1.5rem !default;
+
+// ── Listbox ───────────────────────────────────────────────
+$listbox-filter-border: 1px solid $stroke-weak !default;
+
+// ── Login ───────────────────────────────────────────────
+$login-register-background-color: $background-raised !default;
+
+// ── Map ───────────────────────────────────────────────
+$map-shadow: var(--rz-shadow-1) !default;
+
+// ── Notification ───────────────────────────────────────────────
+$notification-gap: 0.75rem !default;
+$notification-shadow: var(--rz-shadow-4) !default;
+
+// ── Numeric ───────────────────────────────────────────────
+$numeric-button-disabled-background-color: $stroke-weak !default;
+
+// ── OverlayPanel ───────────────────────────────────────────────
+$overlay-background-color: $rz-white !default;
+$overlay-border: 1px solid $stroke-weak !default;
+$overlay-shadow: var(--rz-shadow-4) !default;
+
+// ── ProgressBar ───────────────────────────────────────────────
+$progressbar-background-color: $stroke-weak !default;
+$progressbar-height: 0.5rem !default;
+
+// ── Radio ───────────────────────────────────────────────
+$radio-active-shadow: none !default;
+$radio-checked-color: $rz-white !default;
+$radio-checked-hover-shadow: none !default;
+$radio-circle-hover-background-color: $background-raised !default;
+$radio-circle-shadow: none !default;
+
+// ── Rating ───────────────────────────────────────────────
+$rating-ban-icon-color: $stroke-strong !default;
+$rating-color: $stroke-strong !default;
+$rating-disabled-opacity: 0.5 !default;
+$rating-focus-color: $brand-light-800 !default;
+
+// ── SelectBar ───────────────────────────────────────────────
+$selectbar-background-color: $rz-white !default;
+$selectbar-border: 1px solid $stroke-strong !default;
+$selectbar-selected-border: 1px solid $brand-light-1000 !default;
+
+// ── Skeleton ───────────────────────────────────────────────
+$skeleton-animation-color: $background-raised !default;
+$skeleton-background-color: $stroke-weak !default;
+
+// ── Slider ───────────────────────────────────────────────
+$slider-border: 1px solid $stroke-weak !default;
+$slider-disabled-border: 1px solid $stroke-weak !default;
+$slider-disabled-handle-background-color: $stroke-strong !default;
+$slider-disabled-range-background-color: $stroke-weak !default;
+$slider-disabled-range-border: 1px solid $stroke-weak !default;
+$slider-handle-hover-shadow: none !default;
+$slider-range-border: 1px solid $brand-light-800 !default;
+
+// ── SplitButton ───────────────────────────────────────────────
+$splitbutton-menu-shadow: var(--rz-shadow-4) !default;
+
+// ── Splitter ───────────────────────────────────────────────
+$splitter-bar-background-color: $background-raised !default;
+
+// ── Steps ───────────────────────────────────────────────
+$steps-number-background-color: $brand-light-1000 !default;
+$steps-number-color: $rz-white !default;
+
+// ── Switch ───────────────────────────────────────────────
+$switch-background-color: $stroke-strong !default;
+$switch-circle-background-color: $rz-white !default;
+
+// ── TextArea ───────────────────────────────────────────────
+$text-area-padding-block: 0.5rem !default;
+$text-area-padding-inline: 0.5rem !default;
+
+// ── TimePicker ───────────────────────────────────────────────
+$timepicker-background-color: $background-raised !default;
+
+// ── TimeSpanPicker ───────────────────────────────────────────────
+$timespanpicker-popup-border: 1px solid $stroke-weak !default;
+$timespanpicker-popup-shadow: var(--rz-shadow-4) !default;
+$timespanpicker-trigger-icon-color: $text-weak !default;
+
+// ── Timeline ───────────────────────────────────────────────
+$rz-timeline-line-color: $stroke-weak !default;
+$rz-timeline-point-background-color: $stroke-strong !default;
+$rz-timeline-point-border: 3px solid $rz-white !default;
+$rz-timeline-point-border-radius: 50% !default;
+
+// ── Toc ───────────────────────────────────────────────
+$rz-toc-link-hover-color: $brand-light-800 !default;
+
+// ── Tooltip ───────────────────────────────────────────────
+$tooltip-background-color: $background-inverse !default;
+$tooltip-font-size: 0.8125rem !default;
+$tooltip-padding: 0.375rem 0.75rem !default;
+$tooltip-shadow: var(--rz-shadow-4) !default;
+
+// ── Upload ───────────────────────────────────────────────
+$upload-button-bar-background-color: $background-raised !default;
+$upload-cancel-background-color: $background-raised !default;
+$upload-choose-active-background-color: $brand-light-800 !default;
+$upload-files-remove-background-color: $stroke-weak !default;
+
+// ── Validator ───────────────────────────────────────────────
+$validator-shadow: 0 4px 12px 0 rgba(199, 58, 58, 0.2) !default;
