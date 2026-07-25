@@ -56,6 +56,7 @@ $teal-light-50:   #1974A80D;            //   5 % – Info Hauch
 $grey-light-1000: #395454E6;            // 180, 32, 33, 0.90
 $grey-light-700:  #4A5454C9;            // 180, 32, 33, 0.65
 $grey-light-500:  #4A54549E;            // 180, 32, 33, 0.45
+$grey-light-300:  #4A545499;            // 0.60 — disabled Text/Icon
 $grey-light-100:  #4A54541A;            // 180, 32, 33, 0.10
 $grey-light-50:  #4A54540A;             // 180, 32, 33, 0.04
 $grey-light-25:  #4A545405;             // 180, 32, 33, 0.02
@@ -85,7 +86,7 @@ $yellow-solid-1000: #FFEB00;           // HSB(55, 100, 100) – Sterne, Badges
 $text-strong:      $grey-light-1000;      // primärer Text (Überschriften, Fließtext)
 $text-weak:        $grey-light-700;       // sekundärer Text
 $text-brand:       $brand-light-1000;     // Textlinks, interaktive Elemente
-$text-disabled:    $grey-light-100;       // deaktivierter Text
+$text-disabled:    $grey-light-300;       // deaktivierter Text
 $text-error:       $red-light-1000;       // Fehler-Text
 $text-warning:     $amber-light-1000;     // Warnungs-Text
 $text-success:     $green-light-1000;     // Erfolgs-Text
@@ -111,7 +112,7 @@ $stroke-information-weak:   $teal-light-200;      // Info dezent
 // ── Icon ───────────────────────────────────────────────
 $icon-neutral:     $grey-light-500;       // neutrales Icon
 $icon-brand:       $brand-light-800;      // Brand-Icon
-$icon-disabled:    $grey-light-100;       // deaktiviertes Icon
+$icon-disabled:    $grey-light-300;       // deaktiviertes Icon
 $icon-error:       $red-light-800;        // Fehler-Icon
 $icon-warning:     $amber-light-800;      // Warnungs-Icon
 $icon-success:     $green-light-800;      // Erfolgs-Icon
