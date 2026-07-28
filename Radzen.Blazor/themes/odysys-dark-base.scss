@@ -1,0 +1,69 @@
+@import 'variables';
+@import 'mixins';
+$base: true;
+$theme-name: odysys-dark;
+$theme-dark: true;
+
+@import 'palettes/odysys-dark';
+@import 'qb-shared-tokens';
+
+@import 'fonts';
+@import 'components';
+
+// Sagt dem Browser, dass native/ungestylte Elemente (<hr>, Formular-Chrome,
+// Scrollbar-Fallback, Textauswahl) den dunklen UA-Stylesatz nutzen sollen
+// statt den hellen Default anzunehmen. Ohne das rendert z. B. ein simples
+// <hr> in der Host-App weiterhin als helle/weisse Linie, weil der Browser
+// nicht weiss, dass die Seite dunkel ist.
+:root {
+  color-scheme: dark;
+}
+
+// _qb-shared-tokens.scss verdrahtet den Aktiv-Indikator der Panel-Menu fest
+// auf $brand-light-1000 (Navy) statt auf eine überschreibbare Variable —
+// hier per Selektor-Override auf den Dark-Mode-sicheren Ton korrigiert
+// (sonst auf dunklem Hintergrund praktisch unsichtbar).
+.panel-menu .navigation-item-wrapper-active:before,
+.rz-panel-menu .rz-navigation-item-wrapper-active:before {
+  background-color: $text-brand;
+}
+
+// Outlined/Text-Varianten der Severity-Buttons (z. B. "Duplizieren" =
+// rz-variant-outlined.rz-primary.rz-shade-default) ziehen Rahmen/Text
+// direkt aus var(--rz-primary)/--rz-secondary/--rz-info/--rz-warning —
+// denselben Variablen, die gefüllte Buttons als (dunkle) Fläche mit
+// weissem Text brauchen. Deshalb hier NICHT die Variable selbst ändern
+// (würde gefüllte Buttons kaputt machen), sondern gezielt Rahmen/Text
+// dieser beiden Varianten auf die bereits geprüften Dark-Mode-Text-Token
+// umbiegen (bestätigt: --rz-primary kompiliert zu #2b3556, auf dunklem
+// Hintergrund < 1.5:1 und praktisch unsichtbar).
+.rz-button.rz-variant-outlined.rz-primary.rz-shade-default,
+.rz-button.rz-variant-outlined.rz-secondary.rz-shade-default {
+  box-shadow: inset 0 0 0 var(--rz-border-width) #{$text-brand};
+  color: #{$text-brand};
+}
+.rz-button.rz-variant-outlined.rz-info.rz-shade-default {
+  box-shadow: inset 0 0 0 var(--rz-border-width) #{$text-information};
+  color: #{$text-information};
+}
+.rz-button.rz-variant-outlined.rz-warning.rz-shade-default {
+  box-shadow: inset 0 0 0 var(--rz-border-width) #{$text-warning};
+  color: #{$text-warning};
+}
+.rz-button.rz-variant-outlined.rz-error.rz-shade-default {
+  box-shadow: inset 0 0 0 var(--rz-border-width) #{$text-error};
+  color: #{$text-error};
+}
+.rz-button.rz-variant-text.rz-primary.rz-shade-default,
+.rz-button.rz-variant-text.rz-secondary.rz-shade-default {
+  color: #{$text-brand};
+}
+.rz-button.rz-variant-text.rz-info.rz-shade-default {
+  color: #{$text-information};
+}
+.rz-button.rz-variant-text.rz-warning.rz-shade-default {
+  color: #{$text-warning};
+}
+.rz-button.rz-variant-text.rz-error.rz-shade-default {
+  color: #{$text-error};
+}
