@@ -92,9 +92,10 @@ $grey-dark-25:   #FFFFFF08;             //   3 % – minimalste Füllung, dekora
 // Bereits in _odysys.scss als "Darkmode"-Primitives angelegt, aber bislang
 // ungenutzt — hier als Background-Elevation nach Buch-Kapitel "Adding depth
 // in dark interfaces" verdrahtet (3 progressiv hellere Flächen).
-$grey-solid-1000: #000000;              // HSB 0,0,0 — für kleinflächige "sunken" Bereiche (Inputs)
 $grey-solid-900: #12171A;               // HSB 227, 30, 10 — Base (Seitenhintergrund)
 $grey-solid-850: #1D2426;               // HSB 227, 25, 15 — Raised (Cards, Modals)
+$grey-solid-825: #232A2D;               // Zwischenstufe zw. Raised/Overlay — eigenständiger Tint für rz-base-100,
+                                         // damit er sich (wie im Light-Theme) von rz-body-background-color abhebt
 $grey-solid-800: #293133;               // HSB 227, 20, 20 — Overlay (Dropdowns, Menüs)
 
 // ── Yellow Solid ─────────────────────────────────────────
@@ -203,7 +204,9 @@ $fill-information-weak:   $teal-dark-50;
 $background-base:      $grey-solid-900;      // dunkelste Fläche — Seitenhintergrund
 $background-raised:    $grey-solid-850;      // Cards, Modals
 $background-overlay:   $grey-solid-800;      // Dropdowns, Overlay-Inhalte (hellste der 3 Flächen)
-$background-sunken:    $grey-solid-1000;     // gesunkener Hintergrund (Inputs) — dunkler als Base
+$background-sunken:    $grey-solid-800;      // gesunkener Hintergrund (Inputs) — echter Input-Ton statt
+                                              // reinem Schwarz (war $grey-solid-1000 = #000000, unsichtbar
+                                              // gegen die restliche Palette); auf Overlay-Niveau angeglichen
 $background-alternate: $grey-solid-850;
 $background-brand:     $brand-light-1000;    // wie $fill-brand-strong: deckend, mit weissem Text ein geschlossenes Paar
 $background-inverse:   $grey-solid-50;       // invertiert gegenüber Dark Mode → helle Fläche (aus _odysys.scss)
@@ -328,7 +331,7 @@ $rz-warning: $amber-dark-1000;
 $rz-danger:  $red-dark-1000;
 $rz-base:         #3A474D;
 $rz-base-50:      $grey-solid-900;
-$rz-base-100:     $grey-solid-850;
+$rz-base-100:     $grey-solid-825;
 $rz-base-200:     $grey-solid-800;
 $rz-base-300:     #3A474D;
 $rz-base-400:     #545E61;
