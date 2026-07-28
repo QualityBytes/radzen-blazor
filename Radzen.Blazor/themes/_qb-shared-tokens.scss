@@ -203,6 +203,19 @@ $rz-theme-colors-map: map-merge(
     "on-danger-dark": $rz-white,
     "on-danger-darker": $rz-white,
 
+    // Radzen's built-in component classes (.rz-button.rz-error, .rz-badge-error,
+    // .rz-shade-lighter etc.) reference the "error" token family rather than
+    // "danger". Alias 1:1 onto the existing danger values so those classes render.
+    "error": $red-light-1000,
+    "error-light": $red-light-800,
+    "error-lighter": $red-light-200,
+    "error-dark": $rz-danger-dark,
+
+    "on-error": $rz-white,
+    "on-error-light": $rz-white,
+    "on-error-lighter": $red-light-1000,
+    "on-error-dark": $rz-white,
+
     "series-1": $rz-series-1,
     "series-2": $rz-series-2,
     "series-3": $rz-series-3,
