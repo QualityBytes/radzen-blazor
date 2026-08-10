@@ -286,8 +286,25 @@ Kunde / Projekt per `@import` und überschreiben nur Deltas.
 Variablen, die nichts importiert. InvyFlow und QB haben überhaupt kein
 Dark-Theme.
 
-- [ ] `palettes/_qb-dark.scss` anlegen — die fehlende Basis. Inhalt aus
-      `_odysys-dark.scss` ableiten, aber auf QB-Markenfarben.
+- [x] `palettes/_qb-dark.scss` anlegen — die fehlende Basis
+- [x] Entry Points `qb-dark.scss` und `qb-dark-base.scss`
+
+- [ ] **`on-primary` bei QB klären — Markenfrage, nicht Dark-spezifisch.**
+      Weisser Text auf der QB-Markenfläche `#93D5D9` erreicht **1.65:1**,
+      die Farb-Map setzt `"on-primary"` aber auf `$rz-white`. Schwarzer Text
+      käme auf 12.76:1.
+
+      Wichtig: Das **Light-Theme hat dieselbe Paarung** — der Befund ist beim
+      Bau der Dark-Basis nur aufgefallen, nicht dort entstanden. Betrifft
+      jeden gefüllten Primary-Button in beiden QB-Themes.
+
+      Zwei Wege, beide brauchen eine Markenentscheidung:
+      - QB bekommt einen dunkleren `$brand-fill-*`-Ton (Odysys-Modell)
+      - oder `"on-primary"` wird pro Palette überschreibbar und QB setzt
+        Schwarz
+
+      Bei Odysys tritt das Problem nicht auf: `#2B3556` trägt weissen Text
+      mit 12.03:1.
 - [ ] `palettes/_odysys-dark.scss` auf `@import 'qb-dark'` + Deltas umstellen.
       Erwartete Schrumpfung ähnlich wie beim Light-Theme.
 - [ ] Entry Points `qb-dark.scss` und `qb-dark-base.scss` anlegen
@@ -300,10 +317,17 @@ Farb-Map auf modus-benannte Primitive zeigten: eine QB-Dark-Basis hätte den
 Fehler nur vervielfacht. Mit Schritt 2b und der Rollen-Benennung ist das
 erledigt.
 
-Beim Bau der QB-Dark-Basis gilt: **beide Rampen anlegen.** `*-fill-*` bleibt
-der deckende Ton des Light-Themes (trägt weissen Text), `*-accent-*` ist der
-aufgehellte Ton für Text, Rahmen und Icons. `_odysys-dark.scss` ist die
-Vorlage.
+**Erkenntnis aus dem Bau der QB-Dark-Basis:** Die beiden Marken verhalten sich
+spiegelbildlich, und das Zwei-Rampen-Modell trägt beide Fälle.
+
+| | als Fläche (weisser Text) | als Akzent auf Dunkel |
+|---|---|---|
+| Odysys `#2B3556` | 12.03:1 ✓ | 1.50:1 ✗ → braucht aufgehellten Akzent |
+| QB `#93D5D9` | 1.65:1 ✗ | 9.58:1 ✓ → braucht dunklere Fläche |
+
+Bei QB sind `accent` und `fill` deshalb identisch — die Marke *ist* schon der
+Akzent. Eine Dark-Palette muss also nicht zwingend zwei verschiedene Rampen
+haben; sie muss nur beide Rollen benennen können.
 
 ### Danach: Build-Matrix verkleinern
 
