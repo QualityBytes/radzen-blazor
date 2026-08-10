@@ -175,7 +175,7 @@ $grid-stripe-background-color: transparent !default;
 $grid-hover-background-color: $background-raised !default;
 $grid-hover-color: $text-strong !default;
 
-$grid-selected-background-color: $brand-light-50 !default;
+$grid-selected-background-color: $fill-brand-weak !default;
 $grid-selected-color: $text-strong !default;
 
 $grid-frozen-cell-border:  1px solid $stroke-weak !default;
@@ -278,7 +278,7 @@ $pager-numeric-button-hover-color: $text-brand !default;
 $pager-numeric-button-padding: 0.5rem 0.75rem !default;
 $pager-numeric-button-selected-background-color: $fill-brand-strong !default;
 $pager-numeric-button-selected-color: $rz-white !default;
-$pager-numeric-button-selected-border: $brand-light-1000 !default;
+$pager-numeric-button-selected-border: $stroke-selected !default;
 $pager-numeric-button-min-width: 2.5rem !default;
 $pager-back-button-background-color: transparent !default;
 $pager-back-button-color: $text-strong !default;
