@@ -55,16 +55,15 @@ Abgeschlossen. `_qb-shared-tokens.scss` enthält keine CSS-Selektoren mehr
 - [x] Patch 7 durch `$panel-menu-item-active-indicator: $text-brand` ersetzt
 - [x] Selektor-Override für den Panel-Menü-Indikator aus `odysys-dark.scss` entfernt
 
-**Abweichung vom Plan:** Die Datei liegt flach als `themes/_qb-patches.scss`,
-nicht als `themes/qb/_patches.scss`. Bei Schritt 2 entscheiden (siehe D3).
+Die Datei lag zunächst flach als `themes/_qb-patches.scss` und ist mit
+Schritt 2 nach `qb/_patches.scss` gewandert.
 
 ---
 
-## Schritt 2 — §1 aufteilen ⬜
+## Schritt 2 — §1 aufteilen ✅
 
-`_qb-shared-tokens.scss` §1 (Zeile 1–387) in eigene Dateien zerlegen.
-Der wertvollste Teil ist die Farb-Map: dort sitzt die Ursache mehrerer
-Dark-Mode-Fehler.
+§1 ist in eigene Dateien zerlegt. Der wertvollste Teil war die Farb-Map:
+dort saß die Ursache mehrerer Dark-Mode-Fehler.
 
 - [x] `qb/_constants.scss` — Schattierungen, Theme-Konstanten, semantische
       Text-/Rahmen-/Schattenwerte (97 Zeilen)
@@ -121,7 +120,8 @@ im Dark-Theme dunkles Navy und trägt weissen Text (`--rz-on-primary-light`).
 Das Paar Fläche/Text ist geschlossen. Ein Umbiegen auf die Dark-Primitive
 (hellen Periwinkle) würde weissen Text auf hellem Grund ergeben.
 
-Daraus folgt eine offene Design-Frage, siehe unten.
+Daraus folgt eine offene Design-Frage:
+
 - [ ] **Primitiv-Benennung — braucht eine Design-Entscheidung, kein Rename.**
 
       Ursprünglich war geplant, schlicht `$brand-light-1000` → `$brand-1000`
@@ -144,7 +144,9 @@ Daraus folgt eine offene Design-Frage, siehe unten.
       Dark-Paletten laufen sie auseinander. Erst danach lässt sich das
       Fake-Set in `_odysys-dark.scss` auflösen (192 → ~144 Variablen).
 
-      Zu entscheiden: Namensschema und ob das jetzt oder nach Schritt 3 kommt.
+      Zu entscheiden: das Namensschema. Schritt 3 ist inzwischen durch, die
+      Frage ist also der nächste Blocker — an ihr hängen sowohl die zwei
+      offenen Primitiv-Referenzen oben als auch der gesamte Dark-Mode-Umbau.
 - [ ] **§4-Mapping der Paletten prüfen.** Das `$rz-*`-Mapping am Ende jeder
       Palette ist teilweise wirkungslos: `$rz-secondary` wird nur noch für die
       berechneten `-dark`/`-darker`-Schattierungen gelesen, der Basiswert kommt
@@ -152,18 +154,22 @@ Daraus folgt eine offene Design-Frage, siehe unten.
 
 ---
 
-## Schritt 3 — §2 pro Komponente aufteilen ⬜
+## Schritt 3 — §2 pro Komponente aufteilen ✅
 
-`_qb-shared-tokens.scss` §2 (Zeile 388–904): 58 Abschnitte, 352 Variablen,
-517 Zeilen. Mechanisch, keine Wertänderungen — gut stückelbar.
+§2 lag als 61 Abschnitte in einer Datei und liegt jetzt in `qb/tokens/`.
+Rein mechanisch, keine Wertänderungen.
 
-- [ ] `qb/tokens/_<komponente>.scss` je Abschnitt anlegen
-- [ ] Benennung **1:1 wie `components/blazor/`**, auch bei kleinen Dateien.
-      Regel: „Tabs sieht falsch aus" → `qb/tokens/_tabs.scss`, ohne Nachdenken.
-      Nicht nur die großen Abschnitte auslagern — das zerstört die
-      Vorhersagbarkeit, die den Split überhaupt lohnend macht.
-- [ ] Sammel-Import in `qb/_tokens.scss`
-- [ ] Kompilat gegen Baseline prüfen
+`_qb-shared-tokens.scss` ist damit reiner Orchestrator mit fünf Imports:
+**1036 → 24 Zeilen** über die drei Schritte.
+
+- [x] 61 Abschnitte nach `qb/tokens/_<komponente>.scss` aufgeteilt
+- [x] Benennung 1:1 wie `components/blazor/`. Zwei Ausnahmen ohne
+      gleichnamiges Bauteil, benannt nach dem Variablen-Präfix, Konsument im
+      Dateikopf vermerkt: `_timepicker.scss` (gelesen von `_datepicker.scss`),
+      `_validator.scss` (gelesen von `_form.scss`).
+- [x] Sammel-Import in `qb/_tokens.scss`, Reihenfolge wie im Original
+- [x] Kompilat geprüft: alle fünf Themes byte-identisch, 484 Variablen
+      vorher wie nachher
 
 **Warum §2 überhaupt existiert:** `components/blazor/` ist Radzen-Upstream und
 hat null eigene Commits — das soll so bleiben, damit Updates mergebar sind.
