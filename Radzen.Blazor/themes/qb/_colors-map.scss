@@ -67,7 +67,7 @@ $rz-theme-colors-map: map-merge(
 
     "on-primary": $rz-white,
     "on-primary-light": $rz-white,
-    "on-primary-lighter": $brand-light-1000,
+    "on-primary-lighter": $text-brand,
     "on-primary-dark": $rz-white,
     "on-primary-darker": $rz-white,
 
@@ -88,7 +88,7 @@ $rz-theme-colors-map: map-merge(
 
     "on-secondary": $rz-white,
     "on-secondary-light": $rz-white,
-    "on-secondary-lighter": $brand-light-1000,
+    "on-secondary-lighter": $text-brand,
     "on-secondary-dark": $rz-white,
     "on-secondary-darker": $rz-white,
 
@@ -105,7 +105,7 @@ $rz-theme-colors-map: map-merge(
 
     "on-info": $rz-white,
     "on-info-light": $rz-white,
-    "on-info-lighter": $teal-light-1000,
+    "on-info-lighter": $text-information,
     "on-info-dark": $rz-white,
     "on-info-darker": $rz-white,
 
@@ -122,7 +122,7 @@ $rz-theme-colors-map: map-merge(
 
     "on-success": $rz-white,
     "on-success-light": $rz-white,
-    "on-success-lighter": $green-light-1000,
+    "on-success-lighter": $text-success,
     "on-success-dark": $rz-white,
     "on-success-darker": $rz-white,
 
@@ -139,7 +139,7 @@ $rz-theme-colors-map: map-merge(
 
     "on-warning": $rz-white,
     "on-warning-light": $rz-white,
-    "on-warning-lighter": $amber-light-1000,
+    "on-warning-lighter": $text-warning,
     "on-warning-dark": $rz-white,
     "on-warning-darker": $rz-white,
 
@@ -157,7 +157,7 @@ $rz-theme-colors-map: map-merge(
     
     "on-danger": $rz-white,
     "on-danger-light": $rz-white,
-    "on-danger-lighter": $red-light-1000,
+    "on-danger-lighter": $text-error,
     "on-danger-dark": $rz-white,
     "on-danger-darker": $rz-white,
 
@@ -171,7 +171,7 @@ $rz-theme-colors-map: map-merge(
 
     "on-error": $rz-white,
     "on-error-light": $rz-white,
-    "on-error-lighter": $red-light-1000,
+    "on-error-lighter": $text-error,
     "on-error-dark": $rz-white,
 
     "series-1": $rz-series-1,
