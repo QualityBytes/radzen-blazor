@@ -251,8 +251,8 @@ $tabs-tab-padding-inline: 1rem !default;
 $tabs-tab-background-color: transparent !default;
 $tabs-tab-color: $text-weak !default;
 $tabs-tab-selected-color: $text-brand !default;
-$tabs-tab-selected-top-border-color: $brand-light-1000 !default;
-$tabs-tab-selected-bottom-border-color: $brand-light-1000 !default;
+$tabs-tab-selected-top-border-color: $stroke-selected !default;
+$tabs-tab-selected-bottom-border-color: $stroke-selected !default;
 $tabs-tab-hover-background-color: $background-base !default;
 $tabs-tab-hover-color: $text-brand !default;
 $tabs-tab-focus-background-color: $background-base !default;
@@ -276,7 +276,7 @@ $pager-numeric-button-border: $stroke-brand-strong !default;
 $pager-numeric-button-hover-background-color:$background-overlay !default;
 $pager-numeric-button-hover-color: $text-brand !default;
 $pager-numeric-button-padding: 0.5rem 0.75rem !default;
-$pager-numeric-button-selected-background-color: $brand-light-1000 !default;
+$pager-numeric-button-selected-background-color: $fill-brand-strong !default;
 $pager-numeric-button-selected-color: $rz-white !default;
 $pager-numeric-button-selected-border: $brand-light-1000 !default;
 $pager-numeric-button-min-width: 2.5rem !default;
@@ -380,7 +380,7 @@ $colorpicker-panel-shadow: var(--rz-shadow-4) !default;
 // ── DatePicker ───────────────────────────────────────────────
 $datepicker-calendar-border: 1px solid $stroke-weak !default;
 $datepicker-calendar-border-radius: var(--rz-border-radius) !default;
-$datepicker-calendar-selected-background-color: $brand-light-1000 !default;
+$datepicker-calendar-selected-background-color: $fill-brand-strong !default;
 $datepicker-header-background-color: $background-raised !default;
 $datepicker-header-color: $text-strong !default;
 $datepicker-panel-border: 1px solid $stroke-weak !default;
@@ -462,7 +462,7 @@ $radio-circle-shadow: none !default;
 $rating-ban-icon-color: $stroke-strong !default;
 $rating-color: $stroke-strong !default;
 $rating-disabled-opacity: 0.5 !default;
-$rating-focus-color: $brand-light-800 !default;
+$rating-focus-color: $stroke-brand-strong !default;
 
 // ── SelectBar ───────────────────────────────────────────────
 $selectbar-background-color: $rz-white !default;
@@ -489,7 +489,7 @@ $splitbutton-menu-shadow: var(--rz-shadow-4) !default;
 $splitter-bar-background-color: $background-raised !default;
 
 // ── Steps ───────────────────────────────────────────────
-$steps-number-background-color: $brand-light-1000 !default;
+$steps-number-background-color: $fill-brand-strong !default;
 $steps-number-color: $rz-white !default;
 
 // ── Switch ───────────────────────────────────────────────
