@@ -1,0 +1,16 @@
+// InvyFlow Color Palette — Dark Mode
+// ==================================
+// Dark-Gegenstück zu _invyflow.scss. Erbt von der QB-Dark-Basis und
+// definiert nur die Abweichungen — derzeit keine.
+//
+// ⚠ Dieselbe Reihenfolge-Regel wie im Light-Zweig: Primitive VOR dem
+//   Import, semantische Token und §4-Mapping danach. Details im Kopf von
+//   _qb-dark.scss, Vorbild mit echten Deltas ist _odysys-dark.scss.
+
+// InvyFlow-Primitive (vor der Basis):
+// $brand-accent-1000: #...;
+// $brand-fill-1000: #...;
+
+@import 'qb-dark';
+
+// InvyFlow-Token und Radzen-Mapping (nach der Basis):

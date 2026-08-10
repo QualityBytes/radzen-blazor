@@ -1,0 +1,15 @@
+@import 'variables';
+@import 'mixins';
+$base: true;
+$theme-name: invyflow-dark;
+$theme-dark: true;
+
+@import 'palettes/invyflow-dark';
+@import 'qb-shared-tokens';
+
+@import 'fonts';
+@import 'components';
+
+:root {
+  color-scheme: dark;
+}

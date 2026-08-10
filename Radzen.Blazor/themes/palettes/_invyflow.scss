@@ -1,24 +1,27 @@
 // InvyFlow Color Palette
 // ======================
-// Builds on top of QualityBytes corporate palette.
-// Override specific values here as InvyFlow branding evolves.
+// Eigenes QB-Produkt. Erbt von der QB-Basis und definiert nur die
+// Abweichungen — derzeit keine, InvyFlow nutzt die QB-Markenfarben.
+//
+// ⚠ Die Position eines Deltas entscheidet, ob es wirkt. Eine Regel:
+//
+//   VOR dem Import   alles, was _qb.scss selbst weiterverarbeitet —
+//                    also die Primitive ($brand-fill-*, $grey-light-* …),
+//                    aus denen §2 die semantischen Token berechnet.
+//                    Danach gesetzt kämen sie dort nicht mehr an, ohne
+//                    dass irgendetwas warnt.
+//
+//   NACH dem Import  alles, was _qb.scss nur definiert, aber nicht selbst
+//                    liest — semantische Token ($text-brand, $fill-* …)
+//                    und das §4-Mapping ($rz-primary …). Diese dürfen die
+//                    Basis-Primitive referenzieren.
+//
+// Vorbild mit echten Deltas: palettes/_odysys.scss
 
-// ⚠ ACHTUNG — die Position der Deltas entscheidet, ob sie wirken.
-//
-// Für Werte, die _qb.scss selbst weiterverarbeitet (alle Primitive wie
-// $brand-fill-1000 und alle semantischen Token wie $text-brand), gehört
-// das Delta VOR den Import — sonst kommt es nicht an. SCSS wertet sofort
-// aus: setzt man $brand-fill-1000 nach dem Import, hält $fill-brand-strong
-// längst den QB-Wert.
-//
-// Voraussetzung dafür ist, dass _qb.scss !default nutzt. Das ist noch
-// NICHT umgestellt (siehe themes/TODO.md, "Paletten-Vererbung") — im
-// Dark-Zweig ist es bereits so, siehe _odysys-dark.scss als Vorbild.
-//
-// Bis dahin funktionieren hier zuverlässig nur Werte, die _qb.scss nicht
-// weiterverarbeitet — etwa das §4-Mapping ($rz-primary & Co.).
+// InvyFlow-Primitive (vor der Basis):
+// $brand-fill-1000: #...;
 
 @import 'qb';
 
-// InvyFlow-Deltas (ohne !default):
+// InvyFlow-Token und Radzen-Mapping (nach der Basis):
 // $rz-primary: #...;
