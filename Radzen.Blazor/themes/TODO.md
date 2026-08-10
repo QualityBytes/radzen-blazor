@@ -6,9 +6,9 @@ Ziel der Architektur: **eine QB-Basis, davon abgeleitet Produkte (InvyFlow) und
 Kunden (Odysys), optional darunter Projekte.** Jede Ableitung besteht nur aus
 Deltas, nie aus Kopien.
 
-Reihenfolge der Schritte 1–4 ist bindend: Schritt 4 (README) dokumentiert die
-Struktur, die Schritt 2 und 3 erst herstellen. Alles andere in dieser Liste
-läuft unabhängig davon.
+**Schritte 1–4 sind abgeschlossen**, ebenso Paletten-Vererbung und Dark Mode.
+Das Zielmodell steht: `themes/README.md` beschreibt es. Was hier noch offen
+ist, sind Einzelposten — keiner davon blockiert einen anderen.
 
 **Arbeitsweise:** Nach jedem abgeschlossenen Schritt ein Commit — nicht erst am
 Ende. Ein Schritt gilt als abgeschlossen, wenn das Kompilat gegen die Baseline
@@ -183,68 +183,68 @@ hat null eigene Commits — das soll so bleiben, damit Updates mergebar sind.
 
 ---
 
-## Schritt 4 — `themes/README.md` schreiben ⬜
+## Schritt 4 — `themes/README.md` schreiben ✅
 
-**Bewusst als letzter Schritt.** Erst wenn Schritt 2 und 3 durch sind, stehen
-Ordnerstruktur und Dateinamen fest — eine früher geschriebene README wäre
-sofort veraltet.
+Geschrieben, nachdem Struktur und Paletten-Vererbung standen. Alle Zahlen
+und Codeauszüge sind gegen den Code geprüft; zwei waren beim Schreiben
+falsch und wurden korrigiert.
 
 Zielgruppe: eine Entwicklerin, die das Repo zum ersten Mal öffnet, oder ein
 neuer Chat ohne Kontext. Nach dem Lesen muss klar sein, wofür jede Datei da ist
 und wo man für eine gegebene Änderung hinfassen muss.
 
-- [ ] `themes/README.md` anlegen
+- [x] `themes/README.md` anlegen
 
 ### Was drinstehen muss
 
-- [ ] **Das Schichtenmodell** — wer erbt von wem, und warum:
+- [x] **Das Schichtenmodell** — wer erbt von wem, und warum:
       `Radzen-Core → QB-Basis → Produkt/Kunde → Projekt`.
       Konkret einordnen: Radzen = Fremdcode, QB = unsere Basis,
       InvyFlow = eigenes Produkt, Odysys = Kunde, SKAI4 = dessen Projekt.
       Wichtig: die Projektebene ist **optional** — soll beim Kunden alles gleich
       aussehen, existiert schlicht keine Projektdatei. Kein Flag, kein Sonderfall.
-- [ ] **Die Kaskade über `!default`** — das Kernprinzip. Paletten definieren
+- [x] **Die Kaskade über `!default`** — das Kernprinzip. Paletten definieren
       Farben *ohne* `!default` und gewinnen dadurch immer; alles darunter nutzt
       `!default` und füllt nur Lücken. Wer zuerst kommt, gewinnt.
       Reihenfolge: Palette → Shared Tokens → Component-Defaults → CSS-Variablen.
-- [ ] **Entry Points vs. Partials** — nur `*.scss` ohne führenden Unterstrich
+- [x] **Entry Points vs. Partials** — nur `*.scss` ohne führenden Unterstrich
       werden kompiliert (`Radzen.Blazor.csproj`, Zeile 70), jede wird eine
       eigene `.css` in `wwwroot/css/`. Partials (`_*.scss`) werden nur importiert.
       Erklären, warum ein Entry Point nur ~9 Zeilen hat.
-- [ ] **Die Dateitypen** je eine Zeile: Paletten (nur Farbe, §1 Primitive /
+- [x] **Die Dateitypen** je eine Zeile: Paletten (nur Farbe, §1 Primitive /
       §2 Semantic / §3 Chart Series / §4 Radzen-Mapping), Shared Tokens
       (Struktur), `components/blazor/` (Radzen-Upstream, **unangetastet**),
       `_css-variables.scss` (übersetzt SCSS → `--rz-*` in `:root`),
       `_qb-patches.scss` (was sich nicht als Token ausdrücken lässt).
-- [ ] **Die Theme-Varianten** — was `-base`, `-dark` und `-wcag` bedeuten.
+- [x] **Die Theme-Varianten** — was `-base`, `-dark` und `-wcag` bedeuten.
       `$base: true` = nur `.rz-*`-Klassen, keine nackten `h1`/`body`/Scrollbars;
       für Host-Apps mit eigenem CSS-Reset.
-- [ ] **Entscheidungstabelle: "Ich will X ändern — wo fasse ich hin?"**
+- [x] **Entscheidungstabelle: "Ich will X ändern — wo fasse ich hin?"**
       Farbe → Palette. Abstand/Radius/Struktur für alle QB-Themes →
       Shared Tokens. Nur für einen Kunden → dessen Palette. Komponente stylen →
       Token-Datei. Regel, die sich nicht als Token ausdrücken lässt → Patches
       (und dort begründen, warum).
-- [ ] **Kochrezept: neues Produkt / neuer Kunde / neues Projekt anlegen.**
+- [x] **Kochrezept: neues Produkt / neuer Kunde / neues Projekt anlegen.**
       Palette mit `@import` der Elternpalette + Deltas, dazu die Entry Points.
       `palettes/_invyflow.scss` als Vorbild nennen.
-- [ ] **Warum `components/blazor/` tabu ist** — 85 Upstream-Dateien, null eigene
+- [x] **Warum `components/blazor/` tabu ist** — 85 Upstream-Dateien, null eigene
       Commits, damit Radzen-Updates mergebar bleiben. Deshalb existiert die
       Override-Ebene in den Tokens.
-- [ ] **Der Verifikations-Workflow** (Baseline-Compile + regelgranularer Diff) —
+- [x] **Der Verifikations-Workflow** (Baseline-Compile + regelgranularer Diff) —
       aus dieser TODO übernehmen, sobald sie abgearbeitet ist.
-- [ ] **Auslieferung** — wie das kompilierte CSS in eine App kommt. Sobald der
+- [x] **Auslieferung** — wie das kompilierte CSS in eine App kommt. Sobald der
       Punkt unter „Auslieferungskette" geklärt ist, hier den Soll-Weg
       dokumentieren statt des heutigen Handkopie-Zustands.
 
 ### Nicht vergessen
 
-- [ ] Konkrete Beispiele statt Abstraktion. Ein durchgerechneter Pfad sagt mehr
+- [x] Konkrete Beispiele statt Abstraktion. Ein durchgerechneter Pfad sagt mehr
       als drei Absätze Theorie — z. B. wie `$brand-1000` aus der Odysys-Palette
       über die Farb-Map und `_css-variables.scss` als `--rz-primary` im Button
       landet.
-- [ ] Zeilennummern-Verweise sparsam einsetzen, die veralten. Dateinamen und
+- [x] Zeilennummern-Verweise sparsam einsetzen, die veralten. Dateinamen und
       Variablennamen sind stabiler.
-- [ ] Kurz halten. Wer das liest, will loslegen, nicht ein Handbuch durcharbeiten.
+- [x] Kurz halten. Wer das liest, will loslegen, nicht ein Handbuch durcharbeiten.
 
 ---
 
