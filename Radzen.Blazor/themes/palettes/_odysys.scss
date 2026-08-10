@@ -1,254 +1,78 @@
 // Odysys [SKAI4] Corporate Color Palette
 // =========================================================
-// Nachfolgend werden die Farbwerte für Odysys [SKAI4] definiert.
-// Diese Datei definiert ausschliesslich Farben – OHNE !default,
-// damit sie in _qb-shared-tokens.scss immer bevorzugt werden.
-
-// Struktur:
-// §1: Farben – Farbwerte
-// §2: Farbtoken
-// §3: Chart Series (Datenvisualisierung)
+// Erbt von der QB-Basis und definiert nur die Abweichungen. Alles Übrige —
+// Severity-Rampen, semantische Token, Chart-Serien, Radzen-Mapping —
+// kommt aus _qb.scss und wird dort gepflegt.
+//
+// ⚠ Die Position eines Deltas entscheidet, ob es wirkt. Eine Regel:
+//
+//   VOR dem Import   alles, was _qb.scss selbst weiterverarbeitet —
+//                    also die Primitive, aus denen §2 die semantischen
+//                    Token berechnet. Danach gesetzt kämen sie dort nicht
+//                    mehr an, ohne dass irgendetwas warnt.
+//
+//   NACH dem Import  alles, was _qb.scss nur definiert, aber nicht selbst
+//                    liest — semantische Token und das §4-Mapping. Diese
+//                    dürfen die Basis-Primitive referenzieren.
 
 // ═══════════════════════════════════════════════════════════
-//  §1  Farbwerte
+//  Deltas VOR der Basis — Primitive
 // ═══════════════════════════════════════════════════════════
 
-// ── Base ───────────────────────────────────────────────
-$rz-white: #ffffff;
-$rz-black: #000000;
+// ── Brand ──────────────────────────────────────────────
+// Navy statt QB-Cyan. Als Fläche mit weissem Text 12.03:1; als Akzent auf
+// dunklem Grund unbrauchbar (1.50:1) — deshalb hat das Dark-Theme eine
+// eigene accent-Rampe, siehe _odysys-dark.scss.
+// Grundfarbe: HSB 227, 50, 34
+$brand-fill-1000: #2B3556FF;            // 100 % – Markenfarbe voll deckend
+$brand-fill-800:  #2B3556CC;            //  80 % – Brand abgeschwächt
+$brand-fill-200:  #2B355633;            //  20 % – Brand sehr leicht
+$brand-fill-50:   #2B35560D;            //   5 % – Brand Hauch
 
-// ── Brand ───────────────────────────────────────────────
-// Zwei Rampen, benannt nach ihrer ROLLE statt nach dem Modus:
-//
-//   fill    deckende Markenfläche, die weissen Text trägt
-//           (Primary-Buttons, Header, --rz-primary als Hintergrund)
-//   accent  Markenton, der GEGEN den Theme-Hintergrund lesbar sein muss
-//           (Text, Rahmen, Icons, dezente Tints)
-//
-// Im Light-Theme sind beide identisch — deshalb sind die accent-Werte hier
-// schlicht Aliase. Im Dark-Theme laufen sie auseinander: die Fläche bleibt
-// dunkel (weisser Text!), der Akzent wird hell. Genau deshalb heissen sie
-// nicht mehr -light-/-dark-: der Modus ist nicht das Unterscheidende.
-// Grundfarbe: HSB 227, 50, 34 (Navy)
-$brand-fill-1000: #2B3556FF;           // 100 % – Markenfarbe voll deckend
-$brand-fill-800:  #2B3556CC;           //  80 % – Brand abgeschwächt
-$brand-fill-200:  #2B355633;           //  20 % – Brand sehr leicht
-$brand-fill-50:   #2B35560D;           //   5 % – Brand Hauch
-
-$brand-accent-1000: $brand-fill-1000;
-$brand-accent-800:  $brand-fill-800;
-$brand-accent-200:  $brand-fill-200;
-$brand-accent-50:   $brand-fill-50;
-
-// ── Red – Error / Danger ───────────────────────────────────────────────
-// Grundfarbe: HSB 0, 68, 78 
-$red-fill-1000: #C73A3AFF;             // 100 % – Fehler voll deckend
-$red-fill-800:  #C73A3ACC;             //  80 % – Fehler abgeschwächt
-$red-fill-200:  #C73A3A24;             //  14 % – Fehler sehr leicht
-$red-fill-50:   #C73A3A0D;             //   5 % – Fehler Hauch
-
-$red-accent-1000: $red-fill-1000;
-$red-accent-800: $red-fill-800;
-$red-accent-200: $red-fill-200;
-$red-accent-50: $red-fill-50;
- 
-// ── Amber – Warning ───────────────────────────────────────────────
+// ── Amber – Warning ────────────────────────────────────
+// Angepasst von QB #8F701A (4.32:1 auf #F5F6FA) auf #87691D (4.78:1),
+// damit $text-warning die WCAG-2.1-AA-Mindestanforderung von 4.5:1
+// erreicht. Weisser Text auf dieser Fläche bleibt bei 5.16:1 konform.
 // Grundfarbe: HSB 43, 79, 53
-// Angepasst von #8F701A (4.32:1 auf #F5F6FA) auf #87691D (4.78:1 auf #F5F6FA),
-// damit $text-warning als Textfarbe die WCAG-2.1-AA-Mindestanforderung von 4.5:1 erreicht.
-// Weisser Text auf dieser Farbe (on-warning) bleibt bei 5.16:1 weiterhin konform.
-$amber-fill-1000: #87691DFF;           // 100 % – Warnung voll deckend
-$amber-fill-800:  #87691DCC;           //  80 % – Warnung abgeschwächt
-$amber-fill-200:  #87691D33;           //  20 % – Warnung sehr leicht
-$amber-fill-50:   #87691D0D;           //   5 % – Warnung Hauch
-
-$amber-accent-1000: $amber-fill-1000;
-$amber-accent-800: $amber-fill-800;
-$amber-accent-200: $amber-fill-200;
-$amber-accent-50: $amber-fill-50;
-
-// ── Green – Success ───────────────────────────────────────────────
-// Grundfarbe: HSB 162, 95, 48
-$green-fill-1000: #067A58FF;           // 100 % – Erfolg voll deckend
-$green-fill-800:  #067A58CC;           //  80 % – Erfolg abgeschwächt
-$green-fill-200:  #067A5833;           //  20 % – Erfolg sehr leicht
-$green-fill-50:   #067A580D;           //   5 % – Erfolg Hauch
-
-$green-accent-1000: $green-fill-1000;
-$green-accent-800: $green-fill-800;
-$green-accent-200: $green-fill-200;
-$green-accent-50: $green-fill-50;
-
-// ── Teal – Info ───────────────────────────────────────────────
-// Grundfarbe: HSB 202, 85, 66
-$teal-fill-1000: #1974A8FF;            // 100 % – Info voll deckend
-$teal-fill-800:  #1974A8CC;            //  80 % – Info abgeschwächt
-$teal-fill-200:  #1974A833;            //  20 % – Info sehr leicht
-$teal-fill-50:   #1974A80D;            //   5 % – Info Hauch
-
-$teal-accent-1000: $teal-fill-1000;
-$teal-accent-800: $teal-fill-800;
-$teal-accent-200: $teal-fill-200;
-$teal-accent-50: $teal-fill-50;
+$amber-fill-1000: #87691DFF;
+$amber-fill-800:  #87691DCC;
+$amber-fill-200:  #87691D33;
+$amber-fill-50:   #87691D0D;
 
 // ── Grey ───────────────────────────────────────────────
-$grey-light-1000: #395454E6;            // 180, 32, 33, 0.90
+// Kräftiger als die QB-Basis.
 $grey-light-700:  #4A5454C9;            // 180, 32, 33, 0.65
 $grey-light-500:  #4A54549E;            // 180, 32, 33, 0.45
-$grey-light-300:  #4A545499;            // 0.60 — disabled Text/Icon
-$grey-light-100:  #4A54541A;            // 180, 32, 33, 0.10
-$grey-light-50:  #4A54540A;             // 180, 32, 33, 0.04
-$grey-light-25:  #4A545405;             // 180, 32, 33, 0.02
+$grey-light-300:  #4A545499;            // 0.60 — nur bei Odysys, für disabled
 
 
-// ── Grey Solid ───────────────────────────────────────────────
-$grey-solid-1000: #000000;              // HSB 0,0,0 - Darkmode
-$grey-solid-900: #12171A;               // HSB 230, 30, 10 - Darkmode
-$grey-solid-850: #1D2426;               // HSB 230, 25, 15  - Darkmode
-$grey-solid-800: #293133;               // HSB 230, 20, 20  - Darkmode
-$grey-solid-50: #F5F6FA;                // HSB 0, 0, 98 - Lightmode
-$grey-solid-0:  #FFFFFF;                // HSB 0, 0, 100 - Lightmode
-
-// ── Yellow Solid ───────────────────────────────────────────────
-$yellow-solid-1000: #FFEB00;           // HSB(55, 100, 100) – Sterne, Badges
-
+@import 'qb';
 
 
 // ═══════════════════════════════════════════════════════════
-//  §2 Farbtoken
+//  Deltas NACH der Basis — Token und Radzen-Mapping
 // ═══════════════════════════════════════════════════════════
-// Design-System-Semantik – können in _qb-shared-tokens.scss
-// oder direkt in Komponenten referenziert werden.
 
-
-// ── Text ───────────────────────────────────────────────
-$text-strong:      $grey-light-1000;      // primärer Text (Überschriften, Fließtext)
-$text-weak:        $grey-light-700;       // sekundärer Text
-$text-brand:       $brand-accent-1000;     // Textlinks, interaktive Elemente
-$text-disabled:    $grey-light-300;       // deaktivierter Text
-$text-error:       $red-accent-1000;       // Fehler-Text
-$text-warning:     $amber-accent-1000;     // Warnungs-Text
-$text-success:     $green-accent-1000;     // Erfolgs-Text
-$text-information: $teal-accent-1000;      // Informations-Text
-
-// ── Stroke ─────────────────────────────────────────────
-$stroke-strong:             $grey-light-500;      // kräftiger Rahmen
-$stroke-weak:               $grey-light-100;      // dezenter Rahmen
-$stroke-selected:           $brand-accent-1000;    // ausgewählter Rahmen
-$stroke-focused:            $brand-accent-1000;    // fokussierter Rahmen
-$stroke-disabled:           $grey-light-100;      // deaktivierter Rahmen
-$stroke-brand-strong:       $brand-accent-800;     // Brand kräftig
-$stroke-brand-weak:         $brand-accent-200;     // Brand dezent
-$stroke-error-strong:       $red-accent-800;       // Fehler kräftig
-$stroke-error-weak:         $red-accent-200;       // Fehler dezent
-$stroke-warning-strong:     $amber-accent-800;     // Warnung kräftig
-$stroke-warning-weak:       $amber-accent-200;     // Warnung dezent
-$stroke-success-strong:     $green-accent-800;     // Erfolg kräftig
-$stroke-success-weak:       $green-accent-200;     // Erfolg dezent
-$stroke-information-strong: $teal-accent-800;      // Info kräftig
-$stroke-information-weak:   $teal-accent-200;      // Info dezent
-
-// ── Icon ───────────────────────────────────────────────
-$icon-neutral:     $grey-light-500;       // neutrales Icon
-$icon-brand:       $brand-accent-800;      // Brand-Icon
-$icon-disabled:    $grey-light-300;       // deaktiviertes Icon
-$icon-error:       $red-accent-800;        // Fehler-Icon
-$icon-warning:     $amber-accent-800;      // Warnungs-Icon
-$icon-success:     $green-accent-800;      // Erfolgs-Icon
-$icon-information: $teal-accent-800;       // Info-Icon
-
-// ── Fill ───────────────────────────────────────────────
-$fill-strong:             $grey-light-1000;      // starke Füllung
-$fill-weak:               $grey-light-50;        // dezente Füllung
-$fill-weaker:             $grey-light-25;        // minimalste Füllung
-$fill-hover:              $grey-light-50;        // Hover-Füllung
-$fill-press:              $grey-light-1000; 
-$fill-selected:           $brand-accent-200;     // Press-Füllung -> von brand-light-1000
-$fill-disabled:           $grey-light-100;       // deaktivierte Füllung
-$fill-overlay:            $grey-light-500;       // Overlay-Füllung
-$fill-brand-strong:       $brand-fill-1000;     // Brand stark
-$fill-brand-weak:         $brand-accent-50;       // Brand dezent
-$fill-error-strong:       $red-fill-1000;       // Fehler stark
-$fill-error-weak:         $red-accent-50;         // Fehler dezent
-$fill-warning-strong:     $amber-fill-1000;     // Warnung stark
-$fill-warning-weak:       $amber-accent-50;       // Warnung dezent
-$fill-success-strong:     $green-fill-1000;     // Erfolg stark
-$fill-success-weak:       $green-accent-50;       // Erfolg dezent
-$fill-information-strong: $teal-fill-1000;      // Info stark
-$fill-information-weak:   $teal-accent-50;        // Info dezent
+// ── Disabled ───────────────────────────────────────────
+// QB nutzt hier $grey-light-100 (0.10). Odysys hebt deaktivierten Text und
+// Icons auf 0.60 an.
+$text-disabled:    $grey-light-300;
+$icon-disabled:    $grey-light-300;
 
 // ── Background ─────────────────────────────────────────
-$background-base:      $grey-solid-0;            // Standard-Hintergrund
-$background-raised:    $grey-solid-50;            // erhöhter Hintergrund (Cards, Modals) // TODO: Farbe prüfen -> gleich wie background-base gewesen?
-$background-overlay:   $grey-solid-50;            // Overlay-Oberfläche (Dropdowns, Modal-Inhalt) // TODO: Farbe prüfen -> gleich wie background-base gewesen?
-$background-sunken:    $grey-solid-50;           // gesunkener Hintergrund (Inputs, aktive Elemente)
-$background-alternate: $grey-solid-50;           // alternativer Hintergrund
-$background-brand:     $brand-fill-1000;        // Markenfarben-Hintergrund (Header, Primary Buttons)
-$background-inverse:   $grey-solid-900;          // invertierter Hintergrund
+// QB legt Raised und Overlay auf reines Weiss ($grey-solid-0). Odysys hebt
+// beide leicht ab ($grey-solid-50 = #F5F6FA).
+// TODO: Farbe prüfen — waren ursprünglich gleich wie $background-base.
+$background-raised:    $grey-solid-50;
+$background-overlay:   $grey-solid-50;
 
-
-// ═══════════════════════════════════════════════════════════
-//  §3  Chart Series (Datenvisualisierung)
-// ═══════════════════════════════════════════════════════════
-// Keine semantische Bedeutung – optimiert für visuelle Unterscheidbarkeit.
-$rz-series-1:  #2097c8;
-$rz-series-2:  #5bb5da;
-$rz-series-3:  #f5a623;
-$rz-series-4:  #e74c3c;
-$rz-series-5:  #2db553;
-$rz-series-6:  #9b59b6;
-$rz-series-7:  #34495e;
-$rz-series-8:  #7dc8e3;
-$rz-series-9:  #175d7a;
-$rz-series-10: #a3d5e8;
-$rz-series-11: #f8c471;
-$rz-series-12: #ec7063;
-$rz-series-13: #58d68d;
-$rz-series-14: #bb8fce;
-$rz-series-15: #5d6d7e;
-$rz-series-16: #99d3e8;
-$rz-series-17: #0d4459;
-$rz-series-18: #1abc9c;
-$rz-series-19: #e67e22;
-$rz-series-20: #c0392b;
-$rz-series-21: #f39c12;
-$rz-series-22: #d35400;
-$rz-series-23: #27ae60;
-$rz-series-24: #2097c8;
-
-
-// ═══════════════════════════════════════════════════════════
-//  §4  RADZEN PALETTE MAPPING
-// ═══════════════════════════════════════════════════════════
-// TODO: Hier muss geschaut werdne, wie wir gegeben falls die 
-//       die Variablen von Radzen nicht mehr verwenden müssen (s. a. _utilities.scss)
-// Aktuell ist ein einfaches Mapping zwischen Radzen-Variablen und den definierten Farbwerten
-$rz-primary: $brand-accent-1000;                    
-$rz-secondary: $brand-accent-800;                  
-$rz-info:    $teal-accent-1000;                    
-$rz-success: $green-accent-1000;                    
-$rz-warning: $amber-accent-1000;                    
-$rz-danger:  $red-accent-1000;                    
-$rz-base:         #D7E2E2;               
-$rz-base-50:      #FFFFFF;               
-$rz-base-100:     #F7F9F9;               
-$rz-base-200:     #EBF0F0;               
-$rz-base-300:     #D7E2E2;               
-$rz-base-400:     #C4D4D4;               
-$rz-base-500:     #A6BFBF;               
-$rz-base-600:     #88A9A9;               
-$rz-base-700:     #7EA2A2;               
-$rz-base-800:     #618D8D;               
-$rz-base-900:     #4C7E7E;               
-$rz-base-light:   #EBF0F0;              
-$rz-base-lighter: #F7F9F9;              
-$rz-base-dark:    #7EA2A2;               
-$rz-base-darker:  #4C7E7E;              
-$rz-primary-lighter: $brand-accent-200;   
-$rz-info-lighter:    $teal-accent-200;    
-$rz-success-lighter: $green-accent-200;   
-$rz-warning-lighter: $amber-accent-200;   
-$rz-danger-lighter:  $red-accent-200;     
-$rz-yellow: $yellow-solid-1000;                   
-$rz-background-sunken:  $background-sunken;        
-$rz-background-overlay: $background-overlay;       
+// ── Radzen-Mapping ─────────────────────────────────────
+// QB setzt diese Werte als rohe Hex-Literale; hier zeigen sie auf die
+// Primitive, damit eine Farbänderung oben automatisch durchschlägt.
+$rz-info:    $teal-accent-1000;
+$rz-success: $green-accent-1000;
+$rz-warning: $amber-accent-1000;
+$rz-danger:  $red-accent-1000;
+$rz-yellow:  $yellow-solid-1000;
+$rz-background-sunken:  $background-sunken;
+$rz-background-overlay: $background-overlay;
