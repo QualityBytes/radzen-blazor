@@ -128,12 +128,20 @@ Daraus folgt eine offene Design-Frage:
       gewesen: es hätte die beiden Rollen vermengt und im Dark-Theme weissen
       Text auf hellen Grund gesetzt.
 
-- [ ] **Severity-Familien auf dasselbe Schema.** `red`/`amber`/`teal`/`green`
-      haben exakt dieselbe Struktur (`$fill-error-strong` zeigt auch im Dark
-      auf den deckenden Ton, `$text-error` auf den hellen) und heissen weiter
-      `-light-`/`-dark-`. In `_odysys-dark.scss` als TODO markiert.
-      Danach ist das Fake-Set dort aufgelöst und die Palette schrumpft von
-      192 Richtung 144 Variablen.
+- [x] **Severity-Familien auf dasselbe Schema.** `red`/`amber`/`teal`/`green`
+      folgen exakt derselben Rollenverteilung. Damit gibt es außerhalb der
+      Paletten keine modus-benannten Farb-Primitive mehr. Die Grey-Familien
+      behalten `-light-`/`-dark-` — dort *ist* der Modus das Unterscheidende.
+
+**Korrektur einer früheren Annahme:** In dieser Liste stand, die Dark-Palette
+würde durch die Umbenennung von 192 auf ~144 Variablen schrumpfen, weil sie
+ein „Fake-Set" loswerde. Das war falsch. Die Zahl bleibt bei 185.
+
+Die zweite Rampe ist kein Workaround, sondern notwendig: die Dark-Palette
+braucht 20 accent- und 16 fill-Primitive gleichzeitig, weil Fläche und Akzent
+im Dark-Theme verschiedene Farben sind. Die Umbenennung macht das sichtbar und
+erklärbar — sie entfernt nichts. Wer hier später „aufräumen" will, sollte das
+wissen.
 - [ ] **§4-Mapping der Paletten prüfen.** Das `$rz-*`-Mapping am Ende jeder
       Palette ist teilweise wirkungslos: `$rz-secondary` wird nur noch für die
       berechneten `-dark`/`-darker`-Schattierungen gelesen, der Basiswert kommt
@@ -287,11 +295,15 @@ Dark-Theme.
 - [ ] InvyFlow bekommt Dark damit fast geschenkt: `palettes/_invyflow-dark.scss`
       als `@import 'qb-dark'` + Deltas, plus die zwei Entry Points.
 
-**Voraussetzung für alles hier: Schritt 2.** Solange die Farb-Map Primitive mit
-`-light-` im Namen referenziert, muss jede Dark-Palette ein Fake-Set dieser
-Variablen mitschleppen — genau das macht `_odysys-dark.scss` heute (192 statt
-144 Variablen). Eine QB-Dark-Basis vor Schritt 2 zu bauen würde diesen Fehler
-nur vervielfachen.
+**Voraussetzung ist erfüllt.** Diese Arbeit war blockiert, solange Tokens und
+Farb-Map auf modus-benannte Primitive zeigten: eine QB-Dark-Basis hätte den
+Fehler nur vervielfacht. Mit Schritt 2b und der Rollen-Benennung ist das
+erledigt.
+
+Beim Bau der QB-Dark-Basis gilt: **beide Rampen anlegen.** `*-fill-*` bleibt
+der deckende Ton des Light-Themes (trägt weissen Text), `*-accent-*` ist der
+aufgehellte Ton für Text, Rahmen und Icons. `_odysys-dark.scss` ist die
+Vorlage.
 
 ### Danach: Build-Matrix verkleinern
 
