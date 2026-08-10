@@ -59,7 +59,7 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * primary-dark, primary-darker
     */
-    "primary": $brand-light-1000,
+    "primary": $fill-brand-strong,
     "primary-light": $brand-light-800,
     "primary-lighter": $brand-light-200,
     "primary-dark": $rz-primary-dark,
@@ -80,7 +80,7 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * - secondary, secondary-light, secondary-lighter, secondary-dark, secondary-darker
     */
-    "secondary":  $brand-light-1000,
+    "secondary":  $fill-brand-strong,
     "secondary-light": $brand-light-800,
     "secondary-lighter": $brand-light-200,
     "secondary-dark": $rz-secondary-dark,
@@ -97,7 +97,7 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * info-dark, info-darker
     */
-    "info": $teal-light-1000,
+    "info": $fill-information-strong,
     "info-light": $teal-light-800,
     "info-lighter": $teal-light-200,
     "info-dark": $rz-info-dark,
@@ -114,7 +114,7 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * success-dark, success-darker
     */
-    "success": $green-light-1000,
+    "success": $fill-success-strong,
     "success-light": $green-light-800,
     "success-lighter": $green-light-200,
     "success-dark": $rz-success-dark, 
@@ -131,7 +131,7 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * warning-dark, warning-darker
     */
-    "warning": $amber-light-1000,
+    "warning": $fill-warning-strong,
     "warning-light": $amber-light-800,
     "warning-lighter": $amber-light-200,
     "warning-dark": $rz-warning-dark, 
@@ -149,7 +149,7 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * danger-dark, danger-darker
     */
-    "danger": $red-light-1000,
+    "danger": $fill-error-strong,
     "danger-light": $red-light-800,
     "danger-lighter": $red-light-200,
     "danger-dark": $rz-danger-dark,  
@@ -164,7 +164,7 @@ $rz-theme-colors-map: map-merge(
     // Radzen's built-in component classes (.rz-button.rz-error, .rz-badge-error,
     // .rz-shade-lighter etc.) reference the "error" token family rather than
     // "danger". Alias 1:1 onto the existing danger values so those classes render.
-    "error": $red-light-1000,
+    "error": $fill-error-strong,
     "error-light": $red-light-800,
     "error-lighter": $red-light-200,
     "error-dark": $rz-danger-dark,
