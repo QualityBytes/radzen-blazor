@@ -78,16 +78,59 @@ Dark-Mode-Fehler.
 
 ### Dabei zu erledigen (der eigentliche Zweck)
 
-- [ ] **Farb-Map auf Semantic Tokens umstellen.** Sie referenziert 49× Primitive
-      (`$brand-light-1000`) statt semantische Tokens (`$fill-brand-strong`).
-      Konkreter Schaden: `"secondary": $brand-light-1000` sorgt dafür, dass
-      `--rz-secondary` in *jedem* Dark-Theme auf das helle Navy `#2b3556`
-      auflöst. Genau das hat den unsichtbaren Panel-Menü-Indikator verursacht.
-- [ ] **`-light`/`-dark` aus den Primitiv-Namen entfernen.** `$brand-1000` reicht;
-      welche Palette geladen ist, entscheidet die Helligkeit. Solange
-      `$brand-light-*` im Namen steht, muss `palettes/_odysys-dark.scss` ein
-      komplettes Fake-Set dieser Variablen mitschleppen (192 statt 144
-      Variablen, 354 Zeilen) — nur um die Farb-Map zu bedienen.
+- [x] **Farb-Map: Basis-Einträge** → `$fill-*-strong` (7 Stück, byte-identisch)
+- [x] **Farb-Map: `on-*-lighter`** → `$text-*` (7 Stück). Behebt Kontraste im
+      Dark-Theme, die alle unter AA lagen: primary 1.08:1 → 6.02:1,
+      success 2.11 → 5.68, warning 2.16 → 6.31, info 2.19 → 5.65,
+      danger 2.38 → 6.11.
+- [x] **Vordergrund-Tokens** → `$text-brand` (7 Stück), dadurch sieben
+      Overrides in `_odysys-dark.scss` ersatzlos entfallen.
+
+- [ ] **Verbleibende Primitiv-Referenzen** (10 Stück, nach Semantik gruppiert):
+      - Rahmen → `$stroke-selected`: `$tabs-tab-selected-top/bottom-border-color`,
+        `$pager-numeric-button-selected-border`
+      - Flächen → `$fill-brand-strong` / `$fill-brand-weak`:
+        `$pager-numeric-button-selected-background-color`,
+        `$datepicker-calendar-selected-background-color`,
+        `$steps-number-background-color`, `$grid-selected-background-color`
+      - Die 800er-Stufe hat **kein** semantisches Gegenstück für Fill/Text
+        (nur `$stroke-brand-strong` und `$icon-brand` liegen auf 800):
+        `$rating-focus-color`, `$rz-toc-link-hover-color`,
+        `$upload-choose-active-background-color`. Braucht erst eine
+        Design-Entscheidung, welches Token diese Rolle abdeckt.
+
+### Nicht umstellen: die `-light`/`-lighter`-Einträge der Farb-Map
+
+Die 14 Einträge `"<severity>-light"` und `"<severity>-lighter"` bleiben auf
+den Primitiven. Sie sind **nicht** fehlerhaft: `--rz-primary-light` ist auch
+im Dark-Theme dunkles Navy und trägt weissen Text (`--rz-on-primary-light`).
+Das Paar Fläche/Text ist geschlossen. Ein Umbiegen auf die Dark-Primitive
+(hellen Periwinkle) würde weissen Text auf hellem Grund ergeben.
+
+Daraus folgt eine offene Design-Frage, siehe unten.
+- [ ] **Primitiv-Benennung — braucht eine Design-Entscheidung, kein Rename.**
+
+      Ursprünglich war geplant, schlicht `$brand-light-1000` → `$brand-1000`
+      umzubenennen. Das greift zu kurz: Eine Dark-Palette braucht **zwei**
+      Marken-Rampen, und zwar aus einem sachlichen Grund.
+
+      | Rolle | Light | Dark |
+      |---|---|---|
+      | Fläche, die weissen Text trägt (Buttons, `--rz-primary`) | Navy | **Navy** |
+      | Text/Rahmen auf dem Seitenhintergrund (`$text-brand`) | Navy | Periwinkle |
+
+      Im Dark-Theme fallen die beiden Rollen auseinander — deshalb hat
+      `_odysys-dark.scss` heute `$brand-light-*` *und* `$brand-dark-*`.
+      Ein reines Rename auf `$brand-*` würde die Rollen wieder vermengen und
+      weissen Text auf hellen Grund setzen.
+
+      Vorschlag: nach **Rolle** benennen statt nach Modus, z. B.
+      `$brand-fill-*` (trägt weissen Text) und `$brand-accent-*` (Text/Rahmen
+      auf dem Theme-Hintergrund). In Light-Paletten sind beide identisch, in
+      Dark-Paletten laufen sie auseinander. Erst danach lässt sich das
+      Fake-Set in `_odysys-dark.scss` auflösen (192 → ~144 Variablen).
+
+      Zu entscheiden: Namensschema und ob das jetzt oder nach Schritt 3 kommt.
 - [ ] **§4-Mapping der Paletten prüfen.** Das `$rz-*`-Mapping am Ende jeder
       Palette ist teilweise wirkungslos: `$rz-secondary` wird nur noch für die
       berechneten `-dark`/`-darker`-Schattierungen gelesen, der Basiswert kommt
