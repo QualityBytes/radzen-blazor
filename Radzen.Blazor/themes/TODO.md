@@ -90,20 +90,10 @@ dort saß die Ursache mehrerer Dark-Mode-Fehler.
 - [x] **Grid-Auswahl und Pager-Rahmen** (2 Stück, ändern nur Dark).
       Markierte Grid-Zeile: Unterschied zur normalen Zeile 1.013:1 → 1.097:1.
 
-- [ ] **Zwei Primitiv-Referenzen bleiben offen** — beide auf der 800er-Stufe,
-      für die es kein passendes semantisches Token gibt. Auf 800 liegen nur
-      `$stroke-brand-strong` und `$icon-brand`; beides sind falsche Rollen für
-      diese zwei:
-      - `$rz-toc-link-hover-color` — eine **Text**farbe. Es gibt kein
-        „gedämpftes `$text-brand`".
-      - `$upload-choose-active-background-color` — eine **Fläche**, die weissen
-        Text trägt. Ein Umbiegen auf `$stroke-brand-strong` würde im Dark-Theme
-        hellen Periwinkle als Hintergrund ergeben, also weiss auf hell.
-
-      Ein Primitiv gegen ein gleich falsch benanntes Token zu tauschen bringt
-      nichts. Braucht dieselbe Design-Entscheidung wie die Primitiv-Benennung
-      unten: fehlt der Palette eine 80-%-Stufe je Rolle
-      (`$text-brand-soft`, `$fill-brand-soft`)?
+- [x] **Die zwei offenen Primitiv-Referenzen** haben sich mit der
+      Rollen-Benennung von selbst gelöst — genau die Rollenunterscheidung hatte
+      gefehlt: `$rz-toc-link-hover-color` → `$brand-accent-800` (Text),
+      `$upload-choose-active-background-color` → `$brand-fill-800` (Fläche).
 
 - [ ] **Nebenbefund: `$pager-numeric-button-selected-border` rendert nicht.**
       `components/blazor/_pager.scss:204` konsumiert den Token als Shorthand
@@ -122,31 +112,28 @@ Das Paar Fläche/Text ist geschlossen. Ein Umbiegen auf die Dark-Primitive
 
 Daraus folgt eine offene Design-Frage:
 
-- [ ] **Primitiv-Benennung — braucht eine Design-Entscheidung, kein Rename.**
+- [x] **Primitiv-Benennung: Brand nach Rolle statt nach Modus.**
 
-      Ursprünglich war geplant, schlicht `$brand-light-1000` → `$brand-1000`
-      umzubenennen. Das greift zu kurz: Eine Dark-Palette braucht **zwei**
-      Marken-Rampen, und zwar aus einem sachlichen Grund.
+      `$brand-light-*` / `$brand-dark-*` → `$brand-fill-*` / `$brand-accent-*`.
 
       | Rolle | Light | Dark |
       |---|---|---|
-      | Fläche, die weissen Text trägt (Buttons, `--rz-primary`) | Navy | **Navy** |
-      | Text/Rahmen auf dem Seitenhintergrund (`$text-brand`) | Navy | Periwinkle |
+      | `fill` — Fläche, die weissen Text trägt | Navy | **Navy** |
+      | `accent` — Text/Rahmen auf dem Seitenhintergrund | Navy | Periwinkle |
 
-      Im Dark-Theme fallen die beiden Rollen auseinander — deshalb hat
-      `_odysys-dark.scss` heute `$brand-light-*` *und* `$brand-dark-*`.
-      Ein reines Rename auf `$brand-*` würde die Rollen wieder vermengen und
-      weissen Text auf hellen Grund setzen.
+      In Light-Paletten sind die accent-Werte Aliase der fill-Werte; im Dark
+      laufen sie auseinander. Reine Umbenennung, byte-identisch.
 
-      Vorschlag: nach **Rolle** benennen statt nach Modus, z. B.
-      `$brand-fill-*` (trägt weissen Text) und `$brand-accent-*` (Text/Rahmen
-      auf dem Theme-Hintergrund). In Light-Paletten sind beide identisch, in
-      Dark-Paletten laufen sie auseinander. Erst danach lässt sich das
-      Fake-Set in `_odysys-dark.scss` auflösen (192 → ~144 Variablen).
+      Das ursprünglich geplante simple Rename auf `$brand-1000` wäre falsch
+      gewesen: es hätte die beiden Rollen vermengt und im Dark-Theme weissen
+      Text auf hellen Grund gesetzt.
 
-      Zu entscheiden: das Namensschema. Schritt 3 ist inzwischen durch, die
-      Frage ist also der nächste Blocker — an ihr hängen sowohl die zwei
-      offenen Primitiv-Referenzen oben als auch der gesamte Dark-Mode-Umbau.
+- [ ] **Severity-Familien auf dasselbe Schema.** `red`/`amber`/`teal`/`green`
+      haben exakt dieselbe Struktur (`$fill-error-strong` zeigt auch im Dark
+      auf den deckenden Ton, `$text-error` auf den hellen) und heissen weiter
+      `-light-`/`-dark-`. In `_odysys-dark.scss` als TODO markiert.
+      Danach ist das Fake-Set dort aufgelöst und die Palette schrumpft von
+      192 Richtung 144 Variablen.
 - [ ] **§4-Mapping der Paletten prüfen.** Das `$rz-*`-Mapping am Ende jeder
       Palette ist teilweise wirkungslos: `$rz-secondary` wird nur noch für die
       berechneten `-dark`/`-darker`-Schattierungen gelesen, der Basiswert kommt
