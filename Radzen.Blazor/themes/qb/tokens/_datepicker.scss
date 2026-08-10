@@ -1,0 +1,11 @@
+// QualityBytes – DatePicker
+// Überschreibt die !default-Werte aus components/blazor/_datepicker.scss.
+
+$datepicker-calendar-border: 1px solid $stroke-weak !default;
+$datepicker-calendar-border-radius: var(--rz-border-radius) !default;
+$datepicker-calendar-selected-background-color: $fill-brand-strong !default;
+$datepicker-header-background-color: $background-raised !default;
+$datepicker-header-color: $text-strong !default;
+$datepicker-panel-border: 1px solid $stroke-weak !default;
+$datepicker-panel-shadow: var(--rz-shadow-4) !default;
+$datepicker-trigger-icon-color: $text-weak !default;

@@ -1,0 +1,5 @@
+// QualityBytes – TimePicker
+// Überschreibt die !default-Werte aus components/blazor/_timepicker.scss.
+// Kein gleichnamiges Radzen-Bauteil; benannt nach dem Variablen-Präfix.
+
+$timepicker-background-color: $background-raised !default;

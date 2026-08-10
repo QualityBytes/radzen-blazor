@@ -1,0 +1,7 @@
+// QualityBytes – Alert
+// Überschreibt die !default-Werte aus components/blazor/_alert.scss.
+
+$alert-background-color: $background-raised !default;
+$alert-box-shadow: none !default;
+$alert-gap: 0.75rem !default;
+$alert-padding: 1rem 1.25rem !default;

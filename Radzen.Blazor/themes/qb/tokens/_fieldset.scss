@@ -1,0 +1,6 @@
+// QualityBytes – Fieldset
+// Überschreibt die !default-Werte aus components/blazor/_fieldset.scss.
+
+$fieldset-border: 1px solid $stroke-weak !default;
+$fieldset-border-radius: var(--rz-border-radius) !default;
+$fieldset-toggle-background-color: transparent !default;

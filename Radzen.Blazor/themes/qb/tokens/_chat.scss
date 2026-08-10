@@ -1,0 +1,7 @@
+// QualityBytes – Chat
+// Überschreibt die !default-Werte aus components/blazor/_chat.scss.
+
+$rz-chat-border: 1px solid $stroke-weak !default;
+$rz-chat-header-bottom-border: 1px solid $stroke-weak !default;
+$rz-chat-message-assistant-background-color: $background-raised !default;
+$rz-chat-message-assistant-color: $text-strong !default;

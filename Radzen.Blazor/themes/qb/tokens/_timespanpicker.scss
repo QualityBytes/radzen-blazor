@@ -1,0 +1,6 @@
+// QualityBytes – TimeSpanPicker
+// Überschreibt die !default-Werte aus components/blazor/_timespanpicker.scss.
+
+$timespanpicker-popup-border: 1px solid $stroke-weak !default;
+$timespanpicker-popup-shadow: var(--rz-shadow-4) !default;
+$timespanpicker-trigger-icon-color: $text-weak !default;

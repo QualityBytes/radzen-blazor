@@ -1,0 +1,7 @@
+// QualityBytes – Card
+// Überschreibt die !default-Werte aus components/blazor/_card.scss.
+
+$card-border: none !default;
+$card-flat-background-color: $background-raised !default;
+$card-heading-margin-bottom: 0.75rem !default;
+$card-padding: 1.5rem !default;

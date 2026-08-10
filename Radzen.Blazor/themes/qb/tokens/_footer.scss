@@ -1,0 +1,5 @@
+// QualityBytes – Footer
+// Überschreibt die !default-Werte aus components/blazor/_footer.scss.
+
+$footer-border: $background-raised !default;
+$footer-color: $text-weak !default;

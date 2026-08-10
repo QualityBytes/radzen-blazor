@@ -1,0 +1,25 @@
+// QualityBytes – Accordion
+// Überschreibt die !default-Werte aus components/blazor/_accordion.scss.
+
+$accordion-item-border: 1px solid $stroke-weak !default;
+
+$accordion-item-padding-block: 1rem !default;
+$accordion-item-padding-inline: 1rem !default;
+$accordion-item-color: $text-strong !default;
+$accordion-item-line-height: 1.5rem !default;
+$accordion-item-font-weight: 500 !default;
+$accordion-icon-margin-inline: 0 0.75rem !default;
+$accordion-toggle-icon-margin-inline: 0.75rem 0 !default;
+$accordion-toggle-icon-order: 1 !default;
+$accordion-toggle-icon-collapsed: 'keyboard_arrow_down' !default;
+$accordion-toggle-icon-collapsed-rtl: $accordion-toggle-icon-collapsed !default;
+$accordion-toggle-icon-expanded: 'keyboard_arrow_up' !default;
+$accordion-selected-color: $text-brand !default;
+$accordion-hover-color: $accordion-selected-color !default;
+$accordion-content-padding-block: 1rem !default;
+$accordion-content-padding-inline: 1rem !default;
+$accordion-border-radius: 14px !default;
+$accordion-item-border: var(--rz-border-base-200) !default;
+$accordion-item-color: $text-strong !default;
+
+// CSS-Regel .rz-accordion-content → _qb-patches.scss (Patch 8)

@@ -1,0 +1,5 @@
+// QualityBytes – ProgressBar
+// Überschreibt die !default-Werte aus components/blazor/_progressbar.scss.
+
+$progressbar-background-color: $stroke-weak !default;
+$progressbar-height: 0.5rem !default;

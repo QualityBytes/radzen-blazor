@@ -1,0 +1,31 @@
+// QualityBytes – Menu
+// Überschreibt die !default-Werte aus components/blazor/_menu.scss.
+
+$menu-background-color: $background-brand !default;
+$menu-border: $stroke-brand-strong !default;
+$menu-border-radius: var(--rz-border-radius) !default;
+$menu-item-padding-block: 0.625rem !default;
+$menu-item-padding-inline: 1rem !default;
+$menu-item-color: $text-strong !default;
+$menu-item-hover-color: $text-brand !default;
+$menu-item-hover-background-color: $background-overlay !default;
+$menu-item-selected-color: $text-brand !default;
+$menu-item-icon-color: $menu-item-color !default;
+$menu-item-icon-hover-color: $menu-item-hover-color !default;
+$menu-top-item-padding-block: 0.625rem !default;
+$menu-top-item-padding-inline: 1rem !default;
+$menu-top-item-color: $rz-white !default;
+$menu-top-item-background-color: $background-brand !default;
+$menu-top-item-hover-color: $rz-white !default;
+$menu-top-item-hover-background-color: $background-raised !default;
+$menu-top-item-selected-color: $rz-white !default;
+$menu-top-item-icon-color: $menu-top-item-color !default;
+$menu-top-item-icon-hover-color: $menu-top-item-hover-color !default;
+$context-menu-padding-block: 0.5rem !default;
+$context-menu-padding-inline: 0 !default;
+$context-menu-box-shadow: var(--rz-shadow-4) !default;
+// CSS-Regeln .rz-navigation-item-link / .rz-menu-toggle → _qb-patches.scss (Patch 13)
+
+// Nachtrag: folgende Komponenten hatten bisher keinen eigenen Abschnitt.
+// Werte rekonstruiert aus D3.Web/wwwroot/css/odysys-base.css, da die
+// lokalen Aenderungen eines Entwicklers nicht commited wurden.

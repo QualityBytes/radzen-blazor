@@ -1,0 +1,58 @@
+// QualityBytes – Scheduler
+// Überschreibt die !default-Werte aus components/blazor/_scheduler.scss.
+
+$scheduler-border: 1px solid $stroke-weak !default;
+$scheduler-border-color: $stroke-weak !default;
+$scheduler-minor-border-color: $background-raised !default;
+$scheduler-other-month-background-color: $background-raised !default;
+$scheduler-weekend-background-color: $background-raised !default;
+$scheduler-border-radius: var(--rz-border-radius) !default;
+$scheduler-shadow: var(--rz-shadow-1) !default;
+$scheduler-background-color: var(--rz-base-background-color) !default;
+$scheduler-color: var(--rz-text-secondary-color) !default;
+$scheduler-toolbar-padding: 0.75rem !default;
+$scheduler-toolbar-background-color: var(--rz-base-background-color) !default;
+$scheduler-toolbar-title-font-size: 1.25rem !default;
+$scheduler-toolbar-title-font-weight: 600 !default;
+$scheduler-toolbar-title-color: var(--rz-text-title-color) !default;
+$scheduler-prev-next-button-background-color: var(--rz-base-background-color) !default;
+$scheduler-prev-next-button-color: var(--rz-text-color) !default;
+$scheduler-prev-next-button-padding-block: 0.5rem !default;
+$scheduler-prev-next-button-padding-inline: 0.5rem !default;
+$scheduler-prev-next-button-font-size: var(--rz-icon-size) !default;
+$scheduler-prev-button-border-start-start-radius: var(--rz-border-radius) !default;
+$scheduler-prev-button-border-start-end-radius: var(--rz-border-radius) !default;
+$scheduler-prev-button-border-end-start-radius: var(--rz-border-radius) !default;
+$scheduler-prev-button-border-end-end-radius: var(--rz-border-radius) !default;
+$scheduler-next-button-border-start-start-radius: var(--rz-border-radius) !default;
+$scheduler-next-button-border-start-end-radius: var(--rz-border-radius) !default;
+$scheduler-next-button-border-end-start-radius: var(--rz-border-radius) !default;
+$scheduler-next-button-border-end-end-radius: var(--rz-border-radius) !default;
+$scheduler-today-button-margin-inline-start: 0.75rem !default;
+$scheduler-today-button-padding: 0.5rem 1rem !default;
+$scheduler-today-button-font-size: 0.875rem !default;
+$scheduler-today-button-text-transform: none !default;
+$scheduler-view-button-border: 1px solid $stroke-weak !default;
+$scheduler-view-button-color: var(--rz-text-color) !default;
+$scheduler-view-button-background-color: var(--rz-base-background-color) !default;
+$scheduler-view-selected-color: var(--rz-white) !default;
+$scheduler-view-selected-background-color: var(--rz-primary) !default;
+$scheduler-view-selected-border-color: var(--rz-primary) !default;
+$scheduler-header-background-color: $background-raised !default;
+$scheduler-header-font-size: 0.75rem !default;
+$scheduler-header-text-transform: uppercase !default;
+$scheduler-header-color: var(--rz-text-secondary-color) !default;
+$scheduler-header-border: 1px solid $stroke-weak !default;
+$scheduler-header-padding: 0.5rem 0 !default;
+$scheduler-event-color: var(--rz-white) !default;
+$scheduler-event-background-color: var(--rz-info) !default;
+$scheduler-event-font-size: 0.75rem !default;
+$scheduler-event-line-height: 1.25rem !default;
+$scheduler-event-content-padding: 0.25rem 0.5rem !default;
+$scheduler-slot-title-padding: 0 0.5rem !default;
+$scheduler-day-number-padding: 0 0.75rem !default;
+$scheduler-year-padding: 1.5rem !default;
+$scheduler-year-slot-padding: 0.25rem !default;
+$scheduler-year-slot-title-width: fit-content !default;
+$scheduler-year-slot-title-border-radius: var(--rz-border-radius) !default;
+// CSS-Regeln .rz-scheduler-nav / .rz-view-header → _qb-patches.scss (Patch 2, 3)

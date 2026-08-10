@@ -1,0 +1,30 @@
+// QualityBytes – Tabs
+// Überschreibt die !default-Werte aus components/blazor/_tabs.scss.
+
+$tabs-padding: 1rem !default;
+$tabs-shadow: none !default;
+$tabs-border: none !default;
+$tabs-border-radius: 0 !default;
+$tabs-background-color: transparent !default;
+$tabs-tab-font-size: 0.875rem !default;
+$tabs-tab-line-height: 1.5rem !default;
+$tabs-tab-font-weight: 600 !default;
+$tabs-tab-text-transform: none !default;
+$tabs-tab-letter-spacing: 0 !default;
+$tabs-tab-padding-block: 0.75rem !default;
+$tabs-tab-padding-inline: 1rem !default;
+$tabs-tab-background-color: transparent !default;
+$tabs-tab-color: $text-weak !default;
+$tabs-tab-selected-color: $text-brand !default;
+$tabs-tab-selected-top-border-color: $stroke-selected !default;
+$tabs-tab-selected-bottom-border-color: $stroke-selected !default;
+$tabs-tab-hover-background-color: $background-base !default;
+$tabs-tab-hover-color: $text-brand !default;
+$tabs-tab-focus-background-color: $background-base !default;
+$tabs-tab-focus-color: $text-brand !default;
+$tabs-tab-panels-border: $stroke-brand-weak !default;
+$tabs-icon-font-size: var(--rz-icon-size) !default;
+$tabs-icon-margin-inline: -0.25rem 0.5rem !default;
+// CSS-Regel .rz-tabview → _qb-patches.scss (Patch 10)
+// Hinweis: $tabs-tab-selected-bottom-border-color und $tabs-tab-panels-border
+// werden ausschliesslich dort gelesen – nicht als verwaist entfernen.

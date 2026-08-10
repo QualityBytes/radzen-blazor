@@ -1,0 +1,9 @@
+// QualityBytes – SidebarToggle
+// Überschreibt die !default-Werte aus components/blazor/_sidebar-toggle.scss.
+
+$sidebar-toggle-border: none !default;
+$sidebar-toggle-color: $fill-strong !default;
+$sidebar-toggle-background-color: transparent !default;
+$sidebar-toggle-hover-color: $fill-strong !default;
+$sidebar-toggle-hover-background-color: $fill-brand-weak !default;
+$sidebar-toggle-hover-border-radius: var(--rz-border-radius) !default;

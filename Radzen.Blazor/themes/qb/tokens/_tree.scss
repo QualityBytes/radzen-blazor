@@ -1,0 +1,22 @@
+// QualityBytes – Tree
+// Überschreibt die !default-Werte aus components/blazor/_tree.scss.
+
+// Lag bis zur Aufteilung von §1 oberhalb der §2-Grenze; inhaltlich ein
+// Komponenten-Abschnitt wie die übrigen hier.
+$tree-background-color: transparent !default;
+$tree-node-padding-block: 0.375rem !default;
+$tree-node-padding-inline: 0.75rem !default;
+$tree-node-selected-background-color: var(--rz-primary-lighter) !default;
+$tree-node-selected-color: var(--rz-primary) !default;
+$tree-node-selected-border-radius: var(--rz-border-radius) !default;
+$tree-node-margin-block: 0 !default;
+$tree-node-margin-inline: 0 !default;
+$tree-node-hover-background-color: $background-raised !default;
+$tree-node-hover-color: var(--rz-primary) !default;
+$tree-node-toggle-width: 2rem !default;
+$tree-node-toggle-color: var(--rz-text-secondary-color) !default;
+$tree-node-toggle-hover-color: var(--rz-primary) !default;
+$tree-icon-right: 'chevron_right' !default;
+$tree-icon-down: 'expand_more' !default;
+$tree-transition: all 0.2s ease, width 0, height 0 !default;
+// Steuert auch die Toggler-Transition (Radzen liest sie auf .rz-tree-toggler).

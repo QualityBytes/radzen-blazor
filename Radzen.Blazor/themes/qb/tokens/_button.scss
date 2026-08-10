@@ -1,0 +1,11 @@
+// QualityBytes – Button
+// Überschreibt die !default-Werte aus components/blazor/_button.scss.
+
+$button-active-gradient: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)) !default;
+$button-active-shadow: none !default;
+$button-disabled-opacity: 0.4 !default;
+$button-focus-gradient: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) !default;
+$button-focus-shadow: none !default;
+$button-hover-gradient: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) !default;
+$button-hover-shadow: none !default;
+$button-transition: all 0.2s ease, width 0, height 0 !default;

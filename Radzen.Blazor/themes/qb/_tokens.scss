@@ -1,0 +1,67 @@
+// QualityBytes – Komponenten-Tokens
+// =================================
+// Ein File je Komponente, benannt wie components/blazor/.
+// Die Reihenfolge entspricht der urspruenglichen Abfolge in
+// _qb-shared-tokens.scss §2 und ist bewusst beibehalten.
+
+@import 'tokens/icons';
+@import 'tokens/scrollbar';
+@import 'tokens/footer';
+@import 'tokens/header';
+@import 'tokens/sidebar';
+@import 'tokens/sidebar-toggle';
+@import 'tokens/input';
+@import 'tokens/panel';
+@import 'tokens/panel-menu';
+@import 'tokens/profile-menu';
+@import 'tokens/checkbox';
+@import 'tokens/grid';
+@import 'tokens/accordion';
+@import 'tokens/dropdown';
+@import 'tokens/tabs';
+@import 'tokens/pager';
+@import 'tokens/menu';
+@import 'tokens/alert';
+@import 'tokens/badge';
+@import 'tokens/button';
+@import 'tokens/card';
+@import 'tokens/carousel';
+@import 'tokens/chart';
+@import 'tokens/chat';
+@import 'tokens/chip';
+@import 'tokens/colorpicker';
+@import 'tokens/datepicker';
+@import 'tokens/dialog';
+@import 'tokens/editor';
+@import 'tokens/fab';
+@import 'tokens/fieldset';
+@import 'tokens/form-field';
+@import 'tokens/gauge';
+@import 'tokens/layout';
+@import 'tokens/listbox';
+@import 'tokens/login';
+@import 'tokens/google-map';
+@import 'tokens/notification';
+@import 'tokens/numeric';
+@import 'tokens/overlay-panel';
+@import 'tokens/progressbar';
+@import 'tokens/radio';
+@import 'tokens/rating';
+@import 'tokens/selectbar';
+@import 'tokens/skeleton';
+@import 'tokens/slider';
+@import 'tokens/splitbutton';
+@import 'tokens/splitter';
+@import 'tokens/steps';
+@import 'tokens/switch';
+@import 'tokens/textarea';
+@import 'tokens/timepicker';
+@import 'tokens/timespanpicker';
+@import 'tokens/timeline';
+@import 'tokens/toc';
+@import 'tokens/tooltip';
+@import 'tokens/upload';
+@import 'tokens/validator';
+@import 'tokens/tree';
+@import 'tokens/datalist';
+@import 'tokens/scheduler';

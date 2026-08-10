@@ -1,0 +1,52 @@
+// QualityBytes – PanelMenu
+// Überschreibt die !default-Werte aus components/blazor/_panel-menu.scss.
+
+$panel-menu-font-size: 0.875rem !default;
+$panel-menu-font-weight: 400 !default;
+$panel-menu-item-line-height: 1.5rem !default;
+$panel-menu-item-padding-block: 0.75rem !default;
+$panel-menu-item-padding-inline: 1rem !default;
+$panel-menu-item-border: 0 !default;
+$panel-menu-item-color: $text-strong !default;
+$panel-menu-item-background-color: $background-base !default;
+$panel-menu-item-hover-color: $text-strong !default;
+$panel-menu-item-hover-background-color: $fill-hover !default;
+$panel-menu-item-active-color: $text-strong !default;
+$panel-menu-item-active-background-color: $fill-selected !default;
+$panel-menu-item-offset: 0 !default;
+$panel-menu-2nd-level-vertical-offset: 0.5rem !default;
+$panel-menu-item-2nd-level-padding-block: 0.5rem !default;
+$panel-menu-item-2nd-level-padding-inline: 1rem 0.5rem !default;
+$panel-menu-item-2nd-level-margin-block: 0 !default;
+$panel-menu-item-2nd-level-margin-inline: 0.5rem !default;
+$panel-menu-item-2nd-level-border-radius: var(--rz-border-radius) !default;
+$panel-menu-item-2nd-level-offset: 2.5rem !default;
+$panel-menu-item-2nd-level-color: $text-strong !default;
+$panel-menu-item-2nd-level-background-color: $background-base !default;
+$panel-menu-item-2nd-level-font-size: 0.875rem !default;
+$panel-menu-item-2nd-level-font-weight: 400 !default;
+$panel-menu-item-2nd-level-hover-color: $text-strong !default;
+$panel-menu-item-2nd-level-hover-background-color:  $fill-hover !default;
+$panel-menu-item-2nd-level-active-color: $text-strong !default;
+$panel-menu-item-2nd-level-active-background-color: $fill-selected !default;
+$panel-menu-item-2nd-level-active-font-weight: 600 !default;
+$panel-menu-item-3rd-level-color: $text-strong !default;
+$panel-menu-item-3rd-level-background-color: $background-base !default;
+$panel-menu-item-3rd-level-hover-color: $text-strong !default;
+$panel-menu-item-3rd-level-hover-background-color:  $fill-hover !default;
+$panel-menu-item-3rd-level-active-color: $text-strong !default;
+$panel-menu-item-3rd-level-active-background-color: $fill-selected !default;
+$panel-menu-icon-color: $background-inverse !default;
+$panel-menu-icon-margin-inline: 0 0.75rem !default;
+$panel-menu-icon-2nd-level-margin-inline: -2rem 0.75rem !default;
+
+// Aktiv-Indikator (der 4px-Balken links am aktiven Eintrag).
+// Radzen liest diesen Token in components/blazor/_panel-menu.scss:127.
+// Bewusst $text-brand statt eines Primitivs oder var(--rz-secondary):
+//   - $text-brand ist je Palette modusrichtig gesetzt
+//     (odysys #2B3556, odysys-dark #97ADFC)
+//   - --rz-secondary stammt aus der Farb-Map, die "secondary" hart auf
+//     $brand-light-1000 legt – in Dark-Themes also auf das unsichtbare Navy.
+// Damit entfällt sowohl der frühere CSS-Patch als auch der Selektor-Override
+// in odysys-dark.scss.
+$panel-menu-item-active-indicator: $text-brand !default;

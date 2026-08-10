@@ -1,0 +1,6 @@
+// QualityBytes – SelectBar
+// Überschreibt die !default-Werte aus components/blazor/_selectbar.scss.
+
+$selectbar-background-color: $rz-white !default;
+$selectbar-border: 1px solid $stroke-strong !default;
+$selectbar-selected-border: 1px solid $brand-light-1000 !default;

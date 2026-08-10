@@ -1,0 +1,6 @@
+// QualityBytes – Form / FormField
+// Überschreibt die !default-Werte aus components/blazor/_form-field.scss.
+
+$form-field-filled-background-color: $background-raised !default;
+$form-field-filled-hover-background-color: $background-raised !default;
+$form-field-margin-block: 0.75rem 0 !default;

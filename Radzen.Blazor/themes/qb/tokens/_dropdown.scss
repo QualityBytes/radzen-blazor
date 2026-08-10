@@ -1,0 +1,28 @@
+// QualityBytes – Dropdown
+// Überschreibt die !default-Werte aus components/blazor/_dropdown.scss.
+
+$dropdown-horizontal-padding: 1rem !default;
+$dropdown-items-margin: 0 (-$dropdown-horizontal-padding) !default;
+$dropdown-items-padding: 0.5rem 0 !default;
+$dropdown-item-padding: 0.625rem 1rem !default;
+$dropdown-item-font-size: var(--rz-input-font-size) !default;
+$dropdown-item-hover-background-color: $background-overlay !default;
+$dropdown-item-hover-color: $text-brand !default;
+$dropdown-item-selected-background-color: $background-base !default;
+$dropdown-item-selected-shadow: none !default;
+$dropdown-item-selected-color: $text-brand !default;
+$dropdown-item-selected-hover-background-color: $background-base !default;
+$dropdown-item-selected-hover-color: $text-brand !default;
+$dropdown-item-transition: all 0.2s ease !default;
+$dropdown-filter-border: $stroke-brand-weak !default;
+$dropdown-filter-padding: 1rem 0 0.5rem !default;
+$dropdown-open-background-color: $background-base !default;
+$dropdown-open-border: 2px solid $stroke-brand-strong !default;
+$dropdown-panel-padding: 0 $dropdown-horizontal-padding !default;
+$dropdown-panel-border: $stroke-brand-weak !default;
+$dropdown-panel-shadow: var(--rz-shadow-4) !default;
+$dropdown-chips-padding-block: 0.5rem !default;
+$dropdown-chips-padding-inline: 0.5rem 0.75rem !default;
+
+$multiselect-checkbox-margin-block: 0 !default;
+$multiselect-checkbox-margin-inline: 0 0.75rem !default;

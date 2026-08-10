@@ -1,0 +1,5 @@
+// QualityBytes – Notification
+// Überschreibt die !default-Werte aus components/blazor/_notification.scss.
+
+$notification-gap: 0.75rem !default;
+$notification-shadow: var(--rz-shadow-4) !default;

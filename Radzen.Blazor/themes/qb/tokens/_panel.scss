@@ -1,0 +1,10 @@
+// QualityBytes – Panel
+// Überschreibt die !default-Werte aus components/blazor/_panel.scss.
+
+$panel-padding: 1.25rem !default;
+$panel-title-line-height: 1.5rem !default;
+$panel-title-font-weight: 600 !default;
+$panel-toggle-icon-background-color: transparent !default;
+$panel-hover-color: $stroke-brand-strong !default;
+$panel-shadow: var(--rz-shadow-1) !default;
+$panel-border-radius: 14px !default;
