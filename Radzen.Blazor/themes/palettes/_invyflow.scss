@@ -3,7 +3,22 @@
 // Builds on top of QualityBytes corporate palette.
 // Override specific values here as InvyFlow branding evolves.
 
+// ⚠ ACHTUNG — die Position der Deltas entscheidet, ob sie wirken.
+//
+// Für Werte, die _qb.scss selbst weiterverarbeitet (alle Primitive wie
+// $brand-fill-1000 und alle semantischen Token wie $text-brand), gehört
+// das Delta VOR den Import — sonst kommt es nicht an. SCSS wertet sofort
+// aus: setzt man $brand-fill-1000 nach dem Import, hält $fill-brand-strong
+// längst den QB-Wert.
+//
+// Voraussetzung dafür ist, dass _qb.scss !default nutzt. Das ist noch
+// NICHT umgestellt (siehe themes/TODO.md, "Paletten-Vererbung") — im
+// Dark-Zweig ist es bereits so, siehe _odysys-dark.scss als Vorbild.
+//
+// Bis dahin funktionieren hier zuverlässig nur Werte, die _qb.scss nicht
+// weiterverarbeitet — etwa das §4-Mapping ($rz-primary & Co.).
+
 @import 'qb';
 
-// InvyFlow-specific overrides go here (no !default – wins over _qb.scss):
+// InvyFlow-Deltas (ohne !default):
 // $rz-primary: #...;
