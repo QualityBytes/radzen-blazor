@@ -244,21 +244,22 @@ $selectbar-background-color: $background-raised;
 // Tree/Tabs/Menu-Selektion kaum lesbar). Fix: auf die bereits im Dark-
 // Palette-§2 definierten, gegen Overlay geprüften Tokens mappen
 // ($text-brand: 6.13:1, $stroke-brand-strong/$stroke-selected: 4.50:1).
-$rz-text-title-color: $text-brand;              // alle Headings/Display-Varianten, Subtitle1/2
+//
+// Diese Liste schrumpft. Seit die Defaults selbst semantische Tokens lesen
+// (Schritt 2b), sind sieben Eintraege hier entfallen — u. a.
+// $rz-text-title-color, $tabs-tab-selected/hover/focus-color und
+// $menu-item-hover/selected-color. Sie standen nur da, um einen Default zu
+// reparieren, der auf ein Light-Primitiv zeigte.
+// Was hier noch steht, ist entweder ein echtes Dark-Delta oder wartet auf
+// dieselbe Behandlung — siehe themes/TODO.md, Schritt 2b.
 $rz-border-focus: var(--rz-border-width) solid #{$stroke-focused};
 $rz-link-color: $text-brand;                    // .rz-link, u. a. Breadcrumbs
 $rz-link-hover-color: $stroke-brand-strong;      // 80%-Deckkraft statt "dunkler" (Light-Logik kehrt sich im Dark um)
 $tree-node-selected-color: $text-brand;
 $tree-node-hover-color: $text-brand;
 $tree-node-toggle-hover-color: $text-brand;
-$tabs-tab-selected-color: $text-brand;
 $tabs-tab-selected-top-border-color: $stroke-selected;
 $tabs-tab-selected-bottom-border-color: $stroke-selected;
-$tabs-tab-hover-color: $text-brand;
-$tabs-tab-focus-color: $text-brand;
-$pager-numeric-button-hover-color: $text-brand;
-$menu-item-hover-color: $text-brand;
-$menu-item-selected-color: $text-brand;
 $rating-focus-color: $stroke-brand-strong;
 $selectbar-selected-border: 1px solid #{$stroke-selected};
 $slider-range-border: 1px solid #{$stroke-brand-strong};
