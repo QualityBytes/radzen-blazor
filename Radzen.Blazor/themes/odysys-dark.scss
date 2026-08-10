@@ -18,14 +18,10 @@ $theme-dark: true;
   color-scheme: dark;
 }
 
-// _qb-shared-tokens.scss verdrahtet den Aktiv-Indikator der Panel-Menu fest
-// auf $brand-light-1000 (Navy) statt auf eine überschreibbare Variable —
-// hier per Selektor-Override auf den Dark-Mode-sicheren Ton korrigiert
-// (sonst auf dunklem Hintergrund praktisch unsichtbar).
-.panel-menu .navigation-item-wrapper-active:before,
-.rz-panel-menu .rz-navigation-item-wrapper-active:before {
-  background-color: $text-brand;
-}
+// Der frühere Selektor-Override für den Aktiv-Indikator der Panel-Menu ist
+// entfallen: _qb-shared-tokens.scss setzt jetzt $panel-menu-item-active-
+// indicator auf $text-brand, was hier zu $brand-dark-1000 auflöst. Radzen
+// liest den Token direkt (components/blazor/_panel-menu.scss:127).
 
 // Outlined/Text-Varianten der Severity-Buttons (z. B. "Duplizieren" =
 // rz-variant-outlined.rz-primary.rz-shade-default) ziehen Rahmen/Text

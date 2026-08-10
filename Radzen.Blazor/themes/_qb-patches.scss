@@ -1,0 +1,277 @@
+// QualityBytes CSS-Patches
+// ========================
+// Hier stehen die CSS-Regeln, die NICHT über Design-Tokens ausgedrückt werden
+// können – herausgezogen aus _qb-shared-tokens.scss, wo sie zwischen den
+// Variablendeklarationen lagen.
+//
+// WICHTIG: Jede Regel hier ist ein offener Posten, kein Dauerzustand.
+// Eine Token-Datei beschreibt Werte; sobald hier eine Regel steht, umgehen wir
+// die Kaskade und ein Kunden- oder Dark-Theme kann sie nicht mehr per Palette
+// überschreiben. Genau daraus sind die Selektor-Overrides in odysys-dark.scss
+// entstanden (s. Patch 7).
+//
+// Kategorien:
+//   [A] Redundant      – Radzen bietet den Hook bereits, Regel überflüssig
+//   [B] Echte Lücke    – Radzen bietet keine Variable für diese Eigenschaft
+//   [C] Fremdkörper    – Selektor existiert weder in Radzen noch in der App
+//
+// Kategorie A und C wurden entfernt (Protokoll am Dateiende). Die Nummerierung
+// der verbliebenen Patches ist bewusst unverändert, damit die Verweise in
+// _qb-shared-tokens.scss weiter stimmen – die Lücken sind kein Fehler.
+//
+// Reihenfolge = Reihenfolge des Auftretens in _qb-shared-tokens.scss vor der
+// Extraktion. Nicht umsortieren, ohne die Kaskade zu prüfen.
+//
+// Import erfolgt am Ende von _qb-shared-tokens.scss, also VOR den Radzen-
+// Komponenten. Deshalb brauchen mehrere Regeln !important, um sich gegen
+// später emittiertes Radzen-CSS durchzusetzen. Siehe "Bekannte Altlast" unten.
+
+
+// ═══════════════════════════════════════════════════════════
+//  Scheduler
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 2 – .rz-scheduler-nav .rz-button
+// Die Scheduler-Navigationsbuttons erben über `@extend %button` den globalen
+// Button-Schatten. Radzen bietet keine Variable, um den Schatten nur im
+// Scheduler abzuschalten – $button-shadow würde alle Buttons treffen.
+// Deshalb !important gegen die später emittierte %button-Regel.
+// TODO: Upstream-Kandidat – $scheduler-nav-button-shadow.
+.rz-scheduler-nav {
+  .rz-button {
+    box-shadow: var(--rz-shadow-0) !important;
+    transition: all 0.2s ease;
+
+    &:hover {
+      box-shadow: var(--rz-shadow-0) !important;
+      background: var(--rz-base-100);
+    }
+
+    &:active {
+      box-shadow: var(--rz-shadow-0) !important;
+    }
+  }
+}
+
+// [B] Patch 3 – .rz-view-header
+// Radzen zeichnet oberhalb des View-Headers eine Trennlinie, für die es keine
+// eigene Variable gibt ($scheduler-header-border deckt nur die Kopfzeile der
+// Spalten ab). In der Jahresansicht kommt unten eine zweite dazu.
+// TODO: Upstream-Kandidat – $scheduler-view-header-border.
+.rz-view-header {
+  border-top: none !important;
+
+  .rz-year-view & {
+    border-bottom: none !important;
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════
+//  Header
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 4 – .rz-header a
+// Radzen setzt auf Header-Links nur `text-decoration: none`
+// (components/blazor/_header.scss). Die Farbe kommt aus den globalen
+// Link-Styles (--rz-link-color) und ignoriert damit $header-color.
+// Es gibt keine Variable für Header-Links.
+// TODO: Upstream-Kandidat – $header-link-color / $header-link-hover-color.
+.rz-header {
+  a,
+  a:hover,
+  a:focus {
+    color: $text-strong;
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════
+//  Accordion
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 8 – .rz-accordion-content
+// Radzen setzt auf .rz-accordion-content font-size und padding, aber keine
+// Farbe (components/blazor/_accordion.scss:127). Ein
+// $accordion-content-color existiert nicht.
+// TODO: Upstream-Kandidat – $accordion-content-color.
+.rz-accordion-content {
+  color: $text-strong;
+}
+
+
+// ═══════════════════════════════════════════════════════════
+//  Tabs
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 10 – .rz-tabview (Aktiv-Indikator umgesetzt)
+// Radzen zeichnet den Indikator des aktiven Tabs immer auf der AUSSENkante
+// (bei tabview-top also oben, _tabs.scss:162) und steuert alle vier
+// Orientierungen über die eine Variable
+// $tabs-tab-selected-top-border-color.
+// QB will ihn auf der INNENkante (zum Inhalt hin). Das ist eine
+// Struktur-, keine Farbentscheidung – über Variablen nicht erreichbar,
+// deshalb werden alle vier Orientierungen hier neu gesetzt.
+//
+// Hinweis: $tabs-tab-selected-bottom-border-color ist eine QB-Erfindung; sie
+// existiert in Radzen nicht und wird ausschliesslich von diesem Block
+// gelesen. Beim Aufräumen also nicht als "verwaist" löschen.
+.rz-tabview {
+  &.rz-tabview-top > .rz-tabview-nav {
+    li {
+      border-bottom: 2px solid transparent;
+    }
+    .rz-tabview-selected {
+      border-top-width: 0;
+      border-bottom: 2px solid $tabs-tab-selected-bottom-border-color;
+    }
+  }
+  &.rz-tabview-bottom > .rz-tabview-nav {
+    li {
+      border-top: 2px solid transparent;
+    }
+    .rz-tabview-selected {
+      border-bottom-width: 0;
+      border-top: 2px solid $tabs-tab-selected-bottom-border-color;
+    }
+  }
+  &.rz-tabview-left > .rz-tabview-nav {
+    li {
+      border-right: 2px solid transparent;
+    }
+    .rz-tabview-selected {
+      border-left-width: 0;
+      border-right: 2px solid $tabs-tab-selected-bottom-border-color;
+    }
+  }
+  &.rz-tabview-right > .rz-tabview-nav {
+    li {
+      border-left: 2px solid transparent;
+    }
+    .rz-tabview-selected {
+      border-right-width: 0;
+      border-left: 2px solid $tabs-tab-selected-bottom-border-color;
+    }
+  }
+  &.rz-tabview-top > .rz-tabview-panels {
+    border-top: $tabs-tab-panels-border;
+  }
+  &.rz-tabview-bottom > .rz-tabview-panels {
+    border-bottom: $tabs-tab-panels-border;
+  }
+  &.rz-tabview-left > .rz-tabview-panels {
+    border-left: $tabs-tab-panels-border;
+  }
+  &.rz-tabview-right > .rz-tabview-panels {
+    border-right: $tabs-tab-panels-border;
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════
+//  Pager
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 11 – .rz-pager-pages
+// Höhenbegrenzung der Seitenliste. Radzen setzt auf .rz-pager-pages nur
+// display/gap/margin (_pager.scss:127) und bietet keine Höhen-Variable.
+// TODO: Upstream-Kandidat – $pager-pages-max-height.
+.rz-pager-pages {
+  max-height: 2.5rem;
+}
+
+// [B] Patch 12 – .rz-pager-element
+// .rz-pager-element zieht sich den Button-Schatten über
+// `@extend %button` (_pager.scss:133) – ohne Opt-out.
+//
+// ACHTUNG: In den Tokens steht $pager-button-shadow: inherit, das im gesamten
+// Baum NIRGENDS gelesen wird. Hier hat jemand den Token-Weg versucht,
+// gemerkt dass er nicht greift, und auf !important ausgewichen.
+// Der tote Token sollte entfernt werden.
+// TODO: Upstream-Kandidat – %button-Extend im Pager durch eine Variable
+//       ablösbar machen.
+.rz-pager-element {
+  transition: all 0.2s ease;
+  box-shadow: var(--rz-shadow-0) !important;
+
+  &:hover {
+    box-shadow: var(--rz-shadow-0) !important;
+  }
+
+  &:active {
+    box-shadow: var(--rz-shadow-0) !important;
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════
+//  Menu
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 13 – .rz-navigation-item-link, .rz-menu-toggle
+// Radzen definiert .rz-navigation-item-link (_navigation.scss:1) ohne
+// Transition und ohne Variable dafür.
+// TODO: Upstream-Kandidat – $menu-transition analog zu $tabs-transition.
+.rz-navigation-item-link,
+.rz-menu-toggle {
+  transition: all 0.2s ease;
+}
+
+
+// ═══════════════════════════════════════════════════════════
+//  Bekannte Altlast: Importposition
+// ═══════════════════════════════════════════════════════════
+// Diese Datei wird am Ende von _qb-shared-tokens.scss importiert und landet
+// damit VOR dem Radzen-Komponenten-CSS. Deshalb die !important in Patch 2, 3
+// und 12 – ohne sie gewinnen die später emittierten Radzen-Regeln.
+//
+// Die Importposition wurde bei der Extraktion bewusst beibehalten, damit das
+// kompilierte CSS unverändert bleibt (verifiziert: byte-identisch).
+//
+// Verschiebt man den Import hinter @import 'components' in _components.scss,
+// entfallen diese !important. Das ist der empfohlene Folgeschritt – aber ein
+// eigener, weil er die Kaskade ändert und visuell geprüft werden muss.
+
+
+// ═══════════════════════════════════════════════════════════
+//  Protokoll: entfernte Patches
+// ═══════════════════════════════════════════════════════════
+// Festgehalten, damit niemand sie versehentlich wieder einführt.
+// Voller Wortlaut steht in der Git-Historie.
+//
+// [A] Patch 1 – .rz-tree-toggler { position: relative; transition: all .2s ease }
+//     `transition` war bereits wirkungslos: Radzen setzt auf DERSELBEN Klasse
+//     `transition: var(--rz-tree-transition)` (_tree.scss:53), gleiche
+//     Spezifität, später emittiert – gewann also ohnehin.
+//     `position: relative` wurde von nichts gebraucht; beide ::before des
+//     Togglers positionieren über margin-inline-start, nicht absolut.
+//     Wer die Tree-Transition ändern will, setzt $tree-transition.
+//
+// [A] Patch 9 – .rz-tabview-nav > li > a { transition: all .2s ease }
+//     Radzen legt die Transition auf das <li> (_tabs.scss:90) und der Anchor
+//     erbt die Farbe (`a:not([href]):not([class]) { color: inherit }`,
+//     _tabs.scss:102). Der geerbte Wert folgt der Animation des <li>; eine
+//     eigene Transition auf dem <a> ändert daran nichts.
+//     Wer die Tab-Transition ändern will, setzt $tabs-transition.
+//
+// [B→A] Patch 7 – .rz-panel-menu .rz-navigation-item-wrapper-active:before
+//     Ersetzt durch $panel-menu-item-active-indicator: $text-brand in
+//     _qb-shared-tokens.scss. Der Patch war grösstenteils bereits wirkungslos:
+//     Radzen definiert denselben Indikator (_panel-menu.scss:121) bei
+//     gleicher Spezifität und später emittiert, sodass dessen width:4px und
+//     background-color:var(--rz-panel-menu-item-active-indicator) gewannen –
+//     die 3px und die Markenfarbe des Patches kamen nie an.
+//     Ebenfalls entfernt: der Selektor-Override in odysys-dark.scss, der
+//     genau diese Fehlfarbe reparierte.
+//     `left: 0` entfiel mit: der Wrapper ist position:relative und padding-
+//     frei, die statische Position des ::before liegt bereits auf 0.
+//     Die transition auf .rz-navigation-item-link deckt Patch 13 mit ab.
+//
+// [C] Patch 5 – .sidebar-toggle
+// [C] Patch 6 – .panel-menu .navigation-item-wrapper-active:before
+//     Toter Code. Die unpräfixierten Klassen .sidebar-toggle, .panel-menu und
+//     .navigation-item-wrapper-active kommen weder in den 85 Radzen-
+//     Komponenten noch in der Host-App (D3.Data/D3.Web) vor – dort heissen
+//     die entsprechenden Klassen .skai4-nav-* und liegen als scoped CSS in
+//     NavigationSidebar.razor.css, wo sie auch hingehören.
+//     Vermutlich Reste einer früheren App-Struktur.

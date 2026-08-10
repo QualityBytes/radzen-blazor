@@ -316,11 +316,7 @@ $tree-node-toggle-hover-color: var(--rz-primary) !default;
 $tree-icon-right: 'chevron_right' !default;
 $tree-icon-down: 'expand_more' !default;
 $tree-transition: all 0.2s ease, width 0, height 0 !default;
-
-.rz-tree-toggler {
-  position: relative;
-  transition: all 0.2s ease;
-}
+// Steuert auch die Toggler-Transition (Radzen liest sie auf .rz-tree-toggler).
 
 // --- DataList ---
 
@@ -385,30 +381,7 @@ $scheduler-year-padding: 1.5rem !default;
 $scheduler-year-slot-padding: 0.25rem !default;
 $scheduler-year-slot-title-width: fit-content !default;
 $scheduler-year-slot-title-border-radius: var(--rz-border-radius) !default;
-
-.rz-scheduler-nav {
-  .rz-button {
-    box-shadow: var(--rz-shadow-0) !important;
-    transition: all 0.2s ease;
-
-    &:hover {
-      box-shadow: var(--rz-shadow-0) !important;
-      background: var(--rz-base-100);
-    }
-
-    &:active {
-      box-shadow: var(--rz-shadow-0) !important;
-    }
-  }
-}
-
-.rz-view-header {
-  border-top: none !important;
-
-  .rz-year-view & {
-    border-bottom: none !important;
-  }
-}
+// CSS-Regeln .rz-scheduler-nav / .rz-view-header → _qb-patches.scss (Patch 2, 3)
 
 
 // ═══════════════════════════════════════════════════════════
@@ -433,14 +406,7 @@ $header-background-color: $rz-white !default;
 $header-border: none !default;
 $header-color: $text-strong !default;
 $header-shadow: $rz-shadow-2 !default; // TODO: rz-variable
-
-.rz-header {
-  a,
-  a:hover,
-  a:focus {
-    color: $text-strong;
-  }
-}
+// CSS-Regel .rz-header a → _qb-patches.scss (Patch 4)
 
 // ── Sidebar ───────────────────────────────────────────────
 $sidebar-z: 1 !default;
@@ -457,10 +423,6 @@ $sidebar-toggle-background-color: transparent !default;
 $sidebar-toggle-hover-color: $fill-strong !default;
 $sidebar-toggle-hover-background-color: $fill-brand-weak !default;
 $sidebar-toggle-hover-border-radius: var(--rz-border-radius) !default;
-
-.sidebar-toggle {
-  transition: all 0.2s ease;
-}
 
 // ── Input ───────────────────────────────────────────────
 $input-background-color: $rz-white !default;
@@ -534,38 +496,16 @@ $panel-menu-icon-color: $background-inverse !default;
 $panel-menu-icon-margin-inline: 0 0.75rem !default;
 $panel-menu-icon-2nd-level-margin-inline: -2rem 0.75rem !default;
 
-.panel-menu {
-  .navigation-item-wrapper-active {
-    &:before {
-      display: block;
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background-color: $brand-light-1000;
-    }
-  }
-}
-
-.rz-panel-menu {
-  .rz-navigation-item-link {
-    transition: all 0.2s ease;
-  }
-  .rz-navigation-item-wrapper-active {
-    &:before {
-      display: block;
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background-color:  $brand-light-1000;
-    }
-  }
-}
+// Aktiv-Indikator (der 4px-Balken links am aktiven Eintrag).
+// Radzen liest diesen Token in components/blazor/_panel-menu.scss:127.
+// Bewusst $text-brand statt eines Primitivs oder var(--rz-secondary):
+//   - $text-brand ist je Palette modusrichtig gesetzt
+//     (odysys #2B3556, odysys-dark #97ADFC)
+//   - --rz-secondary stammt aus der Farb-Map, die "secondary" hart auf
+//     $brand-light-1000 legt – in Dark-Themes also auf das unsichtbare Navy.
+// Damit entfällt sowohl der frühere CSS-Patch als auch der Selektor-Override
+// in odysys-dark.scss.
+$panel-menu-item-active-indicator: $text-brand !default;
 
 // ── ProfileMenu ───────────────────────────────────────────────
 // TODO: Farben achten!
@@ -631,10 +571,7 @@ $accordion-border-radius: 14px !default;
 $accordion-item-border: var(--rz-border-base-200) !default;
 $accordion-item-color: $text-strong !default;
 
-// Accordion Content 
-.rz-accordion-content {
-  color: $text-strong;
-}
+// CSS-Regel .rz-accordion-content → _qb-patches.scss (Patch 8)
 
 
 // ── Dropdown ───────────────────────────────────────────────
@@ -691,61 +628,9 @@ $tabs-tab-focus-color: $brand-light-1000 !default;
 $tabs-tab-panels-border: $stroke-brand-weak !default;
 $tabs-icon-font-size: var(--rz-icon-size) !default;
 $tabs-icon-margin-inline: -0.25rem 0.5rem !default;
-
-.rz-tabview-nav > li > a {
-  transition: all 0.2s ease;
-}
-
-.rz-tabview {
-  &.rz-tabview-top > .rz-tabview-nav {
-    li {
-      border-bottom: 2px solid transparent;
-    }
-    .rz-tabview-selected {
-      border-top-width: 0;
-      border-bottom: 2px solid $tabs-tab-selected-bottom-border-color;
-    }
-  }
-  &.rz-tabview-bottom > .rz-tabview-nav {
-    li {
-      border-top: 2px solid transparent;
-    }
-    .rz-tabview-selected {
-      border-bottom-width: 0;
-      border-top: 2px solid $tabs-tab-selected-bottom-border-color;
-    }
-  }
-  &.rz-tabview-left > .rz-tabview-nav {
-    li {
-      border-right: 2px solid transparent;
-    }
-    .rz-tabview-selected {
-      border-left-width: 0;
-      border-right: 2px solid $tabs-tab-selected-bottom-border-color;
-    }
-  }
-  &.rz-tabview-right > .rz-tabview-nav {
-    li {
-      border-left: 2px solid transparent;
-    }
-    .rz-tabview-selected {
-      border-right-width: 0;
-      border-left: 2px solid $tabs-tab-selected-bottom-border-color;
-    }
-  }
-  &.rz-tabview-top > .rz-tabview-panels {
-    border-top: $tabs-tab-panels-border;
-  }
-  &.rz-tabview-bottom > .rz-tabview-panels {
-    border-bottom: $tabs-tab-panels-border;
-  }
-  &.rz-tabview-left > .rz-tabview-panels {
-    border-left: $tabs-tab-panels-border;
-  }
-  &.rz-tabview-right > .rz-tabview-panels {
-    border-right: $tabs-tab-panels-border;
-  }
-}
+// CSS-Regel .rz-tabview → _qb-patches.scss (Patch 10)
+// Hinweis: $tabs-tab-selected-bottom-border-color und $tabs-tab-panels-border
+// werden ausschliesslich dort gelesen – nicht als verwaist entfernen.
 
 
 // ── Pager ───────────────────────────────────────────────
@@ -773,23 +658,7 @@ $pager-summary-padding: 0.75rem !default;
 $pager-summary-font-size: 0.875rem !default;
 $pager-summary-color: $text-weak !default;
 $pager-button-size: "%button-md" !default;
-
-.rz-pager-pages {
-  max-height: 2.5rem;
-}
-
-.rz-pager-element {
-  transition: all 0.2s ease;
-  box-shadow: var(--rz-shadow-0) !important;
-
-  &:hover {
-    box-shadow: var(--rz-shadow-0) !important;
-  }
-
-  &:active {
-    box-shadow: var(--rz-shadow-0) !important;
-  }
-}
+// CSS-Regeln .rz-pager-pages / .rz-pager-element → _qb-patches.scss (Patch 11, 12)
 
 // ── Menu ───────────────────────────────────────────────
 $menu-background-color: $background-brand !default;
@@ -815,11 +684,7 @@ $menu-top-item-icon-hover-color: $menu-top-item-hover-color !default;
 $context-menu-padding-block: 0.5rem !default;
 $context-menu-padding-inline: 0 !default;
 $context-menu-box-shadow: var(--rz-shadow-4) !default;
-
-.rz-navigation-item-link,
-.rz-menu-toggle {
-  transition: all 0.2s ease;
-}
+// CSS-Regeln .rz-navigation-item-link / .rz-menu-toggle → _qb-patches.scss (Patch 13)
 
 // Nachtrag: folgende Komponenten hatten bisher keinen eigenen Abschnitt.
 // Werte rekonstruiert aus D3.Web/wwwroot/css/odysys-base.css, da die
@@ -1034,3 +899,12 @@ $upload-files-remove-background-color: $stroke-weak !default;
 
 // ── Validator ───────────────────────────────────────────────
 $validator-shadow: 0 4px 12px 0 rgba(199, 58, 58, 0.2) !default;
+
+
+// ═══════════════════════════════════════════════════════════
+//  §3  CSS-Patches
+// ═══════════════════════════════════════════════════════════
+// Regeln, die sich nicht als Token ausdrücken lassen. Bewusst am Ende, damit
+// alle Variablen oben bereits aufgelöst sind. Jeder Patch dort ist
+// dokumentiert und als offener Posten markiert.
+@import 'qb-patches';
