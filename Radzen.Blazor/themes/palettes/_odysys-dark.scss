@@ -48,34 +48,34 @@ $brand-accent-50:   #97ADFC0D;
 // ── Red – Error / Danger ───────────────────────────────
 // Grundfarbe: HSB 0, 39, 100
 // Text (100%) vs. Overlay: 6.63:1 | Stroke stark (80%) vs. Overlay: 4.82:1
-$red-dark-1000: #FF9C9CFF;
-$red-dark-800:  #FF9C9CCC;
-$red-dark-200:  #FF9C9C33;
-$red-dark-50:   #FF9C9C0D;
+$red-accent-1000: #FF9C9CFF;
+$red-accent-800:  #FF9C9CCC;
+$red-accent-200:  #FF9C9C33;
+$red-accent-50:   #FF9C9C0D;
 
 // ── Amber – Warning ─────────────────────────────────────
 // Grundfarbe: HSB 42, 50, 88
 // Text (100%) vs. Overlay: 7.50:1 | Stroke stark (80%) vs. Overlay: 5.40:1
-$amber-dark-1000: #E0BF70FF;
-$amber-dark-800:  #E0BF70CC;
-$amber-dark-200:  #E0BF7033;
-$amber-dark-50:   #E0BF700D;
+$amber-accent-1000: #E0BF70FF;
+$amber-accent-800:  #E0BF70CC;
+$amber-accent-200:  #E0BF7033;
+$amber-accent-50:   #E0BF700D;
 
 // ── Green – Success ─────────────────────────────────────
 // Grundfarbe: HSB 162, 40, 78
 // Text (100%) vs. Overlay: 6.69:1 | Stroke stark (80%) vs. Overlay: 4.86:1
-$green-dark-1000: #77C7AFFF;
-$green-dark-800:  #77C7AFCC;
-$green-dark-200:  #77C7AF33;
-$green-dark-50:   #77C7AF0D;
+$green-accent-1000: #77C7AFFF;
+$green-accent-800:  #77C7AFCC;
+$green-accent-200:  #77C7AF33;
+$green-accent-50:   #77C7AF0D;
 
 // ── Teal – Info ─────────────────────────────────────────
 // Grundfarbe: HSB 202, 45, 90
 // Text (100%) vs. Overlay: 6.68:1 | Stroke stark (80%) vs. Overlay: 4.85:1
-$teal-dark-1000: #7EC0E6FF;
-$teal-dark-800:  #7EC0E6CC;
-$teal-dark-200:  #7EC0E633;
-$teal-dark-50:   #7EC0E60D;
+$teal-accent-1000: #7EC0E6FF;
+$teal-accent-800:  #7EC0E6CC;
+$teal-accent-200:  #7EC0E633;
+$teal-accent-50:   #7EC0E60D;
 
 // ── Grey (transparente Weiss-Stufen fürs Vordergrund) ───
 // Buch-Formel "5 white-opacity variations for dark mode foregrounds":
@@ -118,21 +118,18 @@ $brand-fill-50:   #2B35560D;
 // ── Severity: deckende Fill-Toene ──────────────────────
 // Dieselbe Logik wie die brand-fill-Rampe: deckende Flaechen, die weissen
 // Text tragen ($fill-error-strong & Co.), bleiben modusunabhaengig.
-// TODO: Auf dasselbe Rollen-Schema umbenennen wie Brand
-//       ($red-fill-*/$red-accent-* statt -light-/-dark-).
-//       Siehe themes/TODO.md.
-$red-light-1000: #C73A3AFF;
-$red-light-800:  #C73A3ACC;
-$red-light-200:  #C73A3A24;
-$amber-light-1000: #87691DFF;           // korrigierter Wert, s. _odysys.scss
-$amber-light-800:  #87691DCC;
-$amber-light-200:  #87691D33;
-$green-light-1000: #067A58FF;
-$green-light-800:  #067A58CC;
-$green-light-200:  #067A5833;
-$teal-light-1000: #1974A8FF;
-$teal-light-800:  #1974A8CC;
-$teal-light-200:  #1974A833;
+$red-fill-1000: #C73A3AFF;
+$red-fill-800:  #C73A3ACC;
+$red-fill-200:  #C73A3A24;
+$amber-fill-1000: #87691DFF;           // korrigierter Wert, s. _odysys.scss
+$amber-fill-800:  #87691DCC;
+$amber-fill-200:  #87691D33;
+$green-fill-1000: #067A58FF;
+$green-fill-800:  #067A58CC;
+$green-fill-200:  #067A5833;
+$teal-fill-1000: #1974A8FF;
+$teal-fill-800:  #1974A8CC;
+$teal-fill-200:  #1974A833;
 $grey-solid-50:     #F5F6FA;            // Lightmode-Fläche, nur für $background-inverse
 
 
@@ -148,10 +145,10 @@ $text-strong:      $grey-dark-1000;
 $text-weak:        $grey-dark-700;
 $text-brand:       $brand-accent-1000;
 $text-disabled:    $grey-dark-300;
-$text-error:       $red-dark-1000;
-$text-warning:     $amber-dark-1000;
-$text-success:     $green-dark-1000;
-$text-information: $teal-dark-1000;
+$text-error:       $red-accent-1000;
+$text-warning:     $amber-accent-1000;
+$text-success:     $green-accent-1000;
+$text-information: $teal-accent-1000;
 
 // ── Stroke ─────────────────────────────────────────────
 $stroke-strong:             $grey-dark-500;
@@ -161,23 +158,23 @@ $stroke-focused:            $brand-accent-1000;
 $stroke-disabled:           $grey-dark-100;
 $stroke-brand-strong:       $brand-accent-800;
 $stroke-brand-weak:         $brand-accent-200;
-$stroke-error-strong:       $red-dark-800;
-$stroke-error-weak:         $red-dark-200;
-$stroke-warning-strong:     $amber-dark-800;
-$stroke-warning-weak:       $amber-dark-200;
-$stroke-success-strong:     $green-dark-800;
-$stroke-success-weak:       $green-dark-200;
-$stroke-information-strong: $teal-dark-800;
-$stroke-information-weak:   $teal-dark-200;
+$stroke-error-strong:       $red-accent-800;
+$stroke-error-weak:         $red-accent-200;
+$stroke-warning-strong:     $amber-accent-800;
+$stroke-warning-weak:       $amber-accent-200;
+$stroke-success-strong:     $green-accent-800;
+$stroke-success-weak:       $green-accent-200;
+$stroke-information-strong: $teal-accent-800;
+$stroke-information-weak:   $teal-accent-200;
 
 // ── Icon ───────────────────────────────────────────────
 $icon-neutral:     $grey-dark-500;
 $icon-brand:       $brand-accent-800;
 $icon-disabled:    $grey-dark-300;
-$icon-error:       $red-dark-800;
-$icon-warning:     $amber-dark-800;
-$icon-success:     $green-dark-800;
-$icon-information: $teal-dark-800;
+$icon-error:       $red-accent-800;
+$icon-warning:     $amber-accent-800;
+$icon-success:     $green-accent-800;
+$icon-information: $teal-accent-800;
 
 // ── Fill ───────────────────────────────────────────────
 // Neutrale, grosse Füllflächen (Hover/Press/Selected-Overlays auf Grau-Basis)
@@ -194,20 +191,20 @@ $fill-overlay:            $grey-dark-500;
 // Deckende "stark"-Füllungen (Buttons/Badges mit weisser on-*-Textfarbe aus
 // _qb-shared-tokens.scss) bleiben bewusst identisch zum Light-Theme: Füllung
 // + Textfarbe sind ein in sich geschlossenes Paar und bereits gegeneinander
-// geprüft (z. B. weiss auf $amber-light-1000 → 5.16:1), unabhängig vom Modus.
+// geprüft (z. B. weiss auf $amber-fill-1000 → 5.16:1), unabhängig vom Modus.
 $fill-brand-strong:       $brand-fill-1000;
-$fill-error-strong:       $red-light-1000;
-$fill-warning-strong:     $amber-light-1000;
-$fill-success-strong:     $green-light-1000;
-$fill-information-strong: $teal-light-1000;
+$fill-error-strong:       $red-fill-1000;
+$fill-warning-strong:     $amber-fill-1000;
+$fill-success-strong:     $green-fill-1000;
+$fill-information-strong: $teal-fill-1000;
 // Schwache ("weak") Füllungen sind niedrig-opake Tints direkt auf der
 // dunklen Fläche — dafür die aufgehellten Dark-Primitives verwenden, sonst
 // wäre der Tint auf dunklem Grund unsichtbar.
 $fill-brand-weak:         $brand-accent-50;
-$fill-error-weak:         $red-dark-50;
-$fill-warning-weak:       $amber-dark-50;
-$fill-success-weak:       $green-dark-50;
-$fill-information-weak:   $teal-dark-50;
+$fill-error-weak:         $red-accent-50;
+$fill-warning-weak:       $amber-accent-50;
+$fill-success-weak:       $green-accent-50;
+$fill-information-weak:   $teal-accent-50;
 
 // ── Background ─────────────────────────────────────────
 $background-base:      $grey-solid-900;      // dunkelste Fläche — Seitenhintergrund
@@ -335,10 +332,10 @@ $rz-series-24: #2097c8;
 // mitziehen.
 $rz-primary: $brand-accent-1000;
 $rz-secondary: $brand-accent-800;
-$rz-info:    $teal-dark-1000;
-$rz-success: $green-dark-1000;
-$rz-warning: $amber-dark-1000;
-$rz-danger:  $red-dark-1000;
+$rz-info:    $teal-accent-1000;
+$rz-success: $green-accent-1000;
+$rz-warning: $amber-accent-1000;
+$rz-danger:  $red-accent-1000;
 $rz-base:         #3A474D;
 $rz-base-50:      $grey-solid-900;
 $rz-base-100:     $grey-solid-825;
@@ -355,10 +352,10 @@ $rz-base-lighter: $grey-solid-850;
 $rz-base-dark:    #545E61;
 $rz-base-darker:  #3A474D;
 $rz-primary-lighter: $brand-accent-200;
-$rz-info-lighter:    $teal-dark-200;
-$rz-success-lighter: $green-dark-200;
-$rz-warning-lighter: $amber-dark-200;
-$rz-danger-lighter:  $red-dark-200;
+$rz-info-lighter:    $teal-accent-200;
+$rz-success-lighter: $green-accent-200;
+$rz-warning-lighter: $amber-accent-200;
+$rz-danger-lighter:  $red-accent-200;
 $rz-yellow: $yellow-solid-1000;
 $rz-background-sunken:  $background-sunken;
 $rz-background-overlay: $background-overlay;

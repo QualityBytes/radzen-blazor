@@ -44,31 +44,51 @@ $brand-accent-50:   $brand-fill-50;
 
 // ── Red – Error / Danger ───────────────────────────────────────────────
 // Grundfarbe: HSB 0, 68, 78 
-$red-light-1000: #C73A3AFF;             // 100 % – Fehler voll deckend
-$red-light-800:  #C73A3ACC;             //  80 % – Fehler abgeschwächt
-$red-light-200:  #C73A3A24;             //  14 % – Fehler sehr leicht
-$red-light-50:   #C73A3A0D;             //   5 % – Fehler Hauch
+$red-fill-1000: #C73A3AFF;             // 100 % – Fehler voll deckend
+$red-fill-800:  #C73A3ACC;             //  80 % – Fehler abgeschwächt
+$red-fill-200:  #C73A3A24;             //  14 % – Fehler sehr leicht
+$red-fill-50:   #C73A3A0D;             //   5 % – Fehler Hauch
+
+$red-accent-1000: $red-fill-1000;
+$red-accent-800: $red-fill-800;
+$red-accent-200: $red-fill-200;
+$red-accent-50: $red-fill-50;
  
 // ── Amber – Warning ───────────────────────────────────────────────
 // Grundfarbe: HSB 42, 82, 56
-$amber-light-1000: #8F701AFF;           // 100 % – Warnung voll deckend
-$amber-light-800:  #8F701ACC;           //  80 % – Warnung abgeschwächt
-$amber-light-200:  #8F701A33;           //  20 % – Warnung sehr leicht
-$amber-light-50:   #8F701A0D;           //   5 % – Warnung Hauch
+$amber-fill-1000: #8F701AFF;           // 100 % – Warnung voll deckend
+$amber-fill-800:  #8F701ACC;           //  80 % – Warnung abgeschwächt
+$amber-fill-200:  #8F701A33;           //  20 % – Warnung sehr leicht
+$amber-fill-50:   #8F701A0D;           //   5 % – Warnung Hauch
+
+$amber-accent-1000: $amber-fill-1000;
+$amber-accent-800: $amber-fill-800;
+$amber-accent-200: $amber-fill-200;
+$amber-accent-50: $amber-fill-50;
 
 // ── Green – Success ───────────────────────────────────────────────
 // Grundfarbe: HSB 162, 95, 48
-$green-light-1000: #067A58FF;           // 100 % – Erfolg voll deckend
-$green-light-800:  #067A58CC;           //  80 % – Erfolg abgeschwächt
-$green-light-200:  #067A5833;           //  20 % – Erfolg sehr leicht
-$green-light-50:   #067A580D;           //   5 % – Erfolg Hauch
+$green-fill-1000: #067A58FF;           // 100 % – Erfolg voll deckend
+$green-fill-800:  #067A58CC;           //  80 % – Erfolg abgeschwächt
+$green-fill-200:  #067A5833;           //  20 % – Erfolg sehr leicht
+$green-fill-50:   #067A580D;           //   5 % – Erfolg Hauch
+
+$green-accent-1000: $green-fill-1000;
+$green-accent-800: $green-fill-800;
+$green-accent-200: $green-fill-200;
+$green-accent-50: $green-fill-50;
 
 // ── Teal – Info ───────────────────────────────────────────────
 // Grundfarbe: HSB 202, 85, 66
-$teal-light-1000: #1974A8FF;            // 100 % – Info voll deckend
-$teal-light-800:  #1974A8CC;            //  80 % – Info abgeschwächt
-$teal-light-200:  #1974A833;            //  20 % – Info sehr leicht
-$teal-light-50:   #1974A80D;            //   5 % – Info Hauch
+$teal-fill-1000: #1974A8FF;            // 100 % – Info voll deckend
+$teal-fill-800:  #1974A8CC;            //  80 % – Info abgeschwächt
+$teal-fill-200:  #1974A833;            //  20 % – Info sehr leicht
+$teal-fill-50:   #1974A80D;            //   5 % – Info Hauch
+
+$teal-accent-1000: $teal-fill-1000;
+$teal-accent-800: $teal-fill-800;
+$teal-accent-200: $teal-fill-200;
+$teal-accent-50: $teal-fill-50;
 
 // ── Grey ───────────────────────────────────────────────
 $grey-light-1000: #395454E6;            // 180, 32, 33, 0.90
@@ -101,10 +121,10 @@ $text-strong:      $grey-light-1000;      // primärer Text (Überschriften, Fli
 $text-weak:        $grey-light-700;       // sekundärer Text
 $text-brand:       $brand-accent-1000;     // Textlinks, interaktive Elemente
 $text-disabled:    $grey-light-100;       // deaktivierter Text
-$text-error:       $red-light-1000;       // Fehler-Text
-$text-warning:     $amber-light-1000;     // Warnungs-Text
-$text-success:     $green-light-1000;     // Erfolgs-Text
-$text-information: $teal-light-1000;      // Informations-Text
+$text-error:       $red-accent-1000;       // Fehler-Text
+$text-warning:     $amber-accent-1000;     // Warnungs-Text
+$text-success:     $green-accent-1000;     // Erfolgs-Text
+$text-information: $teal-accent-1000;      // Informations-Text
 
 // ── Stroke ─────────────────────────────────────────────
 $stroke-strong:             $grey-light-500;      // kräftiger Rahmen
@@ -114,23 +134,23 @@ $stroke-focused:            $brand-accent-1000;    // fokussierter Rahmen
 $stroke-disabled:           $grey-light-100;      // deaktivierter Rahmen
 $stroke-brand-strong:       $brand-accent-800;     // Brand kräftig
 $stroke-brand-weak:         $brand-accent-200;     // Brand dezent
-$stroke-error-strong:       $red-light-800;       // Fehler kräftig
-$stroke-error-weak:         $red-light-200;       // Fehler dezent
-$stroke-warning-strong:     $amber-light-800;     // Warnung kräftig
-$stroke-warning-weak:       $amber-light-200;     // Warnung dezent
-$stroke-success-strong:     $green-light-800;     // Erfolg kräftig
-$stroke-success-weak:       $green-light-200;     // Erfolg dezent
-$stroke-information-strong: $teal-light-800;      // Info kräftig
-$stroke-information-weak:   $teal-light-200;      // Info dezent
+$stroke-error-strong:       $red-accent-800;       // Fehler kräftig
+$stroke-error-weak:         $red-accent-200;       // Fehler dezent
+$stroke-warning-strong:     $amber-accent-800;     // Warnung kräftig
+$stroke-warning-weak:       $amber-accent-200;     // Warnung dezent
+$stroke-success-strong:     $green-accent-800;     // Erfolg kräftig
+$stroke-success-weak:       $green-accent-200;     // Erfolg dezent
+$stroke-information-strong: $teal-accent-800;      // Info kräftig
+$stroke-information-weak:   $teal-accent-200;      // Info dezent
 
 // ── Icon ───────────────────────────────────────────────
 $icon-neutral:     $grey-light-500;       // neutrales Icon
 $icon-brand:       $brand-accent-800;      // Brand-Icon
 $icon-disabled:    $grey-light-100;       // deaktiviertes Icon
-$icon-error:       $red-light-800;        // Fehler-Icon
-$icon-warning:     $amber-light-800;      // Warnungs-Icon
-$icon-success:     $green-light-800;      // Erfolgs-Icon
-$icon-information: $teal-light-800;       // Info-Icon
+$icon-error:       $red-accent-800;        // Fehler-Icon
+$icon-warning:     $amber-accent-800;      // Warnungs-Icon
+$icon-success:     $green-accent-800;      // Erfolgs-Icon
+$icon-information: $teal-accent-800;       // Info-Icon
 
 // ── Fill ───────────────────────────────────────────────
 $fill-strong:             $grey-light-1000;      // starke Füllung
@@ -143,14 +163,14 @@ $fill-disabled:           $grey-light-100;       // deaktivierte Füllung
 $fill-overlay:            $grey-light-500;       // Overlay-Füllung
 $fill-brand-strong:       $brand-fill-1000;     // Brand stark
 $fill-brand-weak:         $brand-accent-50;       // Brand dezent
-$fill-error-strong:       $red-light-1000;       // Fehler stark
-$fill-error-weak:         $red-light-50;         // Fehler dezent
-$fill-warning-strong:     $amber-light-1000;     // Warnung stark
-$fill-warning-weak:       $amber-light-50;       // Warnung dezent
-$fill-success-strong:     $green-light-1000;     // Erfolg stark
-$fill-success-weak:       $green-light-50;       // Erfolg dezent
-$fill-information-strong: $teal-light-1000;      // Info stark
-$fill-information-weak:   $teal-light-50;        // Info dezent
+$fill-error-strong:       $red-fill-1000;       // Fehler stark
+$fill-error-weak:         $red-accent-50;         // Fehler dezent
+$fill-warning-strong:     $amber-fill-1000;     // Warnung stark
+$fill-warning-weak:       $amber-accent-50;       // Warnung dezent
+$fill-success-strong:     $green-fill-1000;     // Erfolg stark
+$fill-success-weak:       $green-accent-50;       // Erfolg dezent
+$fill-information-strong: $teal-fill-1000;      // Info stark
+$fill-information-weak:   $teal-accent-50;        // Info dezent
 
 // ── Background ─────────────────────────────────────────
 $background-base:      $grey-solid-0;            // Standard-Hintergrund
@@ -218,10 +238,10 @@ $rz-base-lighter: #F7F9F9;
 $rz-base-dark:    #7EA2A2;               
 $rz-base-darker:  #4C7E7E;              
 $rz-primary-lighter: $brand-accent-200;   
-$rz-info-lighter:    $teal-light-200;    
-$rz-success-lighter: $green-light-200;   
-$rz-warning-lighter: $amber-light-200;   
-$rz-danger-lighter:  $red-light-200;     
+$rz-info-lighter:    $teal-accent-200;    
+$rz-success-lighter: $green-accent-200;   
+$rz-warning-lighter: $amber-accent-200;   
+$rz-danger-lighter:  $red-accent-200;     
 $rz-yellow: #FFEB00;                   
 $rz-background-sunken:  #FAFAFB;        
 $rz-background-overlay: #292B33;       
