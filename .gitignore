@@ -345,6 +345,11 @@ Radzen.Blazor.min.js
 /.claude
 /SANKEY_PATTERN_COMPARISON.md
 *.md
+
+# Doku der QB-Theme-Familie gehoert ins Repo und muss versioniert werden:
+# TODO.md haelt die Arbeitsliste, README.md erklaert den Aufbau.
+!Radzen.Blazor/themes/*.md
+
 /.gitignore
 /.gitignore
 RadzenBlazorDemos/wwwroot/demos
