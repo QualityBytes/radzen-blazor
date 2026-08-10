@@ -60,8 +60,8 @@ $rz-theme-colors-map: map-merge(
     * primary-dark, primary-darker
     */
     "primary": $fill-brand-strong,
-    "primary-light": $brand-light-800,
-    "primary-lighter": $brand-light-200,
+    "primary-light": $brand-fill-800,
+    "primary-lighter": $brand-fill-200,
     "primary-dark": $rz-primary-dark,
     "primary-darker": $rz-primary-darker, 
 
@@ -81,8 +81,8 @@ $rz-theme-colors-map: map-merge(
     * - secondary, secondary-light, secondary-lighter, secondary-dark, secondary-darker
     */
     "secondary":  $fill-brand-strong,
-    "secondary-light": $brand-light-800,
-    "secondary-lighter": $brand-light-200,
+    "secondary-light": $brand-fill-800,
+    "secondary-lighter": $brand-fill-200,
     "secondary-dark": $rz-secondary-dark,
     "secondary-darker": $rz-secondary-darker, 
 

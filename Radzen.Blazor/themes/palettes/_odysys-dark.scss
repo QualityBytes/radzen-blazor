@@ -39,10 +39,11 @@ $rz-black: #000000;
 // bestehen (siehe $fill-brand-strong / $background-brand unten), weil
 // weisser Text darauf themenunabhängig funktioniert.
 // Text (100%) vs. Overlay: 6.13:1 | Stroke stark (80%) vs. Overlay: 4.50:1
-$brand-dark-1000: #97ADFCFF;
-$brand-dark-800:  #97ADFCCC;
-$brand-dark-200:  #97ADFC33;
-$brand-dark-50:   #97ADFC0D;
+// accent — muss GEGEN den dunklen Hintergrund lesbar sein
+$brand-accent-1000: #97ADFCFF;
+$brand-accent-800:  #97ADFCCC;
+$brand-accent-200:  #97ADFC33;
+$brand-accent-50:   #97ADFC0D;
 
 // ── Red – Error / Danger ───────────────────────────────
 // Grundfarbe: HSB 0, 39, 100
@@ -101,17 +102,25 @@ $grey-solid-800: #293133;               // HSB 227, 20, 20 — Overlay (Dropdown
 // ── Yellow Solid ─────────────────────────────────────────
 $yellow-solid-1000: #FFEB00;            // unverändert — Sterne, Badges
 
-// ── Light-Solid-Referenzen für deckende Fill-Paare ──────
-// Diese Datei wird eigenständig kompiliert (kein Zugriff auf _odysys.scss),
-// daher hier dupliziert (identische Werte). Werden für deckende
-// "stark"-Füllungen verwendet, die als geschlossenes Fill+Text-Paar bereits
-// gegen weissen Text geprüft sind (s. §2 Fill), UND von _qb-shared-tokens.scss
-// direkt referenziert (Theme-Colors-Map "-light"/"-lighter"-Einträge) —
-// deshalb müssen hier alle vier Opazitätsstufen vorhanden sein.
-$brand-light-1000: #2B3556FF;
-$brand-light-800:  #2B3556CC;
-$brand-light-200:  #2B355633;
-$brand-light-50:   #2B35560D;
+// ── Brand: fill-Rampe ──────────────────────────────────
+// Gegenstück zur accent-Rampe oben. Bleibt im Dark-Theme bewusst das
+// dunkle Navy des Light-Themes: Diese Toene tragen weissen Text
+// (Primary-Buttons, Header), und das funktioniert modusunabhaengig.
+// Genau dafuer existieren die zwei Rampen — waere hier der helle Akzent,
+// stuende weisser Text auf hellem Grund.
+// Werte identisch zu _odysys.scss; diese Datei wird eigenstaendig
+// kompiliert und hat keinen Zugriff darauf.
+$brand-fill-1000: #2B3556FF;
+$brand-fill-800:  #2B3556CC;
+$brand-fill-200:  #2B355633;
+$brand-fill-50:   #2B35560D;
+
+// ── Severity: deckende Fill-Toene ──────────────────────
+// Dieselbe Logik wie die brand-fill-Rampe: deckende Flaechen, die weissen
+// Text tragen ($fill-error-strong & Co.), bleiben modusunabhaengig.
+// TODO: Auf dasselbe Rollen-Schema umbenennen wie Brand
+//       ($red-fill-*/$red-accent-* statt -light-/-dark-).
+//       Siehe themes/TODO.md.
 $red-light-1000: #C73A3AFF;
 $red-light-800:  #C73A3ACC;
 $red-light-200:  #C73A3A24;
@@ -137,7 +146,7 @@ $grey-solid-50:     #F5F6FA;            // Lightmode-Fläche, nur für $backgrou
 // ── Text ───────────────────────────────────────────────
 $text-strong:      $grey-dark-1000;
 $text-weak:        $grey-dark-700;
-$text-brand:       $brand-dark-1000;
+$text-brand:       $brand-accent-1000;
 $text-disabled:    $grey-dark-300;
 $text-error:       $red-dark-1000;
 $text-warning:     $amber-dark-1000;
@@ -147,11 +156,11 @@ $text-information: $teal-dark-1000;
 // ── Stroke ─────────────────────────────────────────────
 $stroke-strong:             $grey-dark-500;
 $stroke-weak:               $grey-dark-100;
-$stroke-selected:           $brand-dark-1000;
-$stroke-focused:            $brand-dark-1000;
+$stroke-selected:           $brand-accent-1000;
+$stroke-focused:            $brand-accent-1000;
 $stroke-disabled:           $grey-dark-100;
-$stroke-brand-strong:       $brand-dark-800;
-$stroke-brand-weak:         $brand-dark-200;
+$stroke-brand-strong:       $brand-accent-800;
+$stroke-brand-weak:         $brand-accent-200;
 $stroke-error-strong:       $red-dark-800;
 $stroke-error-weak:         $red-dark-200;
 $stroke-warning-strong:     $amber-dark-800;
@@ -163,7 +172,7 @@ $stroke-information-weak:   $teal-dark-200;
 
 // ── Icon ───────────────────────────────────────────────
 $icon-neutral:     $grey-dark-500;
-$icon-brand:       $brand-dark-800;
+$icon-brand:       $brand-accent-800;
 $icon-disabled:    $grey-dark-300;
 $icon-error:       $red-dark-800;
 $icon-warning:     $amber-dark-800;
@@ -179,14 +188,14 @@ $fill-weak:               $grey-dark-50;
 $fill-weaker:             $grey-dark-25;
 $fill-hover:              $grey-dark-50;
 $fill-press:              $grey-dark-1000;
-$fill-selected:           $brand-dark-200;
+$fill-selected:           $brand-accent-200;
 $fill-disabled:           $grey-dark-100;
 $fill-overlay:            $grey-dark-500;
 // Deckende "stark"-Füllungen (Buttons/Badges mit weisser on-*-Textfarbe aus
 // _qb-shared-tokens.scss) bleiben bewusst identisch zum Light-Theme: Füllung
 // + Textfarbe sind ein in sich geschlossenes Paar und bereits gegeneinander
 // geprüft (z. B. weiss auf $amber-light-1000 → 5.16:1), unabhängig vom Modus.
-$fill-brand-strong:       $brand-light-1000;
+$fill-brand-strong:       $brand-fill-1000;
 $fill-error-strong:       $red-light-1000;
 $fill-warning-strong:     $amber-light-1000;
 $fill-success-strong:     $green-light-1000;
@@ -194,7 +203,7 @@ $fill-information-strong: $teal-light-1000;
 // Schwache ("weak") Füllungen sind niedrig-opake Tints direkt auf der
 // dunklen Fläche — dafür die aufgehellten Dark-Primitives verwenden, sonst
 // wäre der Tint auf dunklem Grund unsichtbar.
-$fill-brand-weak:         $brand-dark-50;
+$fill-brand-weak:         $brand-accent-50;
 $fill-error-weak:         $red-dark-50;
 $fill-warning-weak:       $amber-dark-50;
 $fill-success-weak:       $green-dark-50;
@@ -208,7 +217,7 @@ $background-sunken:    $grey-solid-800;      // gesunkener Hintergrund (Inputs) 
                                               // reinem Schwarz (war $grey-solid-1000 = #000000, unsichtbar
                                               // gegen die restliche Palette); auf Overlay-Niveau angeglichen
 $background-alternate: $grey-solid-850;
-$background-brand:     $brand-light-1000;    // wie $fill-brand-strong: deckend, mit weissem Text ein geschlossenes Paar
+$background-brand:     $brand-fill-1000;    // wie $fill-brand-strong: deckend, mit weissem Text ein geschlossenes Paar
 $background-inverse:   $grey-solid-50;       // invertiert gegenüber Dark Mode → helle Fläche (aus _odysys.scss)
 
 // ── Component-Konstanten: harte Weiss-Defaults aufheben ─
@@ -234,24 +243,24 @@ $dialog-title-background-color: $background-raised;
 $overlay-background-color: $background-overlay;
 $selectbar-background-color: $background-raised;
 
-// ── Component-Konstanten: harte Navy-Textfarben aufheben ─
-// Analog zum Background-Bug: mehrere Text-/Rahmenfarben sind in
-// _qb-shared-tokens.scss (bzw. deren Quelle _utilities.scss/_link.scss)
-// hart auf $brand-light-1000/800 (das Light-Theme-Navy #2B3556) gesetzt,
-// statt auf ein Semantic-Token, das pro Modus wechselt. Auf dem dunklen
-// Seitenhintergrund ist dieses Navy praktisch unsichtbar (< 1.5:1) — genau
-// das Bild aus den Screenshots (Seitentitel, Section-Header, Breadcrumbs,
-// Tree/Tabs/Menu-Selektion kaum lesbar). Fix: auf die bereits im Dark-
-// Palette-§2 definierten, gegen Overlay geprüften Tokens mappen
-// ($text-brand: 6.13:1, $stroke-brand-strong/$stroke-selected: 4.50:1).
+// ── Component-Konstanten: verbliebene Dark-Deltas ───────
+// Historie: Mehrere Text-/Rahmenfarben zeigten in den QB-Tokens hart auf
+// das Light-Theme-Navy statt auf ein Semantic-Token, das pro Modus
+// wechselt. Auf dunklem Grund war dieses Navy praktisch unsichtbar
+// (< 1.5:1) — Seitentitel, Section-Header, Breadcrumbs und die
+// Tree/Tabs/Menu-Selektion waren kaum lesbar. Deshalb stand hier eine
+// lange Liste von Reparaturen.
 //
-// Diese Liste schrumpft. Seit die Defaults selbst semantische Tokens lesen
-// (Schritt 2b), sind sieben Eintraege hier entfallen — u. a.
+// Die Ursache ist inzwischen behoben (Schritt 2b: die Defaults lesen
+// semantische Tokens). Was hier noch steht, ist entweder ein echtes
+// Dark-Delta oder wartet auf dieselbe Behandlung.
+// Kontrastwerte: $text-brand 6.13:1, $stroke-brand-strong/$stroke-selected
+// 4.50:1 — jeweils gegen Overlay.
+//
+// Mit Schritt 2b sind sieben Eintraege hier entfallen — u. a.
 // $rz-text-title-color, $tabs-tab-selected/hover/focus-color und
 // $menu-item-hover/selected-color. Sie standen nur da, um einen Default zu
-// reparieren, der auf ein Light-Primitiv zeigte.
-// Was hier noch steht, ist entweder ein echtes Dark-Delta oder wartet auf
-// dieselbe Behandlung — siehe themes/TODO.md, Schritt 2b.
+// reparieren, der auf ein Light-Primitiv zeigte. Siehe themes/TODO.md.
 $rz-border-focus: var(--rz-border-width) solid #{$stroke-focused};
 $rz-link-color: $text-brand;                    // .rz-link, u. a. Breadcrumbs
 $rz-link-hover-color: $stroke-brand-strong;      // 80%-Deckkraft statt "dunkler" (Light-Logik kehrt sich im Dark um)
@@ -324,8 +333,8 @@ $rz-series-24: #2097c8;
 // Gleiches Mapping wie in _odysys.scss; $rz-warning etc. verweisen wieder
 // auf die (Dark-)Primitives, sodass Radzen-Standardkomponenten automatisch
 // mitziehen.
-$rz-primary: $brand-dark-1000;
-$rz-secondary: $brand-dark-800;
+$rz-primary: $brand-accent-1000;
+$rz-secondary: $brand-accent-800;
 $rz-info:    $teal-dark-1000;
 $rz-success: $green-dark-1000;
 $rz-warning: $amber-dark-1000;
@@ -345,7 +354,7 @@ $rz-base-light:   $grey-solid-800;
 $rz-base-lighter: $grey-solid-850;
 $rz-base-dark:    #545E61;
 $rz-base-darker:  #3A474D;
-$rz-primary-lighter: $brand-dark-200;
+$rz-primary-lighter: $brand-accent-200;
 $rz-info-lighter:    $teal-dark-200;
 $rz-success-lighter: $green-dark-200;
 $rz-warning-lighter: $amber-dark-200;

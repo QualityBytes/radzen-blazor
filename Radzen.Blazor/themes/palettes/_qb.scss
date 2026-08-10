@@ -20,11 +20,27 @@ $rz-white: #ffffff;
 $rz-black: #000000;
 
 // ── Brand ───────────────────────────────────────────────
+// Zwei Rampen, benannt nach ihrer ROLLE statt nach dem Modus:
+//
+//   fill    deckende Markenfläche, die weissen Text trägt
+//           (Primary-Buttons, Header, --rz-primary als Hintergrund)
+//   accent  Markenton, der GEGEN den Theme-Hintergrund lesbar sein muss
+//           (Text, Rahmen, Icons, dezente Tints)
+//
+// Im Light-Theme sind beide identisch — deshalb sind die accent-Werte hier
+// schlicht Aliase. Im Dark-Theme laufen sie auseinander: die Fläche bleibt
+// dunkel (weisser Text!), der Akzent wird hell. Genau deshalb heissen sie
+// nicht mehr -light-/-dark-: der Modus ist nicht das Unterscheidende.
 // Grundfarbe: HSB 180, 32, 33
-$brand-light-1000: #93D5D9FF;           // 100 % – Markenfarbe voll deckend
-$brand-light-800:  #93D5D9D9;           //  85 % – Brand abgeschwächt
-$brand-light-200:  #93D5D933;           //  20 % – Brand sehr leicht
-$brand-light-50:   #93D5D90D;           //   5 % – Brand Hauch
+$brand-fill-1000: #93D5D9FF;           // 100 % – Markenfarbe voll deckend
+$brand-fill-800:  #93D5D9D9;           //  80 % – Brand abgeschwächt
+$brand-fill-200:  #93D5D933;           //  20 % – Brand sehr leicht
+$brand-fill-50:   #93D5D90D;           //   5 % – Brand Hauch
+
+$brand-accent-1000: $brand-fill-1000;
+$brand-accent-800:  $brand-fill-800;
+$brand-accent-200:  $brand-fill-200;
+$brand-accent-50:   $brand-fill-50;
 
 // ── Red – Error / Danger ───────────────────────────────────────────────
 // Grundfarbe: HSB 0, 68, 78 
@@ -83,7 +99,7 @@ $yellow-solid-1000: #FFEB00;           // HSB(55, 100, 100) – Sterne, Badges
 // ── Text ───────────────────────────────────────────────
 $text-strong:      $grey-light-1000;      // primärer Text (Überschriften, Fließtext)
 $text-weak:        $grey-light-700;       // sekundärer Text
-$text-brand:       $brand-light-1000;     // Textlinks, interaktive Elemente
+$text-brand:       $brand-accent-1000;     // Textlinks, interaktive Elemente
 $text-disabled:    $grey-light-100;       // deaktivierter Text
 $text-error:       $red-light-1000;       // Fehler-Text
 $text-warning:     $amber-light-1000;     // Warnungs-Text
@@ -93,11 +109,11 @@ $text-information: $teal-light-1000;      // Informations-Text
 // ── Stroke ─────────────────────────────────────────────
 $stroke-strong:             $grey-light-500;      // kräftiger Rahmen
 $stroke-weak:               $grey-light-100;      // dezenter Rahmen
-$stroke-selected:           $brand-light-1000;    // ausgewählter Rahmen
-$stroke-focused:            $brand-light-1000;    // fokussierter Rahmen
+$stroke-selected:           $brand-accent-1000;    // ausgewählter Rahmen
+$stroke-focused:            $brand-accent-1000;    // fokussierter Rahmen
 $stroke-disabled:           $grey-light-100;      // deaktivierter Rahmen
-$stroke-brand-strong:       $brand-light-800;     // Brand kräftig
-$stroke-brand-weak:         $brand-light-200;     // Brand dezent
+$stroke-brand-strong:       $brand-accent-800;     // Brand kräftig
+$stroke-brand-weak:         $brand-accent-200;     // Brand dezent
 $stroke-error-strong:       $red-light-800;       // Fehler kräftig
 $stroke-error-weak:         $red-light-200;       // Fehler dezent
 $stroke-warning-strong:     $amber-light-800;     // Warnung kräftig
@@ -109,7 +125,7 @@ $stroke-information-weak:   $teal-light-200;      // Info dezent
 
 // ── Icon ───────────────────────────────────────────────
 $icon-neutral:     $grey-light-500;       // neutrales Icon
-$icon-brand:       $brand-light-800;      // Brand-Icon
+$icon-brand:       $brand-accent-800;      // Brand-Icon
 $icon-disabled:    $grey-light-100;       // deaktiviertes Icon
 $icon-error:       $red-light-800;        // Fehler-Icon
 $icon-warning:     $amber-light-800;      // Warnungs-Icon
@@ -122,11 +138,11 @@ $fill-weak:               $grey-light-50;        // dezente Füllung
 $fill-weaker:             $grey-light-25;        // minimalste Füllung
 $fill-hover:              $grey-light-50;        // Hover-Füllung
 $fill-press:              $grey-light-1000; 
-$fill-selected:           $brand-light-200;     // Press-Füllung -> von brand-light-1000
+$fill-selected:           $brand-accent-200;     // Press-Füllung -> von brand-light-1000
 $fill-disabled:           $grey-light-100;       // deaktivierte Füllung
 $fill-overlay:            $grey-light-500;       // Overlay-Füllung
-$fill-brand-strong:       $brand-light-1000;     // Brand stark
-$fill-brand-weak:         $brand-light-50;       // Brand dezent
+$fill-brand-strong:       $brand-fill-1000;     // Brand stark
+$fill-brand-weak:         $brand-accent-50;       // Brand dezent
 $fill-error-strong:       $red-light-1000;       // Fehler stark
 $fill-error-weak:         $red-light-50;         // Fehler dezent
 $fill-warning-strong:     $amber-light-1000;     // Warnung stark
@@ -142,7 +158,7 @@ $background-raised:    $grey-solid-0;            // erhöhter Hintergrund (Cards
 $background-overlay:   $grey-solid-0;            // Overlay-Oberfläche (Dropdowns, Modal-Inhalt)
 $background-sunken:    $grey-solid-50;           // gesunkener Hintergrund (Inputs, aktive Elemente)
 $background-alternate: $grey-solid-50;           // alternativer Hintergrund
-$background-brand:     $brand-light-1000;        // Markenfarben-Hintergrund (Header, Primary Buttons)
+$background-brand:     $brand-fill-1000;        // Markenfarben-Hintergrund (Header, Primary Buttons)
 $background-inverse:   $grey-solid-900;          // invertierter Hintergrund
 
 
@@ -180,8 +196,8 @@ $rz-series-24: #2097c8;
 //  §4  RADZEN PALETTE MAPPING
 // ═══════════════════════════════════════════════════════════
 
-$rz-primary: $brand-light-1000;                    
-$rz-secondary: $brand-light-800;                  
+$rz-primary: $brand-accent-1000;                    
+$rz-secondary: $brand-accent-800;                  
 $rz-info:    #1974A8;                    
 $rz-success: #067A58;                    
 $rz-warning: #8F701A;                    
@@ -201,7 +217,7 @@ $rz-base-light:   #EBF0F0;
 $rz-base-lighter: #F7F9F9;              
 $rz-base-dark:    #7EA2A2;               
 $rz-base-darker:  #4C7E7E;              
-$rz-primary-lighter: $brand-light-200;   
+$rz-primary-lighter: $brand-accent-200;   
 $rz-info-lighter:    $teal-light-200;    
 $rz-success-lighter: $green-light-200;   
 $rz-warning-lighter: $amber-light-200;   
