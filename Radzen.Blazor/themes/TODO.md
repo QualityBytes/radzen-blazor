@@ -86,18 +86,32 @@ Dark-Mode-Fehler.
 - [x] **Vordergrund-Tokens** → `$text-brand` (7 Stück), dadurch sieben
       Overrides in `_odysys-dark.scss` ersatzlos entfallen.
 
-- [ ] **Verbleibende Primitiv-Referenzen** (10 Stück, nach Semantik gruppiert):
-      - Rahmen → `$stroke-selected`: `$tabs-tab-selected-top/bottom-border-color`,
-        `$pager-numeric-button-selected-border`
-      - Flächen → `$fill-brand-strong` / `$fill-brand-weak`:
-        `$pager-numeric-button-selected-background-color`,
-        `$datepicker-calendar-selected-background-color`,
-        `$steps-number-background-color`, `$grid-selected-background-color`
-      - Die 800er-Stufe hat **kein** semantisches Gegenstück für Fill/Text
-        (nur `$stroke-brand-strong` und `$icon-brand` liegen auf 800):
-        `$rating-focus-color`, `$rz-toc-link-hover-color`,
-        `$upload-choose-active-background-color`. Braucht erst eine
-        Design-Entscheidung, welches Token diese Rolle abdeckt.
+- [x] **Rahmen- und Flächen-Tokens** → `$stroke-selected` / `$fill-brand-strong` /
+      `$stroke-brand-strong` (6 Stück, byte-identisch)
+- [x] **Grid-Auswahl und Pager-Rahmen** (2 Stück, ändern nur Dark).
+      Markierte Grid-Zeile: Unterschied zur normalen Zeile 1.013:1 → 1.097:1.
+
+- [ ] **Zwei Primitiv-Referenzen bleiben offen** — beide auf der 800er-Stufe,
+      für die es kein passendes semantisches Token gibt. Auf 800 liegen nur
+      `$stroke-brand-strong` und `$icon-brand`; beides sind falsche Rollen für
+      diese zwei:
+      - `$rz-toc-link-hover-color` — eine **Text**farbe. Es gibt kein
+        „gedämpftes `$text-brand`".
+      - `$upload-choose-active-background-color` — eine **Fläche**, die weissen
+        Text trägt. Ein Umbiegen auf `$stroke-brand-strong` würde im Dark-Theme
+        hellen Periwinkle als Hintergrund ergeben, also weiss auf hell.
+
+      Ein Primitiv gegen ein gleich falsch benanntes Token zu tauschen bringt
+      nichts. Braucht dieselbe Design-Entscheidung wie die Primitiv-Benennung
+      unten: fehlt der Palette eine 80-%-Stufe je Rolle
+      (`$text-brand-soft`, `$fill-brand-soft`)?
+
+- [ ] **Nebenbefund: `$pager-numeric-button-selected-border` rendert nicht.**
+      `components/blazor/_pager.scss:204` konsumiert den Token als Shorthand
+      (`border: var(--rz-…)`). Radzens Default liefert dort `1px solid <farbe>`,
+      QB setzt nur eine Farbe ohne Stil — ohne `border-style` entfällt der
+      Rahmen. Entweder auf ein vollständiges Shorthand umstellen (ändert das
+      Aussehen) oder den Token streichen.
 
 ### Nicht umstellen: die `-light`/`-lighter`-Einträge der Farb-Map
 
