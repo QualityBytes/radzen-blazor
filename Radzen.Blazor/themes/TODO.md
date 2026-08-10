@@ -23,24 +23,34 @@ Jede Änderung am SCSS lässt sich gegen ein Baseline-Kompilat prüfen. Das hat
 sich bewährt und sollte bei jedem Schritt gemacht werden.
 
 ```bash
-# 1. Baseline VOR der Änderung erzeugen
 cd Radzen.Blazor/themes
-"$HOME/.nuget/packages/dartsassbuilder/1.1.0/tool/DartSassBuilder.exe" \
-  files "$(pwd -W)/qb.scss" "$(pwd -W)/qb-base.scss" "$(pwd -W)/odysys.scss" \
-        "$(pwd -W)/odysys-dark.scss" "$(pwd -W)/invyflow.scss" \
-  --outputstyle compressed
+SASS="$HOME/.nuget/packages/dartsassbuilder/1.1.0/tool/DartSassBuilder.exe"
+FILES=$(ls *.scss | grep -v '^_' | sed "s|^|$(pwd -W)/|")
+
+# 1. Baseline VOR der Änderung
+"$SASS" files $FILES --outputstyle compressed
 mkdir -p /tmp/baseline && cp *.css /tmp/baseline/ && rm -f *.css
 
-# 2. Nach der Änderung erneut kompilieren, dann regelgranular vergleichen
-diff <(sed 's/}/}\n/g;s/;/;\n/g' /tmp/baseline/qb.css) \
-     <(sed 's/}/}\n/g;s/;/;\n/g' qb.css)
+# 2. Nach der Änderung erneut kompilieren und vergleichen
+"$SASS" files $FILES --outputstyle compressed
+for f in *.css; do
+  cmp -s "$f" "/tmp/baseline/$f" && echo "OK  $f" || {
+    echo "ABWEICHUNG $f:"
+    diff <(sed 's/}/}\n/g;s/;/;\n/g' "/tmp/baseline/$f") \
+         <(sed 's/}/}\n/g;s/;/;\n/g' "$f") | grep '^[<>]'
+  }
+done
 
 # 3. Erzeugte .css wieder löschen — der Build legt sie sonst doppelt an
-rm -f qb.css qb-base.css odysys.css odysys-dark.css invyflow.css
+rm -f *.css
 ```
 
 Nur `*.scss` ohne führenden Unterstrich werden kompiliert
-(`Radzen.Blazor.csproj`, Zeile 70).
+(`Radzen.Blazor.csproj`, Zeile 70) — derzeit 14 Entry Points.
+
+Der regelgranulare `diff` (Aufsplitten an `}` und `;`) ist wichtig: ohne ihn
+landet der komplette `:root`-Block auf einer Zeile und jede Abweichung sieht
+aus wie eine Totaländerung.
 
 ---
 
@@ -259,42 +269,42 @@ Posten. Details und Begründung stehen in der Datei.
 
 ---
 
-## Paletten-Vererbung
+## Paletten-Vererbung ✅
 
-- [ ] **`palettes/_odysys.scss` auf `@import 'qb'` umstellen.** Aktuell ein
-      Copy-Paste-Fork: 144 Variablen, deren Namen sich von `_qb.scss` in genau
-      einer unterscheiden (`$grey-light-300`). Verbesserungen an der QB-Basis
-      erreichen dadurch InvyFlow automatisch und Odysys gar nicht.
+**Das Zielmodell steht.** Keine Palette ist mehr eine Kopie; jede Ableitung
+besteht aus Deltas.
 
-      **Vorbild ist jetzt `_odysys-dark.scss`** (361 → 46 Zeilen), nicht
-      `_invyflow.scss` — dessen Muster „Import zuerst, Deltas danach" wirkt für
-      Primitive und semantische Token gar nicht.
+- [x] `_qb.scss` auf `!default` umgestellt (163 Definitionen, byte-identisch)
+- [x] `_odysys.scss` erbt: **253 → 78 Zeilen**, 164 → 22 Variablen
+- [x] `_odysys-dark.scss` erbt: **361 → 46 Zeilen**, 185 → 11 Variablen
+- [x] `_invyflow.scss` und `_invyflow-dark.scss` erben (derzeit ohne Deltas)
 
-      Zwei Schritte, in dieser Reihenfolge:
-      1. `_qb.scss` auf `!default` umstellen (mechanisch, byte-identisch)
-      2. `_odysys.scss` als Delta-Datei neu schreiben, Deltas **vor** dem Import
+### Die Regel, die dabei entstanden ist
 
-- [ ] **`_invyflow.scss` nachziehen**, sobald Schritt 1 oben durch ist. Der
-      Kommentar dort warnt bereits vor der Falle, aber die Datei kann derzeit
-      nur `$rz-*`-Werte sinnvoll überschreiben.
-- [ ] `palettes/_odysys-dark.scss` ebenso — geht erst sinnvoll, wenn die
-      Primitiv-Namen entkoppelt sind (Schritt 2).
+Sie steht im Kopf jeder Palette und ist der einzige nicht-offensichtliche
+Teil des Modells:
+
+| | |
+|---|---|
+| **VOR dem Import** | Primitive, aus denen §2 der Basis die semantischen Token berechnet. Danach gesetzt kommen sie dort **nicht** an — lautlos, ohne Compilerfehler. |
+| **NACH dem Import** | Semantische Token und §4-Mapping. Die Basis liest sie nicht selbst, sie dürfen deren Primitive referenzieren. |
+
 - [ ] ~25 Komponenten-Tokens aus `_odysys-dark.scss` nach oben ziehen
-      (`$panel-menu-item-background-color`, `$tabs-tab-selected-color`,
-      `$input-focus-background-color`, `$dialog-title-background-color`, …).
-      Die gehören in die Token-Ebene, nicht in eine Palette.
+      (`$panel-menu-item-background-color`, `$input-focus-background-color`,
+      `$dialog-title-background-color`, …). Die gehören in die Token-Ebene,
+      nicht in eine Palette. **Achtung:** Sie stehen inzwischen in
+      `_qb-dark.scss`, nicht mehr in der Kundenpalette — der Punkt hat sich
+      also verschoben, nicht erledigt.
 
 ---
 
-## Dark Mode
+## Dark Mode ✅
 
 Entschieden: Dark wird behandelt wie Light — QB-Basis, davon erben Produkt /
 Kunde / Projekt per `@import` und überschreiben nur Deltas.
 
-**Heutiger Zustand:** Es gibt gar keine QB-Dark-Basis. Dark existiert nur als
-`palettes/_odysys-dark.scss` — eine freistehende Datei mit 354 Zeilen und 192
-Variablen, die nichts importiert. InvyFlow und QB haben überhaupt kein
-Dark-Theme.
+**Erledigt.** QB, Odysys und InvyFlow haben jeweils ein Dark-Theme; Odysys
+und InvyFlow erben von der QB-Basis.
 
 - [x] `palettes/_qb-dark.scss` anlegen — die fehlende Basis
 - [x] Entry Points `qb-dark.scss` und `qb-dark-base.scss`
@@ -320,8 +330,8 @@ Dark-Theme.
       Amber-Fill-Rampe.
 - [ ] Entry Points `qb-dark.scss` und `qb-dark-base.scss` anlegen
       (9-Zeilen-Muster, `$theme-dark: true`).
-- [ ] InvyFlow bekommt Dark damit fast geschenkt: `palettes/_invyflow-dark.scss`
-      als `@import 'qb-dark'` + Deltas, plus die zwei Entry Points.
+- [x] InvyFlow-Dark angelegt: `palettes/_invyflow-dark.scss` plus die zwei
+      Entry Points. Ohne Deltas, weil InvyFlow die QB-Marke nutzt.
 
 **Voraussetzung ist erfüllt.** Diese Arbeit war blockiert, solange Tokens und
 Farb-Map auf modus-benannte Primitive zeigten: eine QB-Dark-Basis hätte den
