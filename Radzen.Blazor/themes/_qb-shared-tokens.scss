@@ -1,393 +1,25 @@
 // QualityBytes Shared Structural Tokens
 // ======================================
-// Alle strukturellen Design-Entscheidungen fuer QB-Familie Themes.
+// Strukturelle Design-Entscheidungen der QB-Familie.
 // Wird NACH der Palette importiert – alle Farbvariablen sind bereits gesetzt.
-// Alles hier verwendet !default, damit Paletten bei Bedarf ueberschreiben koennen.
+// Alles hier nutzt !default, damit Paletten überschreiben können.
+//
+// Diese Datei ist der Orchestrator. Die globalen Werte liegen in qb/,
+// die Komponenten-Tokens stehen (noch) unten in §2.
+//
+// Reihenfolge ist bedeutsam: qb/_colors-map.scss liest die berechneten
+// Schattierungen aus qb/_constants.scss.
 
-// Struktur:
-// §1: Theme Constants
-// §2: definierte Komponenten
-
-// --- Shade Variants (computed from palette colors) ---
-$rz-primary-light: mix($rz-white, $rz-primary, 12%) !default;
-$rz-primary-lighter: rgba($rz-primary, .16) !default;
-$rz-primary-dark: mix($rz-black, $rz-primary, 8%) !default;
-$rz-primary-darker: mix($rz-black, $rz-primary, 25%) !default;
-
-$rz-secondary-light: mix($rz-white, $rz-secondary, 12%) !default;
-$rz-secondary-lighter: rgba($rz-secondary, .20) !default;
-$rz-secondary-dark: mix($rz-black, $rz-secondary, 8%) !default;
-$rz-secondary-darker: mix($rz-black, $rz-secondary, 25%) !default;
-
-$rz-info-light: mix($rz-white, $rz-info, 16%) !default;
-$rz-info-lighter: rgba($rz-info, .20) !default;
-$rz-info-dark: mix($rz-black, $rz-info, 16%) !default;
-$rz-info-darker: mix($rz-black, $rz-info, 25%) !default;
-
-$rz-success-light: mix($rz-white, $rz-success, 16%) !default;
-$rz-success-lighter: rgba($rz-success, .16) !default;
-$rz-success-dark: mix($rz-black, $rz-success, 16%) !default;
-$rz-success-darker: mix($rz-black, $rz-success, 25%) !default;
-
-$rz-warning-light: mix($rz-white, $rz-warning, 16%) !default;
-$rz-warning-lighter: rgba($rz-warning, .20) !default;
-$rz-warning-dark: mix($rz-black, $rz-warning, 16%) !default;
-$rz-warning-darker: mix($rz-black, $rz-warning, 25%) !default;
-
-$rz-danger-light: mix($rz-white, $rz-danger, 16%) !default;
-$rz-danger-lighter: rgba($rz-danger, .20) !default;
-$rz-danger-dark: mix($rz-black, $rz-danger, 16%) !default;
-$rz-danger-darker: mix($rz-black, $rz-danger, 25%) !default;
-
-// ═══════════════════════════════════════════════════════════
-//  §1  Theme Constants
-// ═══════════════════════════════════════════════════════════
-
-// TODO: Hier muss geschaut werdne, wie wir gegeben falls die 
-//       die Variablen von Radzen nicht mehr verwenden müssen (s. a. _utilities.scss)
-
-// ── Theme Constants ───────────────────────────────────────────────
-$rz-border-width: 1px !default;
-$rz-border-radius: 8px !default;
-$rz-root-font-size: 16px !default;
-$rz-body-font-size: 0.875rem !default;
-$rz-body-line-height: 1.429 !default;
-$rz-body-background-color: $background-raised !default;
-$rz-text-font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont,
-'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji',
-'Segoe UI Emoji', 'Segoe UI Symbol' !default;
-$rz-outline-offset: 2px !default;
-$rz-outline-width: 2px !default;
-$rz-outline-color: $stroke-brand-strong !default;
-
-// ── Theme Colors Map ───────────────────────────────────────────────
-// on-* contrast entries for accessibility
-$rz-theme-colors-map: () !default;
-$rz-theme-colors-map: map-merge(
-  (
-    "white": $rz-white,
-    "black": $rz-black,
-
-    "base": $rz-base,
-    "base-50": $rz-base-50,
-    "base-100": $rz-base-100,
-    "base-200": $rz-base-200,
-    "base-300": $rz-base-300,
-    "base-400": $rz-base-400,
-    "base-500": $rz-base-500,
-    "base-600": $rz-base-600,
-    "base-700": $rz-base-700,
-    "base-800": $rz-base-800,
-    "base-900": $rz-base-900,
-
-    // TODO: Design-Entscheidung
-    /*
-    * Aktuell gibt es keine "base"- Farbe (siehe Buttons)
-    */
-    "base-light": $rz-base-light,
-    "base-lighter": $rz-base-lighter,
-    "base-dark": $rz-base-dark,
-    "base-darker": $rz-base-darker,
-
-    "on-base": $rz-base-900,
-    "on-base-light": $rz-base-900,
-    "on-base-lighter": $rz-base-900,
-    "on-base-dark": $rz-white,
-    "on-base-darker": $rz-white,
-
-
-    // TODO: Design-Entscheidung
-    /*
-    * Folgende Farben müssen angepasst werden:
-    * primary-dark, primary-darker
-    */
-    "primary": $brand-light-1000,
-    "primary-light": $brand-light-800,
-    "primary-lighter": $brand-light-200,
-    "primary-dark": $rz-primary-dark,
-    "primary-darker": $rz-primary-darker, 
-
-    "on-primary": $rz-white,
-    "on-primary-light": $rz-white,
-    "on-primary-lighter": $brand-light-1000,
-    "on-primary-dark": $rz-white,
-    "on-primary-darker": $rz-white,
-
-
-    // TODO: Design-Entscheidung
-    /*
-    * Aktuell gibt es keine "secondary"- Farbe (s.a. Buttons)
-    * Für die sekundären Farben werden die gleichen Farbwerte wie für
-    * die primären Farben verwendet, um die Konsistenz zu wahren.
-    * Folgende Farben müssen angepasst werden:
-    * - secondary, secondary-light, secondary-lighter, secondary-dark, secondary-darker
-    */
-    "secondary":  $brand-light-1000,
-    "secondary-light": $brand-light-800,
-    "secondary-lighter": $brand-light-200,
-    "secondary-dark": $rz-secondary-dark,
-    "secondary-darker": $rz-secondary-darker, 
-
-    "on-secondary": $rz-white,
-    "on-secondary-light": $rz-white,
-    "on-secondary-lighter": $brand-light-1000,
-    "on-secondary-dark": $rz-white,
-    "on-secondary-darker": $rz-white,
-
-    // TODO: Design-Entscheidung
-    /*
-    * Folgende Farben müssen angepasst werden:
-    * info-dark, info-darker
-    */
-    "info": $teal-light-1000,
-    "info-light": $teal-light-800,
-    "info-lighter": $teal-light-200,
-    "info-dark": $rz-info-dark,
-    "info-darker": $rz-info-darker, 
-
-    "on-info": $rz-white,
-    "on-info-light": $rz-white,
-    "on-info-lighter": $teal-light-1000,
-    "on-info-dark": $rz-white,
-    "on-info-darker": $rz-white,
-
-    // TODO: Design-Entscheidung
-    /*
-    * Folgende Farben müssen angepasst werden:
-    * success-dark, success-darker
-    */
-    "success": $green-light-1000,
-    "success-light": $green-light-800,
-    "success-lighter": $green-light-200,
-    "success-dark": $rz-success-dark, 
-    "success-darker": $rz-success-darker,
-
-    "on-success": $rz-white,
-    "on-success-light": $rz-white,
-    "on-success-lighter": $green-light-1000,
-    "on-success-dark": $rz-white,
-    "on-success-darker": $rz-white,
-
-    // TODO: Design-Entscheidung
-    /*
-    * Folgende Farben müssen angepasst werden:
-    * warning-dark, warning-darker
-    */
-    "warning": $amber-light-1000,
-    "warning-light": $amber-light-800,
-    "warning-lighter": $amber-light-200,
-    "warning-dark": $rz-warning-dark, 
-    "warning-darker": $rz-warning-darker,  
-
-    "on-warning": $rz-white,
-    "on-warning-light": $rz-white,
-    "on-warning-lighter": $amber-light-1000,
-    "on-warning-dark": $rz-white,
-    "on-warning-darker": $rz-white,
-
-
-    // TODO: Design-Entscheidung
-    /*
-    * Folgende Farben müssen angepasst werden:
-    * danger-dark, danger-darker
-    */
-    "danger": $red-light-1000,
-    "danger-light": $red-light-800,
-    "danger-lighter": $red-light-200,
-    "danger-dark": $rz-danger-dark,  
-    "danger-darker": $rz-danger-darker, 
-    
-    "on-danger": $rz-white,
-    "on-danger-light": $rz-white,
-    "on-danger-lighter": $red-light-1000,
-    "on-danger-dark": $rz-white,
-    "on-danger-darker": $rz-white,
-
-    // Radzen's built-in component classes (.rz-button.rz-error, .rz-badge-error,
-    // .rz-shade-lighter etc.) reference the "error" token family rather than
-    // "danger". Alias 1:1 onto the existing danger values so those classes render.
-    "error": $red-light-1000,
-    "error-light": $red-light-800,
-    "error-lighter": $red-light-200,
-    "error-dark": $rz-danger-dark,
-
-    "on-error": $rz-white,
-    "on-error-light": $rz-white,
-    "on-error-lighter": $red-light-1000,
-    "on-error-dark": $rz-white,
-
-    "series-1": $rz-series-1,
-    "series-2": $rz-series-2,
-    "series-3": $rz-series-3,
-    "series-4": $rz-series-4,
-    "series-5": $rz-series-5,
-    "series-6": $rz-series-6,
-    "series-7": $rz-series-7,
-    "series-8": $rz-series-8,
-    "series-9": $rz-series-9,
-    "series-10": $rz-series-10,
-    "series-11": $rz-series-11,
-    "series-12": $rz-series-12,
-    "series-13": $rz-series-13,
-    "series-14": $rz-series-14,
-    "series-15": $rz-series-15,
-    "series-16": $rz-series-16,
-    "series-17": $rz-series-17,
-    "series-18": $rz-series-18,
-    "series-19": $rz-series-19,
-    "series-20": $rz-series-20,
-    "series-21": $rz-series-21,
-    "series-22": $rz-series-22,
-    "series-23": $rz-series-23,
-    "series-24": $rz-series-24,
-  ),
-  $rz-theme-colors-map
-);
-
-// ── Semantic Text Colors ───────────────────────────────────────────────
-$rz-text-title-color: $brand-light-1000 !default;
-$rz-text-color: $text-strong !default;
-$rz-text-secondary-color: $text-weak !default;
-$rz-text-tertiary-color: $text-weak !default;
-$rz-text-disabled-color: $text-disabled !default;
-$rz-text-contrast-color: $text-weak !default;
-
-// ── Borders ───────────────────────────────────────────────
-$rz-border-normal: var(--rz-border-width) solid var(--rz-base-400) !default;
-$rz-border-hover: var(--rz-border-width) solid var(--rz-base-900) !default;
-$rz-border-focus: var(--rz-border-width) solid var(--rz-primary) !default;
-$rz-border-disabled: var(--rz-border-width) solid var(--rz-base-300) !default;
-
-// ── Shadows ───────────────────────────────────────────────
-$rz-shadow-0: none !default;
-$rz-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.08) !default;
-$rz-shadow-2: 0 2px 6px rgba(0, 0, 0, 0.10) !default;
-$rz-shadow-3: 0 3px 8px rgba(0, 0, 0, 0.12) !default;
-$rz-shadow-4: 0 4px 12px rgba(0, 0, 0, 0.12) !default;
-$rz-shadow-5: 0 6px 16px rgba(0, 0, 0, 0.14) !default;
-$rz-shadow-6: 0 8px 20px rgba(0, 0, 0, 0.14) !default;
-$rz-shadow-7: 0 10px 24px rgba(0, 0, 0, 0.16) !default;
-$rz-shadow-8: 0 12px 28px rgba(0, 0, 0, 0.16) !default;
-$rz-shadow-9: 0 16px 32px rgba(0, 0, 0, 0.18) !default;
-$rz-shadow-10: 0 24px 48px rgba(0, 0, 0, 0.20) !default;
-
-// ============================================================
-// COMPONENTS
-// ============================================================
-
-// ── Typography ───────────────────────────────────────────────
-$text: (
-  display-h1: (font-size: clamp(3rem, 5vw, 4rem), line-height: 1.2, font-weight: 700, letter-spacing: -0.5px, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 1rem),
-  display-h2: (font-size: clamp(2.5rem, 4vw, 3.5rem), line-height: 1.2, font-weight: 700, letter-spacing: -0.3px, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 1rem),
-  display-h3: (font-size: clamp(2rem, 3.5vw, 3rem), line-height: 1.2, font-weight: 600, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.75rem),
-  display-h4: (font-size: clamp(1.75rem, 3vw, 2.5rem), line-height: 1.3, font-weight: 600, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  display-h5: (font-size: clamp(1.5rem, 2.5vw, 2rem), line-height: 1.3, font-weight: 600, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  display-h6: (font-size: clamp(1.25rem, 2vw, 1.5rem), line-height: 1.4, font-weight: 600, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  h1: (font-size: clamp(2rem, 3.5vw, 2.5rem), line-height: 1.3, font-weight: 600, letter-spacing: -0.3px, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 1rem),
-  h2: (font-size: clamp(1.75rem, 3vw, 2rem), line-height: 1.3, font-weight: 600, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 1rem),
-  h3: (font-size: clamp(1.5rem, 2.5vw, 1.75rem), line-height: 1.4, font-weight: 600, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.75rem),
-  h4: (font-size: clamp(1.25rem, 2vw, 1.5rem), line-height: 1.4, font-weight: 600, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  h5: (font-size: clamp(1.125rem, 1.8vw, 1.25rem), line-height: 1.5, font-weight: 600, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  h6: (font-size: clamp(1rem, 1.5vw, 1.125rem), line-height: 1.5, font-weight: 600, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  subtitle1: (font-size: 1rem, line-height: 1.5, font-weight: 400, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  subtitle2: (font-size: 0.875rem, line-height: 1.5, font-weight: 500, letter-spacing: 0, color: var(--rz-text-title-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  body1: (font-size: 1rem, line-height: 1.6, font-weight: 400, letter-spacing: 0, color: var(--rz-text-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  body2: (font-size: 0.875rem, line-height: 1.6, font-weight: 400, letter-spacing: 0, color: var(--rz-text-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  button: (font-size: 0.875rem, line-height: 1.5, font-weight: 600, letter-spacing: 0.3px, text-transform: none, color: var(--rz-text-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  caption: (font-size: 0.75rem, line-height: 1.4, font-weight: 400, letter-spacing: 0, color: var(--rz-text-secondary-color), margin-block-start: 0, margin-block-end: 0.5rem),
-  overline: (font-size: 0.625rem, line-height: 1.4, font-weight: 600, letter-spacing: 1px, text-transform: uppercase, color: var(--rz-text-secondary-color), margin-block-start: 0, margin-block-end: 0.5rem),
-) !default;
-
-// --- Tree ---
-
-$tree-background-color: transparent !default;
-$tree-node-padding-block: 0.375rem !default;
-$tree-node-padding-inline: 0.75rem !default;
-$tree-node-selected-background-color: var(--rz-primary-lighter) !default;
-$tree-node-selected-color: var(--rz-primary) !default;
-$tree-node-selected-border-radius: var(--rz-border-radius) !default;
-$tree-node-margin-block: 0 !default;
-$tree-node-margin-inline: 0 !default;
-$tree-node-hover-background-color: $background-raised !default;
-$tree-node-hover-color: var(--rz-primary) !default;
-$tree-node-toggle-width: 2rem !default;
-$tree-node-toggle-color: var(--rz-text-secondary-color) !default;
-$tree-node-toggle-hover-color: var(--rz-primary) !default;
-$tree-icon-right: 'chevron_right' !default;
-$tree-icon-down: 'expand_more' !default;
-$tree-transition: all 0.2s ease, width 0, height 0 !default;
-// Steuert auch die Toggler-Transition (Radzen liest sie auf .rz-tree-toggler).
-
-// --- DataList ---
-
-$datalist-shadow: var(--rz-shadow-1) !default;
-$datalist-border: 1px solid $stroke-weak !default;
-$datalist-item-shadow: var(--rz-shadow-0) !default;
-$datalist-item-border: 1px solid $stroke-weak !default;
-
-// --- Scheduler ---
-
-$scheduler-border: 1px solid $stroke-weak !default;
-$scheduler-border-color: $stroke-weak !default;
-$scheduler-minor-border-color: $background-raised !default;
-$scheduler-other-month-background-color: $background-raised !default;
-$scheduler-weekend-background-color: $background-raised !default;
-$scheduler-border-radius: var(--rz-border-radius) !default;
-$scheduler-shadow: var(--rz-shadow-1) !default;
-$scheduler-background-color: var(--rz-base-background-color) !default;
-$scheduler-color: var(--rz-text-secondary-color) !default;
-$scheduler-toolbar-padding: 0.75rem !default;
-$scheduler-toolbar-background-color: var(--rz-base-background-color) !default;
-$scheduler-toolbar-title-font-size: 1.25rem !default;
-$scheduler-toolbar-title-font-weight: 600 !default;
-$scheduler-toolbar-title-color: var(--rz-text-title-color) !default;
-$scheduler-prev-next-button-background-color: var(--rz-base-background-color) !default;
-$scheduler-prev-next-button-color: var(--rz-text-color) !default;
-$scheduler-prev-next-button-padding-block: 0.5rem !default;
-$scheduler-prev-next-button-padding-inline: 0.5rem !default;
-$scheduler-prev-next-button-font-size: var(--rz-icon-size) !default;
-$scheduler-prev-button-border-start-start-radius: var(--rz-border-radius) !default;
-$scheduler-prev-button-border-start-end-radius: var(--rz-border-radius) !default;
-$scheduler-prev-button-border-end-start-radius: var(--rz-border-radius) !default;
-$scheduler-prev-button-border-end-end-radius: var(--rz-border-radius) !default;
-$scheduler-next-button-border-start-start-radius: var(--rz-border-radius) !default;
-$scheduler-next-button-border-start-end-radius: var(--rz-border-radius) !default;
-$scheduler-next-button-border-end-start-radius: var(--rz-border-radius) !default;
-$scheduler-next-button-border-end-end-radius: var(--rz-border-radius) !default;
-$scheduler-today-button-margin-inline-start: 0.75rem !default;
-$scheduler-today-button-padding: 0.5rem 1rem !default;
-$scheduler-today-button-font-size: 0.875rem !default;
-$scheduler-today-button-text-transform: none !default;
-$scheduler-view-button-border: 1px solid $stroke-weak !default;
-$scheduler-view-button-color: var(--rz-text-color) !default;
-$scheduler-view-button-background-color: var(--rz-base-background-color) !default;
-$scheduler-view-selected-color: var(--rz-white) !default;
-$scheduler-view-selected-background-color: var(--rz-primary) !default;
-$scheduler-view-selected-border-color: var(--rz-primary) !default;
-$scheduler-header-background-color: $background-raised !default;
-$scheduler-header-font-size: 0.75rem !default;
-$scheduler-header-text-transform: uppercase !default;
-$scheduler-header-color: var(--rz-text-secondary-color) !default;
-$scheduler-header-border: 1px solid $stroke-weak !default;
-$scheduler-header-padding: 0.5rem 0 !default;
-$scheduler-event-color: var(--rz-white) !default;
-$scheduler-event-background-color: var(--rz-info) !default;
-$scheduler-event-font-size: 0.75rem !default;
-$scheduler-event-line-height: 1.25rem !default;
-$scheduler-event-content-padding: 0.25rem 0.5rem !default;
-$scheduler-slot-title-padding: 0 0.5rem !default;
-$scheduler-day-number-padding: 0 0.75rem !default;
-$scheduler-year-padding: 1.5rem !default;
-$scheduler-year-slot-padding: 0.25rem !default;
-$scheduler-year-slot-title-width: fit-content !default;
-$scheduler-year-slot-title-border-radius: var(--rz-border-radius) !default;
-// CSS-Regeln .rz-scheduler-nav / .rz-view-header → _qb-patches.scss (Patch 2, 3)
+@import 'qb/constants';
+@import 'qb/colors-map';
+@import 'qb/typography';
 
 
 // ═══════════════════════════════════════════════════════════
-//  §2  definierte Komponenten
+//  §2  Komponenten-Tokens
 // ═══════════════════════════════════════════════════════════
-
+// TODO: Aufteilen nach qb/tokens/_<komponente>.scss – siehe themes/TODO.md,
+//       Schritt 3. Benennung dort 1:1 wie components/blazor/.
 // ── Icon ───────────────────────────────────────────────
 $rz-icon-size: 1.5rem !default;
 $rz-icon-optical-size: 40 !default;
@@ -902,9 +534,97 @@ $validator-shadow: 0 4px 12px 0 rgba(199, 58, 58, 0.2) !default;
 
 
 // ═══════════════════════════════════════════════════════════
+
+// ── Tree ───────────────────────────────────────────────
+// Lag bis zur Aufteilung von §1 oberhalb der §2-Grenze; inhaltlich ein
+// Komponenten-Abschnitt wie die übrigen hier.
+$tree-background-color: transparent !default;
+$tree-node-padding-block: 0.375rem !default;
+$tree-node-padding-inline: 0.75rem !default;
+$tree-node-selected-background-color: var(--rz-primary-lighter) !default;
+$tree-node-selected-color: var(--rz-primary) !default;
+$tree-node-selected-border-radius: var(--rz-border-radius) !default;
+$tree-node-margin-block: 0 !default;
+$tree-node-margin-inline: 0 !default;
+$tree-node-hover-background-color: $background-raised !default;
+$tree-node-hover-color: var(--rz-primary) !default;
+$tree-node-toggle-width: 2rem !default;
+$tree-node-toggle-color: var(--rz-text-secondary-color) !default;
+$tree-node-toggle-hover-color: var(--rz-primary) !default;
+$tree-icon-right: 'chevron_right' !default;
+$tree-icon-down: 'expand_more' !default;
+$tree-transition: all 0.2s ease, width 0, height 0 !default;
+// Steuert auch die Toggler-Transition (Radzen liest sie auf .rz-tree-toggler).
+
+// --- DataList ---
+
+$datalist-shadow: var(--rz-shadow-1) !default;
+$datalist-border: 1px solid $stroke-weak !default;
+$datalist-item-shadow: var(--rz-shadow-0) !default;
+$datalist-item-border: 1px solid $stroke-weak !default;
+
+// --- Scheduler ---
+
+$scheduler-border: 1px solid $stroke-weak !default;
+$scheduler-border-color: $stroke-weak !default;
+$scheduler-minor-border-color: $background-raised !default;
+$scheduler-other-month-background-color: $background-raised !default;
+$scheduler-weekend-background-color: $background-raised !default;
+$scheduler-border-radius: var(--rz-border-radius) !default;
+$scheduler-shadow: var(--rz-shadow-1) !default;
+$scheduler-background-color: var(--rz-base-background-color) !default;
+$scheduler-color: var(--rz-text-secondary-color) !default;
+$scheduler-toolbar-padding: 0.75rem !default;
+$scheduler-toolbar-background-color: var(--rz-base-background-color) !default;
+$scheduler-toolbar-title-font-size: 1.25rem !default;
+$scheduler-toolbar-title-font-weight: 600 !default;
+$scheduler-toolbar-title-color: var(--rz-text-title-color) !default;
+$scheduler-prev-next-button-background-color: var(--rz-base-background-color) !default;
+$scheduler-prev-next-button-color: var(--rz-text-color) !default;
+$scheduler-prev-next-button-padding-block: 0.5rem !default;
+$scheduler-prev-next-button-padding-inline: 0.5rem !default;
+$scheduler-prev-next-button-font-size: var(--rz-icon-size) !default;
+$scheduler-prev-button-border-start-start-radius: var(--rz-border-radius) !default;
+$scheduler-prev-button-border-start-end-radius: var(--rz-border-radius) !default;
+$scheduler-prev-button-border-end-start-radius: var(--rz-border-radius) !default;
+$scheduler-prev-button-border-end-end-radius: var(--rz-border-radius) !default;
+$scheduler-next-button-border-start-start-radius: var(--rz-border-radius) !default;
+$scheduler-next-button-border-start-end-radius: var(--rz-border-radius) !default;
+$scheduler-next-button-border-end-start-radius: var(--rz-border-radius) !default;
+$scheduler-next-button-border-end-end-radius: var(--rz-border-radius) !default;
+$scheduler-today-button-margin-inline-start: 0.75rem !default;
+$scheduler-today-button-padding: 0.5rem 1rem !default;
+$scheduler-today-button-font-size: 0.875rem !default;
+$scheduler-today-button-text-transform: none !default;
+$scheduler-view-button-border: 1px solid $stroke-weak !default;
+$scheduler-view-button-color: var(--rz-text-color) !default;
+$scheduler-view-button-background-color: var(--rz-base-background-color) !default;
+$scheduler-view-selected-color: var(--rz-white) !default;
+$scheduler-view-selected-background-color: var(--rz-primary) !default;
+$scheduler-view-selected-border-color: var(--rz-primary) !default;
+$scheduler-header-background-color: $background-raised !default;
+$scheduler-header-font-size: 0.75rem !default;
+$scheduler-header-text-transform: uppercase !default;
+$scheduler-header-color: var(--rz-text-secondary-color) !default;
+$scheduler-header-border: 1px solid $stroke-weak !default;
+$scheduler-header-padding: 0.5rem 0 !default;
+$scheduler-event-color: var(--rz-white) !default;
+$scheduler-event-background-color: var(--rz-info) !default;
+$scheduler-event-font-size: 0.75rem !default;
+$scheduler-event-line-height: 1.25rem !default;
+$scheduler-event-content-padding: 0.25rem 0.5rem !default;
+$scheduler-slot-title-padding: 0 0.5rem !default;
+$scheduler-day-number-padding: 0 0.75rem !default;
+$scheduler-year-padding: 1.5rem !default;
+$scheduler-year-slot-padding: 0.25rem !default;
+$scheduler-year-slot-title-width: fit-content !default;
+$scheduler-year-slot-title-border-radius: var(--rz-border-radius) !default;
+// CSS-Regeln .rz-scheduler-nav / .rz-view-header → _qb-patches.scss (Patch 2, 3)
+
+// ═══════════════════════════════════════════════════════════
 //  §3  CSS-Patches
 // ═══════════════════════════════════════════════════════════
 // Regeln, die sich nicht als Token ausdrücken lassen. Bewusst am Ende, damit
 // alle Variablen oben bereits aufgelöst sind. Jeder Patch dort ist
 // dokumentiert und als offener Posten markiert.
-@import 'qb-patches';
+@import 'qb/patches';

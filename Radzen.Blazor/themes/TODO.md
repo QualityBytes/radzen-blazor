@@ -66,10 +66,15 @@ nicht als `themes/qb/_patches.scss`. Bei Schritt 2 entscheiden (siehe D3).
 Der wertvollste Teil ist die Farb-Map: dort sitzt die Ursache mehrerer
 Dark-Mode-Fehler.
 
-- [ ] `qb/_constants.scss` — Shade-Varianten + Theme-Konstanten (Z. 1–62, 62 Zeilen)
-- [ ] `qb/_colors-map.scss` — `$rz-theme-colors-map` (Z. 63–246, 184 Zeilen)
-- [ ] `qb/_typography.scss` — Text, Borders, Shadows, Typografie (Z. 247–387, 141 Zeilen)
-- [ ] Nach dem Split: Kompilat gegen Baseline prüfen (muss byte-identisch sein)
+- [x] `qb/_constants.scss` — Schattierungen, Theme-Konstanten, semantische
+      Text-/Rahmen-/Schattenwerte (97 Zeilen)
+- [x] `qb/_colors-map.scss` — `$rz-theme-colors-map` (203 Zeilen)
+- [x] `qb/_typography.scss` — die `$text`-Map (30 Zeilen)
+- [x] `_qb-patches.scss` → `qb/_patches.scss` verschoben (Ordner-Entscheidung)
+- [x] Tree, DataList und Scheduler lagen fälschlich oberhalb der §2-Grenze und
+      stehen jetzt bei den übrigen Komponenten-Tokens
+- [x] Kompilat gegen Baseline geprüft: alle fünf Themes byte-identisch,
+      484 Variablen vorher wie nachher
 
 ### Dabei zu erledigen (der eigentliche Zweck)
 

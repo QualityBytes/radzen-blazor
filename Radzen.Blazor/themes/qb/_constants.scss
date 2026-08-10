@@ -1,0 +1,97 @@
+// QualityBytes – Theme-Konstanten
+// ==============================
+// Globale strukturelle Werte der QB-Familie: berechnete Schattierungen,
+// Theme-Konstanten und semantische Text-/Rahmen-/Schattenwerte.
+//
+// Wird NACH der Palette importiert – alle Farbvariablen sind bereits gesetzt.
+// Alles hier nutzt !default, damit Paletten überschreiben können.
+//
+// Komponentenspezifische Tokens gehören NICHT hierher, sondern nach
+// _qb-shared-tokens.scss §2 (bzw. später qb/tokens/).
+
+// ═══════════════════════════════════════════════════════════
+//  Berechnete Schattierungen
+// ═══════════════════════════════════════════════════════════
+// Abgeleitet aus den Palettenfarben. Werden von der Farb-Map gelesen,
+// müssen also vor qb/_colors-map.scss stehen.
+
+// --- Shade Variants (computed from palette colors) ---
+$rz-primary-light: mix($rz-white, $rz-primary, 12%) !default;
+$rz-primary-lighter: rgba($rz-primary, .16) !default;
+$rz-primary-dark: mix($rz-black, $rz-primary, 8%) !default;
+$rz-primary-darker: mix($rz-black, $rz-primary, 25%) !default;
+
+$rz-secondary-light: mix($rz-white, $rz-secondary, 12%) !default;
+$rz-secondary-lighter: rgba($rz-secondary, .20) !default;
+$rz-secondary-dark: mix($rz-black, $rz-secondary, 8%) !default;
+$rz-secondary-darker: mix($rz-black, $rz-secondary, 25%) !default;
+
+$rz-info-light: mix($rz-white, $rz-info, 16%) !default;
+$rz-info-lighter: rgba($rz-info, .20) !default;
+$rz-info-dark: mix($rz-black, $rz-info, 16%) !default;
+$rz-info-darker: mix($rz-black, $rz-info, 25%) !default;
+
+$rz-success-light: mix($rz-white, $rz-success, 16%) !default;
+$rz-success-lighter: rgba($rz-success, .16) !default;
+$rz-success-dark: mix($rz-black, $rz-success, 16%) !default;
+$rz-success-darker: mix($rz-black, $rz-success, 25%) !default;
+
+$rz-warning-light: mix($rz-white, $rz-warning, 16%) !default;
+$rz-warning-lighter: rgba($rz-warning, .20) !default;
+$rz-warning-dark: mix($rz-black, $rz-warning, 16%) !default;
+$rz-warning-darker: mix($rz-black, $rz-warning, 25%) !default;
+
+$rz-danger-light: mix($rz-white, $rz-danger, 16%) !default;
+$rz-danger-lighter: rgba($rz-danger, .20) !default;
+$rz-danger-dark: mix($rz-black, $rz-danger, 16%) !default;
+$rz-danger-darker: mix($rz-black, $rz-danger, 25%) !default;
+
+// ═══════════════════════════════════════════════════════════
+//  Theme-Konstanten
+// ═══════════════════════════════════════════════════════════
+// TODO: Hier muss geschaut werdne, wie wir gegeben falls die 
+//       die Variablen von Radzen nicht mehr verwenden müssen (s. a. _utilities.scss)
+
+// ── Theme Constants ───────────────────────────────────────────────
+$rz-border-width: 1px !default;
+$rz-border-radius: 8px !default;
+$rz-root-font-size: 16px !default;
+$rz-body-font-size: 0.875rem !default;
+$rz-body-line-height: 1.429 !default;
+$rz-body-background-color: $background-raised !default;
+$rz-text-font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont,
+'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji',
+'Segoe UI Emoji', 'Segoe UI Symbol' !default;
+$rz-outline-offset: 2px !default;
+$rz-outline-width: 2px !default;
+$rz-outline-color: $stroke-brand-strong !default;
+
+// ═══════════════════════════════════════════════════════════
+//  Semantische Text-, Rahmen- und Schattenwerte
+// ═══════════════════════════════════════════════════════════
+// ── Semantic Text Colors ───────────────────────────────────────────────
+$rz-text-title-color: $brand-light-1000 !default;
+$rz-text-color: $text-strong !default;
+$rz-text-secondary-color: $text-weak !default;
+$rz-text-tertiary-color: $text-weak !default;
+$rz-text-disabled-color: $text-disabled !default;
+$rz-text-contrast-color: $text-weak !default;
+
+// ── Borders ───────────────────────────────────────────────
+$rz-border-normal: var(--rz-border-width) solid var(--rz-base-400) !default;
+$rz-border-hover: var(--rz-border-width) solid var(--rz-base-900) !default;
+$rz-border-focus: var(--rz-border-width) solid var(--rz-primary) !default;
+$rz-border-disabled: var(--rz-border-width) solid var(--rz-base-300) !default;
+
+// ── Shadows ───────────────────────────────────────────────
+$rz-shadow-0: none !default;
+$rz-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.08) !default;
+$rz-shadow-2: 0 2px 6px rgba(0, 0, 0, 0.10) !default;
+$rz-shadow-3: 0 3px 8px rgba(0, 0, 0, 0.12) !default;
+$rz-shadow-4: 0 4px 12px rgba(0, 0, 0, 0.12) !default;
+$rz-shadow-5: 0 6px 16px rgba(0, 0, 0, 0.14) !default;
+$rz-shadow-6: 0 8px 20px rgba(0, 0, 0, 0.14) !default;
+$rz-shadow-7: 0 10px 24px rgba(0, 0, 0, 0.16) !default;
+$rz-shadow-8: 0 12px 28px rgba(0, 0, 0, 0.16) !default;
+$rz-shadow-9: 0 16px 32px rgba(0, 0, 0, 0.18) !default;
+$rz-shadow-10: 0 24px 48px rgba(0, 0, 0, 0.20) !default;

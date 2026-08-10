@@ -1,0 +1,203 @@
+// QualityBytes – Farb-Map (Radzen-Brücke)
+// =======================================
+// Übersetzt die Palettenfarben in Radzens Farbvokabular. _css-variables.scss
+// iteriert diese Map und schreibt daraus die --rz-*-Custom-Properties.
+//
+// Das ist die Stelle, an der die QB-Semantik auf Radzens Namensschema trifft –
+// und die einzige Datei, die beide Welten kennen muss.
+//
+// ⚠ OFFENER UMBAU (siehe themes/TODO.md, Schritt 2)
+// Die Map referenziert an vielen Stellen PRIMITIVE der Palette
+// ($brand-light-1000) statt semantischer Tokens ($fill-brand-strong).
+// Zwei Folgen:
+//   1. "secondary": $brand-light-1000 löst in JEDEM Dark-Theme auf das helle
+//      Navy auf. Das war die Ursache des unsichtbaren Panel-Menü-Indikators.
+//   2. Weil die Primitive "-light-" im Namen tragen, muss jede Dark-Palette
+//      ein vollständiges Fake-Set dieser Variablen mitschleppen
+//      (palettes/_odysys-dark.scss: 192 statt 144 Variablen).
+// Ziel: durchgängig semantische Tokens, danach "-light"/"-dark" aus den
+// Primitiv-Namen entfernen.
+
+// ── Theme Colors Map ───────────────────────────────────────────────
+// on-* contrast entries for accessibility
+$rz-theme-colors-map: () !default;
+$rz-theme-colors-map: map-merge(
+  (
+    "white": $rz-white,
+    "black": $rz-black,
+
+    "base": $rz-base,
+    "base-50": $rz-base-50,
+    "base-100": $rz-base-100,
+    "base-200": $rz-base-200,
+    "base-300": $rz-base-300,
+    "base-400": $rz-base-400,
+    "base-500": $rz-base-500,
+    "base-600": $rz-base-600,
+    "base-700": $rz-base-700,
+    "base-800": $rz-base-800,
+    "base-900": $rz-base-900,
+
+    // TODO: Design-Entscheidung
+    /*
+    * Aktuell gibt es keine "base"- Farbe (siehe Buttons)
+    */
+    "base-light": $rz-base-light,
+    "base-lighter": $rz-base-lighter,
+    "base-dark": $rz-base-dark,
+    "base-darker": $rz-base-darker,
+
+    "on-base": $rz-base-900,
+    "on-base-light": $rz-base-900,
+    "on-base-lighter": $rz-base-900,
+    "on-base-dark": $rz-white,
+    "on-base-darker": $rz-white,
+
+
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * primary-dark, primary-darker
+    */
+    "primary": $brand-light-1000,
+    "primary-light": $brand-light-800,
+    "primary-lighter": $brand-light-200,
+    "primary-dark": $rz-primary-dark,
+    "primary-darker": $rz-primary-darker, 
+
+    "on-primary": $rz-white,
+    "on-primary-light": $rz-white,
+    "on-primary-lighter": $brand-light-1000,
+    "on-primary-dark": $rz-white,
+    "on-primary-darker": $rz-white,
+
+
+    // TODO: Design-Entscheidung
+    /*
+    * Aktuell gibt es keine "secondary"- Farbe (s.a. Buttons)
+    * Für die sekundären Farben werden die gleichen Farbwerte wie für
+    * die primären Farben verwendet, um die Konsistenz zu wahren.
+    * Folgende Farben müssen angepasst werden:
+    * - secondary, secondary-light, secondary-lighter, secondary-dark, secondary-darker
+    */
+    "secondary":  $brand-light-1000,
+    "secondary-light": $brand-light-800,
+    "secondary-lighter": $brand-light-200,
+    "secondary-dark": $rz-secondary-dark,
+    "secondary-darker": $rz-secondary-darker, 
+
+    "on-secondary": $rz-white,
+    "on-secondary-light": $rz-white,
+    "on-secondary-lighter": $brand-light-1000,
+    "on-secondary-dark": $rz-white,
+    "on-secondary-darker": $rz-white,
+
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * info-dark, info-darker
+    */
+    "info": $teal-light-1000,
+    "info-light": $teal-light-800,
+    "info-lighter": $teal-light-200,
+    "info-dark": $rz-info-dark,
+    "info-darker": $rz-info-darker, 
+
+    "on-info": $rz-white,
+    "on-info-light": $rz-white,
+    "on-info-lighter": $teal-light-1000,
+    "on-info-dark": $rz-white,
+    "on-info-darker": $rz-white,
+
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * success-dark, success-darker
+    */
+    "success": $green-light-1000,
+    "success-light": $green-light-800,
+    "success-lighter": $green-light-200,
+    "success-dark": $rz-success-dark, 
+    "success-darker": $rz-success-darker,
+
+    "on-success": $rz-white,
+    "on-success-light": $rz-white,
+    "on-success-lighter": $green-light-1000,
+    "on-success-dark": $rz-white,
+    "on-success-darker": $rz-white,
+
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * warning-dark, warning-darker
+    */
+    "warning": $amber-light-1000,
+    "warning-light": $amber-light-800,
+    "warning-lighter": $amber-light-200,
+    "warning-dark": $rz-warning-dark, 
+    "warning-darker": $rz-warning-darker,  
+
+    "on-warning": $rz-white,
+    "on-warning-light": $rz-white,
+    "on-warning-lighter": $amber-light-1000,
+    "on-warning-dark": $rz-white,
+    "on-warning-darker": $rz-white,
+
+
+    // TODO: Design-Entscheidung
+    /*
+    * Folgende Farben müssen angepasst werden:
+    * danger-dark, danger-darker
+    */
+    "danger": $red-light-1000,
+    "danger-light": $red-light-800,
+    "danger-lighter": $red-light-200,
+    "danger-dark": $rz-danger-dark,  
+    "danger-darker": $rz-danger-darker, 
+    
+    "on-danger": $rz-white,
+    "on-danger-light": $rz-white,
+    "on-danger-lighter": $red-light-1000,
+    "on-danger-dark": $rz-white,
+    "on-danger-darker": $rz-white,
+
+    // Radzen's built-in component classes (.rz-button.rz-error, .rz-badge-error,
+    // .rz-shade-lighter etc.) reference the "error" token family rather than
+    // "danger". Alias 1:1 onto the existing danger values so those classes render.
+    "error": $red-light-1000,
+    "error-light": $red-light-800,
+    "error-lighter": $red-light-200,
+    "error-dark": $rz-danger-dark,
+
+    "on-error": $rz-white,
+    "on-error-light": $rz-white,
+    "on-error-lighter": $red-light-1000,
+    "on-error-dark": $rz-white,
+
+    "series-1": $rz-series-1,
+    "series-2": $rz-series-2,
+    "series-3": $rz-series-3,
+    "series-4": $rz-series-4,
+    "series-5": $rz-series-5,
+    "series-6": $rz-series-6,
+    "series-7": $rz-series-7,
+    "series-8": $rz-series-8,
+    "series-9": $rz-series-9,
+    "series-10": $rz-series-10,
+    "series-11": $rz-series-11,
+    "series-12": $rz-series-12,
+    "series-13": $rz-series-13,
+    "series-14": $rz-series-14,
+    "series-15": $rz-series-15,
+    "series-16": $rz-series-16,
+    "series-17": $rz-series-17,
+    "series-18": $rz-series-18,
+    "series-19": $rz-series-19,
+    "series-20": $rz-series-20,
+    "series-21": $rz-series-21,
+    "series-22": $rz-series-22,
+    "series-23": $rz-series-23,
+    "series-24": $rz-series-24,
+  ),
+  $rz-theme-colors-map
+);
