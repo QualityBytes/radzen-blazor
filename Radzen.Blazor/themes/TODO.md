@@ -265,8 +265,18 @@ Posten. Details und Begründung stehen in der Datei.
       Copy-Paste-Fork: 144 Variablen, deren Namen sich von `_qb.scss` in genau
       einer unterscheiden (`$grey-light-300`). Verbesserungen an der QB-Basis
       erreichen dadurch InvyFlow automatisch und Odysys gar nicht.
-      Erwartete Schrumpfung auf ~40 Variablen.
-      Vorbild ist `palettes/_invyflow.scss` — 9 Zeilen, `@import 'qb'` + Deltas.
+
+      **Vorbild ist jetzt `_odysys-dark.scss`** (361 → 46 Zeilen), nicht
+      `_invyflow.scss` — dessen Muster „Import zuerst, Deltas danach" wirkt für
+      Primitive und semantische Token gar nicht.
+
+      Zwei Schritte, in dieser Reihenfolge:
+      1. `_qb.scss` auf `!default` umstellen (mechanisch, byte-identisch)
+      2. `_odysys.scss` als Delta-Datei neu schreiben, Deltas **vor** dem Import
+
+- [ ] **`_invyflow.scss` nachziehen**, sobald Schritt 1 oben durch ist. Der
+      Kommentar dort warnt bereits vor der Falle, aber die Datei kann derzeit
+      nur `$rz-*`-Werte sinnvoll überschreiben.
 - [ ] `palettes/_odysys-dark.scss` ebenso — geht erst sinnvoll, wenn die
       Primitiv-Namen entkoppelt sind (Schritt 2).
 - [ ] ~25 Komponenten-Tokens aus `_odysys-dark.scss` nach oben ziehen
@@ -305,8 +315,9 @@ Dark-Theme.
 
       Bei Odysys tritt das Problem nicht auf: `#2B3556` trägt weissen Text
       mit 12.03:1.
-- [ ] `palettes/_odysys-dark.scss` auf `@import 'qb-dark'` + Deltas umstellen.
-      Erwartete Schrumpfung ähnlich wie beim Light-Theme.
+- [x] `palettes/_odysys-dark.scss` erbt von `qb-dark`: **361 → 46 Zeilen**,
+      185 → 11 Variablen. Delta sind nur die beiden Brand-Rampen und die
+      Amber-Fill-Rampe.
 - [ ] Entry Points `qb-dark.scss` und `qb-dark-base.scss` anlegen
       (9-Zeilen-Muster, `$theme-dark: true`).
 - [ ] InvyFlow bekommt Dark damit fast geschenkt: `palettes/_invyflow-dark.scss`
