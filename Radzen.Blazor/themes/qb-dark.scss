@@ -1,0 +1,17 @@
+@import 'variables';
+@import 'mixins';
+$theme-name: qb-dark;
+$theme-dark: true;
+
+@import 'palettes/qb-dark';
+@import 'qb-shared-tokens';
+
+@import 'fonts';
+@import 'components';
+
+// Sagt dem Browser, dass native/ungestylte Elemente (<hr>, Formular-Chrome,
+// Scrollbar-Fallback, Textauswahl) den dunklen UA-Stylesatz nutzen sollen
+// statt den hellen Default anzunehmen.
+:root {
+  color-scheme: dark;
+}

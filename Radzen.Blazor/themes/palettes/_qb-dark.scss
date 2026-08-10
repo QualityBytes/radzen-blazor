@@ -1,0 +1,323 @@
+// Quality Bytes Corporate Color Palette — Dark Mode
+// =========================================================
+// Dark-Mode-Basis der QB-Familie. Gegenstück zu _qb.scss: gleiche
+// semantischen Token-Namen (§2), nur andere Primitive (§1). Komponenten,
+// die ausschliesslich die Token verwenden, brauchen keine Dark-Sonderfälle.
+//
+// Produkte und Kunden erben hiervon per `@import 'qb-dark'` und
+// überschreiben nur Deltas — analog zum Light-Theme.
+//
+// Diese Datei definiert ausschliesslich Farben – OHNE !default,
+// damit sie in _qb-shared-tokens.scss immer bevorzugt werden.
+//
+// Struktur:
+// §1: Farbwerte
+// §2: Farbtoken
+// §3: Chart Series (Datenvisualisierung)
+// §4: Radzen Palette Mapping
+
+// ═══════════════════════════════════════════════════════════
+//  §1  Farbwerte
+// ═══════════════════════════════════════════════════════════
+
+// ── Base ───────────────────────────────────────────────
+$rz-white: #ffffff;
+$rz-black: #000000;
+
+// ── Brand ──────────────────────────────────────────────
+// Zwei Rampen nach Rolle, wie in _qb.scss:
+//   accent  Text/Icons/Rahmen GEGEN den dunklen Hintergrund
+//   fill    deckende Fläche, die Text trägt
+//
+// Besonderheit gegenüber Odysys: Die QB-Marke #93D5D9 ist bereits ein
+// heller Ton. Sie muss für den Dark Mode NICHT aufgehellt werden — als
+// Akzent erreicht sie 10.97:1 gegen Base (#12171A) und 8.07:1 gegen
+// Overlay (#293133). Deshalb sind accent und fill hier identisch, während
+// sie bei Odysys auseinanderlaufen.
+//
+// ⚠ Offener Posten (gilt gleichermaßen für das Light-Theme, siehe
+//   themes/TODO.md): Weisser Text auf dieser Fläche erreicht nur 1.65:1.
+//   Die Farb-Map setzt "on-primary" aber auf $rz-white. Schwarzer Text
+//   käme auf 12.76:1. Zu klären ist, ob QB einen dunkleren Fill-Ton
+//   bekommt oder "on-primary" pro Palette überschreibbar wird.
+//   Bewusst hier NICHT einseitig entschieden — das ist eine Markenfrage.
+$brand-accent-1000: #93D5D9FF;          // 100 % – Text/Icons auf dunklem Grund
+$brand-accent-800:  #93D5D9D9;          //  85 % – Rahmen, Icons
+$brand-accent-200:  #93D5D933;          //  20 % – Tints
+$brand-accent-50:   #93D5D90D;          //   5 % – Hauch
+
+// ── Red – Error / Danger ───────────────────────────────
+// Grundfarbe: HSB 0, 39, 100 — aufgehellte Variante des Light-Tons
+// Text (100%) vs. Overlay: 6.63:1 | Stroke stark (80%) vs. Overlay: 4.82:1
+$red-accent-1000: #FF9C9CFF;
+$red-accent-800:  #FF9C9CCC;
+$red-accent-200:  #FF9C9C33;
+$red-accent-50:   #FF9C9C0D;
+
+// ── Amber – Warning ────────────────────────────────────
+// Grundfarbe: HSB 42, 50, 88
+// Text (100%) vs. Overlay: 7.50:1 | Stroke stark (80%) vs. Overlay: 5.40:1
+$amber-accent-1000: #E0BF70FF;
+$amber-accent-800:  #E0BF70CC;
+$amber-accent-200:  #E0BF7033;
+$amber-accent-50:   #E0BF700D;
+
+// ── Green – Success ────────────────────────────────────
+// Grundfarbe: HSB 162, 40, 78
+// Text (100%) vs. Overlay: 6.69:1 | Stroke stark (80%) vs. Overlay: 4.86:1
+$green-accent-1000: #77C7AFFF;
+$green-accent-800:  #77C7AFCC;
+$green-accent-200:  #77C7AF33;
+$green-accent-50:   #77C7AF0D;
+
+// ── Teal – Info ────────────────────────────────────────
+// Grundfarbe: HSB 202, 45, 90
+// Text (100%) vs. Overlay: 6.68:1 | Stroke stark (80%) vs. Overlay: 4.85:1
+$teal-accent-1000: #7EC0E6FF;
+$teal-accent-800:  #7EC0E6CC;
+$teal-accent-200:  #7EC0E633;
+$teal-accent-50:   #7EC0E60D;
+
+// ── Grey (transparente Weiss-Stufen für Vordergrund) ───
+// Transparente Weiss-Stufen statt deckender Grautöne, damit sie über allen
+// drei Hintergrund-Elevationen funktionieren. Werte gegen Overlay geprüft.
+$grey-dark-1000: #FFFFFFFF;             // 100 % – Text stark: 13.28:1 vs. Overlay
+$grey-dark-700:  #FFFFFFC7;             //  78 % – Text schwach: 8.75:1 vs. Overlay
+$grey-dark-500:  #FFFFFF99;             //  60 % – Stroke stark: 5.86:1 vs. Overlay
+$grey-dark-300:  #FFFFFF73;             //  45 % – deaktiviert (kein Kontrast-Pflichtwert)
+$grey-dark-100:  #FFFFFF1F;             //  12 % – Stroke schwach, dekorativ
+$grey-dark-50:   #FFFFFF0F;             //   6 % – Fill, dekorativ
+$grey-dark-25:   #FFFFFF08;             //   3 % – minimalste Füllung, dekorativ
+
+// ── Grey Solid (Hintergrund-Elevationen) ───────────────
+// Drei progressiv hellere Flächen. Werte bereits in _qb.scss als
+// "Darkmode"-Primitive angelegt und hier verdrahtet.
+$grey-solid-900: #12171A;               // Base (Seitenhintergrund)
+$grey-solid-850: #1D2426;               // Raised (Cards, Modals)
+$grey-solid-825: #232A2D;               // Zwischenstufe für rz-base-100
+$grey-solid-800: #293133;               // Overlay (Dropdowns, Menüs)
+$grey-solid-50:  #F5F6FA;               // Lightmode-Fläche, nur für $background-inverse
+
+// ── Yellow Solid ───────────────────────────────────────
+$yellow-solid-1000: #FFEB00;            // unverändert — Sterne, Badges
+
+// ── Brand: fill-Rampe ──────────────────────────────────
+// Siehe Kommentar bei der accent-Rampe: bei QB identisch, weil die
+// Markenfarbe bereits hell ist.
+$brand-fill-1000: #93D5D9FF;
+$brand-fill-800:  #93D5D9D9;
+$brand-fill-200:  #93D5D933;
+$brand-fill-50:   #93D5D90D;
+
+// ── Severity: deckende Fill-Töne ───────────────────────
+// Deckende Flächen, die weissen Text tragen ($fill-error-strong & Co.),
+// bleiben modusunabhängig — Füllung und Textfarbe sind ein geschlossenes,
+// bereits geprüftes Paar. Werte identisch zu _qb.scss.
+$red-fill-1000:   #C73A3AFF;
+$red-fill-800:    #C73A3ACC;
+$red-fill-200:    #C73A3A24;
+$amber-fill-1000: #8F701AFF;
+$amber-fill-800:  #8F701ACC;
+$amber-fill-200:  #8F701A33;
+$green-fill-1000: #067A58FF;
+$green-fill-800:  #067A58CC;
+$green-fill-200:  #067A5833;
+$teal-fill-1000:  #1974A8FF;
+$teal-fill-800:   #1974A8CC;
+$teal-fill-200:   #1974A833;
+
+
+// ═══════════════════════════════════════════════════════════
+//  §2 Farbtoken
+// ═══════════════════════════════════════════════════════════
+// Gleiche Namen wie in _qb.scss — nur die referenzierten Primitive
+// unterscheiden sich.
+
+// ── Text ───────────────────────────────────────────────
+$text-strong:      $grey-dark-1000;
+$text-weak:        $grey-dark-700;
+$text-brand:       $brand-accent-1000;
+$text-disabled:    $grey-dark-300;
+$text-error:       $red-accent-1000;
+$text-warning:     $amber-accent-1000;
+$text-success:     $green-accent-1000;
+$text-information: $teal-accent-1000;
+
+// ── Stroke ─────────────────────────────────────────────
+$stroke-strong:             $grey-dark-500;
+$stroke-weak:               $grey-dark-100;
+$stroke-selected:           $brand-accent-1000;
+$stroke-focused:            $brand-accent-1000;
+$stroke-disabled:           $grey-dark-100;
+$stroke-brand-strong:       $brand-accent-800;
+$stroke-brand-weak:         $brand-accent-200;
+$stroke-error-strong:       $red-accent-800;
+$stroke-error-weak:         $red-accent-200;
+$stroke-warning-strong:     $amber-accent-800;
+$stroke-warning-weak:       $amber-accent-200;
+$stroke-success-strong:     $green-accent-800;
+$stroke-success-weak:       $green-accent-200;
+$stroke-information-strong: $teal-accent-800;
+$stroke-information-weak:   $teal-accent-200;
+
+// ── Icon ───────────────────────────────────────────────
+$icon-neutral:     $grey-dark-500;
+$icon-brand:       $brand-accent-800;
+$icon-disabled:    $grey-dark-300;
+$icon-error:       $red-accent-800;
+$icon-warning:     $amber-accent-800;
+$icon-success:     $green-accent-800;
+$icon-information: $teal-accent-800;
+
+// ── Fill ───────────────────────────────────────────────
+// Neutrale, grosse Füllflächen nutzen die transparente Weiss-Skala, damit
+// sie über der dunklen Fläche aufhellen statt sie weiter abzudunkeln.
+$fill-strong:             $grey-dark-1000;
+$fill-weak:               $grey-dark-50;
+$fill-weaker:             $grey-dark-25;
+$fill-hover:              $grey-dark-50;
+$fill-press:              $grey-dark-1000;
+$fill-selected:           $brand-accent-200;
+$fill-disabled:           $grey-dark-100;
+$fill-overlay:            $grey-dark-500;
+// Deckende "stark"-Füllungen bleiben identisch zum Light-Theme.
+$fill-brand-strong:       $brand-fill-1000;
+$fill-error-strong:       $red-fill-1000;
+$fill-warning-strong:     $amber-fill-1000;
+$fill-success-strong:     $green-fill-1000;
+$fill-information-strong: $teal-fill-1000;
+// Schwache Füllungen sind niedrig-opake Tints direkt auf der dunklen
+// Fläche — dafür die accent-Rampe, sonst wäre der Tint unsichtbar.
+$fill-brand-weak:         $brand-accent-50;
+$fill-error-weak:         $red-accent-50;
+$fill-warning-weak:       $amber-accent-50;
+$fill-success-weak:       $green-accent-50;
+$fill-information-weak:   $teal-accent-50;
+
+// ── Background ─────────────────────────────────────────
+$background-base:      $grey-solid-900;      // dunkelste Fläche — Seitenhintergrund
+$background-raised:    $grey-solid-850;      // Cards, Modals
+$background-overlay:   $grey-solid-800;      // Dropdowns, Overlay-Inhalte
+$background-sunken:    $grey-solid-800;      // Inputs
+$background-alternate: $grey-solid-850;
+$background-brand:     $brand-fill-1000;
+$background-inverse:   $grey-solid-50;       // invertiert → helle Fläche
+
+// ── Component-Konstanten: harte Weiss-Defaults aufheben ─
+// Ein grosser Teil aller Komponenten-Oberflächen fällt auf
+// $rz-base-background-color zurück, das in Radzens _utilities.scss als
+// "var(--rz-white) !default" definiert ist — themeunabhängig, weil bislang
+// jedes Radzen-Theme hell war. Ohne diesen Override bleiben im Dark Mode
+// praktisch alle Flächen weiss.
+$rz-base-background-color: $background-overlay;
+
+// Diese Konstanten setzen $rz-white bereits VOR _utilities.scss in den
+// QB-Tokens (mit !default) und werden vom obigen Override NICHT erreicht.
+$header-background-color: $background-raised;
+$input-background-color: $background-sunken;
+$input-hover-background-color: $background-sunken;
+$input-focus-background-color: $background-sunken;
+$profile-menu-background-color: $background-overlay;
+$profile-menu-top-item-background-color: $background-overlay;
+$dialog-title-background-color: $background-raised;
+$overlay-background-color: $background-overlay;
+$selectbar-background-color: $background-raised;
+
+// ── Component-Konstanten: Dark-Deltas ──────────────────
+// Werte, bei denen sich die Light-Logik im Dark umkehrt oder für die es
+// (noch) kein passendes Token gibt.
+$rz-border-focus: var(--rz-border-width) solid #{$stroke-focused};
+$rz-link-color: $text-brand;
+$rz-link-hover-color: $stroke-brand-strong;      // 80 % statt "dunkler" — die Light-Logik kehrt sich um
+$tree-node-selected-color: $text-brand;
+$tree-node-hover-color: $text-brand;
+$tree-node-toggle-hover-color: $text-brand;
+$tabs-tab-selected-top-border-color: $stroke-selected;
+$tabs-tab-selected-bottom-border-color: $stroke-selected;
+$rating-focus-color: $stroke-brand-strong;
+$selectbar-selected-border: 1px solid #{$stroke-selected};
+$slider-range-border: 1px solid #{$stroke-brand-strong};
+$rz-toc-link-hover-color: $text-brand;
+
+// Sidebar-Icon-Leiste: Der Hover-Hintergrund war mit $fill-brand-weak
+// (5 % Deckkraft) verdrahtet — auf dem sehr dunklen Sidebar-Hintergrund
+// praktisch unsichtbar. Neutrale 45-%-Weiss-Stufe stattdessen.
+$sidebar-toggle-hover-background-color: $grey-dark-300;
+
+// PanelMenu-Flyout: Menüzeilen auf dieselbe Elevation wie ihr Container
+// heben, sonst ist das Kind dunkler als das Eltern-Element und es entsteht
+// eine sichtbare Kante. Im Light-Theme unsichtbar, weil dort beide Werte
+// fast identisch weiss sind.
+$panel-menu-item-background-color: $background-overlay;
+$panel-menu-item-2nd-level-background-color: $background-overlay;
+$panel-menu-item-3rd-level-background-color: $background-overlay;
+
+
+// ═══════════════════════════════════════════════════════════
+//  §3  Chart Series (Datenvisualisierung)
+// ═══════════════════════════════════════════════════════════
+// Aus _qb.scss übernommen, bis auf sechs Farben, die gegen den hellsten
+// Hintergrund (Overlay, #293133) unter 3:1 fielen — das WCAG-Minimum für
+// grafische, nicht-textuelle Elemente. Hue jeweils beibehalten, Helligkeit
+// angehoben; series-9/-17 zusätzlich leicht verschoben, damit sie
+// unterscheidbar bleiben.
+$rz-series-1:  #2097c8;
+$rz-series-2:  #5bb5da;
+$rz-series-3:  #f5a623;
+$rz-series-4:  #e74c3c;
+$rz-series-5:  #2db553;
+$rz-series-6:  #a964c5;  // war #9b59b6 — 2.84:1 → 3.36:1
+$rz-series-7:  #6583a0;  // war #34495e — 1.43:1 → 3.36:1
+$rz-series-8:  #7dc8e3;
+$rz-series-9:  #3481ad;  // war #175d7a — 1.82:1 → 3.09:1
+$rz-series-10: #a3d5e8;
+$rz-series-11: #f8c471;
+$rz-series-12: #ec7063;
+$rz-series-13: #58d68d;
+$rz-series-14: #bb8fce;
+$rz-series-15: #728395;  // war #5d6d7e — 2.50:1 → 3.41:1
+$rz-series-16: #99d3e8;
+$rz-series-17: #3b9fa8;  // war #0d4459 — 1.26:1 → 4.24:1
+$rz-series-18: #1abc9c;
+$rz-series-19: #e67e22;
+$rz-series-20: #e14b3b;  // war #c0392b — 2.44:1 → 3.33:1
+$rz-series-21: #f39c12;
+$rz-series-22: #d35400;
+$rz-series-23: #27ae60;
+$rz-series-24: #2097c8;
+
+
+// ═══════════════════════════════════════════════════════════
+//  §4  RADZEN PALETTE MAPPING
+// ═══════════════════════════════════════════════════════════
+// Gleiches Mapping wie in _qb.scss, nur auf die Dark-Primitive, sodass
+// Radzen-Standardkomponenten automatisch mitziehen.
+$rz-primary: $brand-accent-1000;
+$rz-secondary: $brand-accent-800;
+$rz-info:    $teal-accent-1000;
+$rz-success: $green-accent-1000;
+$rz-warning: $amber-accent-1000;
+$rz-danger:  $red-accent-1000;
+$rz-base:         #3A474D;
+$rz-base-50:      $grey-solid-900;
+$rz-base-100:     $grey-solid-825;
+$rz-base-200:     $grey-solid-800;
+$rz-base-300:     #3A474D;
+$rz-base-400:     #545E61;
+$rz-base-500:     #5E696E;
+$rz-base-600:     #88A9A9;
+$rz-base-700:     #A6BFBF;
+$rz-base-800:     #C4D4D4;
+$rz-base-900:     #EBF0F0;
+$rz-base-light:   $grey-solid-800;
+$rz-base-lighter: $grey-solid-850;
+$rz-base-dark:    #545E61;
+$rz-base-darker:  #3A474D;
+$rz-primary-lighter: $brand-accent-200;
+$rz-info-lighter:    $teal-accent-200;
+$rz-success-lighter: $green-accent-200;
+$rz-warning-lighter: $amber-accent-200;
+$rz-danger-lighter:  $red-accent-200;
+$rz-yellow: $yellow-solid-1000;
+$rz-background-sunken:  $background-sunken;
+$rz-background-overlay: $background-overlay;
