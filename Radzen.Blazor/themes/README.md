@@ -272,10 +272,10 @@ Zwei Dinge, die man dabei wissen muss:
 
 - **Änderungen hier erreichen keine App automatisch.** Wer etwas ändert, muss
   neu bauen und kopieren.
-- **`ThemeService.Embedded`** führt `qb` und `odysys` noch als „embedded" und
-  zeigt für sie auf `_content/Radzen.Blazor/css/` statt auf `css/`. Die
-  Dark-Varianten und InvyFlow stehen bereits richtig. Siehe `TODO.md`,
-  Abschnitt „Auslieferungskette".
+- **Der Pfad kommt aus `ThemeService.Embedded`.** Die Eigenschaft sagt, ob ein
+  Theme *im NuGet-Paket* liegt. Die QB-Themes stehen dort bewusst nicht drin —
+  sie werden hier gebaut, aber per Kopie ausgeliefert. Wer sie einträgt, lässt
+  die App auf eine Datei zeigen, die es im Paket nicht gibt.
 
 ---
 

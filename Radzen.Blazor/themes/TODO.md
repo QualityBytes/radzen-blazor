@@ -392,18 +392,18 @@ private string Path => Embedded ? "_content/Radzen.Blazor/css" : "css";
 internal bool Embedded => Theme switch { … "qb" => true, "odysys" => true, _ => false };
 ```
 
-- [ ] **`qb` und `odysys` aus der `Embedded`-Liste entfernen.** Sie stehen dort
-      auf `true` und zeigen damit auf `_content/Radzen.Blazor/css/` — also ins
-      NuGet-Paket, das diese Themes nicht enthält (D3.Web referenziert das
-      offizielle `Radzen.Blazor 7.3.3`; im Build-Manifest der App stehen unter
-      `_content/` nur die Radzen-eigenen Themes).
+- [x] **`qb` und `odysys` aus der `Embedded`-Liste entfernt.** Alle sechs
+      QB-Themes lösen jetzt einheitlich auf `css/<theme>-base.css` auf, die
+      Radzen-eigenen unverändert auf `_content/`. Build grün.
 
-      Die Dark-Varianten und InvyFlow stehen bereits korrekt auf `false` und
-      laden aus `css/`. Nach der Änderung verhalten sich alle vierzehn Entry
-      Points gleich.
+      `Embedded` steuert über `RadzenTheme.razor.cs:44` auch den Preload-Pfad
+      des Icon-Fonts — beide Pfade verbessern sich, weil D3.Web die vier
+      Font-Dateien unter `wwwroot/fonts/` liegen hat und das kompilierte CSS
+      intern `../fonts/` referenziert.
 
-      Einzeiler, ändert aber welche Datei die App lädt — deshalb nicht
-      nebenbei gemacht.
+      Die Eigenschaft hat jetzt eine Doku: sie beschreibt, ob ein Theme **im
+      Paket** liegt — nicht, ob es existiert. Diese Verwechslung hatte die
+      Einträge dort hineingebracht.
 
 - [ ] **Kopierschritt festhalten.** Aus `Radzen.Blazor/wwwroot/css/` nach
       `D3.Web/wwwroot/css/` gehören die `-base`-Varianten
