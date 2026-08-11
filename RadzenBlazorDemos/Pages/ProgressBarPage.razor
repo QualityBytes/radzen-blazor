@@ -1,15 +1,10 @@
-﻿@page "/progressbar"
-@page "/docs/guides/components/progressbar.html"
+@page "/progressbar"
 
 <RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8">
-    ProgressBar
+    Blazor ProgressBar
 </RadzenText>
 <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.P" class="rz-pb-4">
-    Demonstration and configuration of the Radzen Blazor <strong>ProgressBar</strong> component.
-</RadzenText>
-
-<RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.P" class="rz-pb-4">
-    These demos showcase a linear progress indicator with determinate mode (specific value) and indeterminate mode (ongoing process), configurable min/max value ranges, optional value label display with <code>ShowValue</code>, and accessibility support through <code>AriaLabel</code> property.
+    Determinate and indeterminate progress indication modes.
 </RadzenText>
 
 <RadzenText Anchor="progressbar#progressbar-determinate" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-8">
@@ -44,6 +39,17 @@
 </RadzenText>
 <RadzenExample ComponentName="ProgressBar" Example="ProgressBarMinMaxValues">
     <ProgressBarMinMaxValues />
+</RadzenExample>
+
+<RadzenText Anchor="progressbar#progressbar-buffer" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12 rz-mb-6">
+    ProgressBar Buffer Value
+</RadzenText>
+<RadzenText TextStyle="TextStyle.Body1" class="rz-mb-8">
+    Set the <code>BufferValue</code> property to display a buffer value. The buffer value is displayed as a lighter color behind the main progress bar, indicating the amount of work that has been completed and the amount that is still pending.
+    Use the <code>Min</code> and <code>Max</code> properties to set a custom range.
+</RadzenText>
+<RadzenExample ComponentName="ProgressBar" Example="ProgressBarBuffer">
+    <ProgressBarBuffer />
 </RadzenExample>
 
 <RadzenText Anchor="progressbar#accessibility" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12">

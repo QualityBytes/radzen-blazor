@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Web;
@@ -33,14 +34,13 @@ namespace Radzen
     /// <summary>
     /// Persist the current theme in the query string. Requires <see cref="ThemeService" /> to be registered in the DI container.
     /// </summary>
+    [UnconditionalSuppressMessage(TrimMessages.Trimming, TrimMessages.IL2075, Justification = TrimMessages.ThemeTypePreserved)]
     public class QueryStringThemeService : IDisposable
     {
         private readonly NavigationManager navigationManager;
         private readonly ThemeService themeService;
 
-#if NET7_0_OR_GREATER
         private readonly IDisposable? registration;
-#endif
         private readonly QueryStringThemeServiceOptions? options;
         private readonly PropertyInfo? hasAttachedJSRuntimeProperty;
 
@@ -74,23 +74,23 @@ namespace Radzen
 
             themeService.ThemeChanged += OnThemeChanged;
 
-#if NET7_0_OR_GREATER
             try
             {
                 registration = navigationManager.RegisterLocationChangingHandler(OnLocationChanging);
             }
             catch (NotSupportedException)
             {
-                // HttpNavigationManager does not support that
+                // HttpNavigationManager does not support RegisterLocationChangingHandler.
+                // This means we are server-side rendering. Unsubscribe from ThemeChanged to
+                // avoid calling NavigateTo which would cause a 302 redirect during prerendering.
+                themeService.ThemeChanged -= OnThemeChanged;
             }
-#endif
         }
 
         private bool RequiresChange((string? theme, bool? wcag, bool? rightToLeft) state) =>
             (state.theme != null && !string.Equals(themeService.Theme, state.theme, StringComparison.OrdinalIgnoreCase)) ||
             themeService.Wcag != state.wcag || themeService.RightToLeft != state.rightToLeft;
 
-#if NET7_0_OR_GREATER
         private ValueTask OnLocationChanging(LocationChangingContext context)
         {
             var state = GetStateFromQueryString(context.TargetLocation);
@@ -104,7 +104,6 @@ namespace Radzen
 
             return ValueTask.CompletedTask;
         }
-#endif
 
         private (string? theme, bool? wcag, bool? rightToLeft) GetStateFromQueryString(string uri)
         {
@@ -118,7 +117,13 @@ namespace Radzen
             return (query?.Get(options?.ThemeParameter), wcag, rtl);
         }
 
-        private string GetUriWithStateQueryParameters(string uri)
+        /// <summary>
+        /// Returns the specified URI with the current theme, WCAG, and right-to-left state
+        /// appended as query parameters. Use this when building hrefs that must preserve the
+        /// active theme across navigation - it produces a cleanly URL-encoded query rather
+        /// than reusing whatever query happens to be on the current URI.
+        /// </summary>
+        public string GetUriWithStateQueryParameters(string uri)
         {
             var parameters = new Dictionary<string, object?>
             {
@@ -155,9 +160,7 @@ namespace Radzen
         {
             themeService.ThemeChanged -= OnThemeChanged;
 
-#if NET7_0_OR_GREATER
             registration?.Dispose();
-#endif
 
             GC.SuppressFinalize(this);
         }

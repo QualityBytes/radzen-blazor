@@ -1,20 +1,14 @@
 @inject NavigationManager NavigationManager
 @page "/get-started/{version?}"
-@page "/getting-started/{version?}"
-@page "/docs/guides/getting-started/installation.html/{version?}"
-@page "/docs/guides/getting-started/use-component.html"
-@page "/docs/guides/getting-started/context-menu.html"
-@page "/docs/guides/getting-started/dialog.html"
-@page "/docs/guides/getting-started/notification.html"
-@page "/docs/guides/getting-started/tooltip.html"
-@page "/docs/guides/index.html"
-
 <PageTitle>Get Started | Free UI Components by Radzen</PageTitle>
 <HeadContent>
     <meta name="description" content="How to get started with the Radzen Blazor Component library.">
 </HeadContent>
-<RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8 rz-mb-12">
+<RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8 rz-mb-2">
     Get started
+</RadzenText>
+<RadzenText class="rz-mb-12">
+    Radzen Blazor Components are free and open source. <RadzenLink Path="https://github.com/radzenhq/radzen-blazor" Text="Star the GitHub repo" title="Star Radzen Blazor Components on GitHub" target="_blank" /> &#11088; to support the project and help other Blazor developers discover it.
 </RadzenText>
 
 <RadzenTabs SelectedIndex=@selectedIndex Change="@OnTabChange">
@@ -27,9 +21,7 @@ attribute of the component to be set to one of the following values: <code>Inter
 More info is available in the <RadzenLink Text="rendering mode article" Path="https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes?view=aspnetcore-8.0" target="_blank" /> from the official Blazor documentation.
             </RadzenAlert>
             <RadzenAlert AlertStyle="AlertStyle.Info" Variant="Variant.Flat" Shade="Shade.Lighter" AllowClose="false" class="rz-mb-12">
-                If you have upgraded your application to .NET 8 .NET 9 or .NET 10 follow the getting started instructions for the version you initially used - e.g.
-                <RadzenLink Path="get-started/net7-server" Text=".NET 7" /> or <RadzenLink Path="get-started/net6-server" Text=".NET 6"/>.
-These instructions assume the new application layout which uses rendering modes and was introduced with .NET 8.
+These instructions assume the application layout which uses rendering modes and was introduced with .NET 8.
             </RadzenAlert>
             @Installation(CurrentVersion)
             @Import(CurrentVersion)
@@ -62,46 +54,6 @@ These instructions assume the new application layout which uses rendering modes 
             </RadzenAlert>
         @Next
         </div>
-        </RadzenTabsItem>
-        <RadzenTabsItem Text=".NET 7 Server">
-            <div class="rz-p-0 rz-p-sm-2 rz-px-lg-12">
-            @Installation(CurrentVersion)
-            @Import(CurrentVersion)
-            @IncludeTheme(("_Host.cshtml", "ServerPrerendered", CurrentVersion))
-            @IncludeJavaScript(("_Host.cshtml", CurrentVersion))
-            @UseComponent(CurrentVersion)
-            @Additional(CurrentVersion)
-            </div>
-        </RadzenTabsItem>
-        <RadzenTabsItem Text=".NET 7 WebAssembly (hosted)">
-            <div class="rz-p-0 rz-p-sm-2 rz-px-lg-12">
-            @Installation(CurrentVersion)
-            @Import(CurrentVersion)
-            @IncludeTheme(("_Host.cshtml", "WebAssemblyPrerendered", CurrentVersion))
-            @IncludeJavaScript(("_Host.cshtml", CurrentVersion))
-            @UseComponent(CurrentVersion)
-            @Additional(CurrentVersion)
-            </div>
-        </RadzenTabsItem>
-        <RadzenTabsItem Text=".NET 6 Server">
-            <div class="rz-p-0 rz-p-sm-2 rz-px-lg-12">
-            @Installation(CurrentVersion)
-            @Import(CurrentVersion)
-            @IncludeTheme(("_Layout.cshtml", "ServerPrerendered", CurrentVersion))
-            @IncludeJavaScript(("_Layout.cshtml", CurrentVersion))
-            @UseComponent(CurrentVersion)
-            @Additional(CurrentVersion)
-            </div>
-        </RadzenTabsItem>
-        <RadzenTabsItem Text=".NET 6 WebAssembly (hosted)">
-            <div class="rz-p-0 rz-p-sm-2 rz-px-lg-12">
-            @Installation(CurrentVersion)
-            @Import(CurrentVersion)
-            @IncludeTheme(("_Layout.cshtml", "WebAssemblyPrerendered", CurrentVersion))
-            @IncludeJavaScript(("_Layout.cshtml", CurrentVersion))
-            @UseComponent(CurrentVersion)
-            @Additional(CurrentVersion)
-            </div>
         </RadzenTabsItem>
         <RadzenTabsItem Text="WebAssembly (standalone)">
             <div class="rz-p-0 rz-p-sm-2 rz-px-lg-12">
@@ -140,7 +92,7 @@ These instructions assume the new application layout which uses rendering modes 
                default-src 'self';
                img-src data: https:;
                object-src 'none';
-               script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' 'unsafe-inline';
+               script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval';
                style-src 'self' 'unsafe-inline';
                upgrade-insecure-requests;"&gt
 </code>
@@ -152,7 +104,7 @@ These instructions assume the new application layout which uses rendering modes 
 </RadzenTabs>
 
 @code {
-    private static readonly string[] versions = ["net9", "net7-server", "net7-wasm", "net6-server", "net6-wasm", "wasm", "csp"];
+    private static readonly string[] versions = ["net9", "wasm", "csp"];
 
     private int selectedIndex = 0;
 
@@ -166,6 +118,10 @@ These instructions assume the new application layout which uses rendering modes 
         base.OnParametersSet();
 
         selectedIndex = Array.IndexOf(versions, CurrentVersion);
+        if (selectedIndex < 0)
+        {
+            selectedIndex = 0;
+        }
     }
 
     private void OnTabChange(int index)
@@ -215,26 +171,6 @@ These instructions assume the new application layout which uses rendering modes 
 </pre>
         </text>;
 
-    RenderFragment<(string file, string renderMode, string version)> IncludeTheme = args =>
-        @<text>
-        <RadzenText Anchor="@($"get-started/{args.version}#theme")" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-mt-12 rz-mb-4">3. Include a theme</RadzenText>
-        <RadzenText>
-            Open <code>@(args.file)</code> and add this code within the <code>&lt;head&gt;</code> element:
-        </RadzenText>
-<pre class="rz-p-4">
-<code>&lt;component type="typeof(RadzenTheme)" render-mode="@(args.renderMode)" param-Theme="@@("material")" /&gt;
-</code>
-</pre>
-        <RadzenText>
-            Open the <code>Program.cs</code> file and include:
-        </RadzenText>
-<pre class="rz-p-4">
-<code>builder.Services.AddRadzenComponents();
-</code>
-</pre>
-        </text>;
-
-
     RenderFragment<string> UseComponent = version =>
         @<text>
         <RadzenText Anchor="@($"get-started/{version}#use")" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-mt-12 rz-mb-4">5. Use a component</RadzenText>
@@ -271,7 +207,7 @@ These instructions assume the new application layout which uses rendering modes 
         @<text>
         <RadzenText TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-mt-12 rz-mb-4">Next: Explore Demos</RadzenText>
         <RadzenText>
-            Hooray! You have successfuly added Radzen Blazor Components to your Blazor app. Now let's take a deeper look and explore more components and demos.
+            Hooray! You have successfully added Radzen Blazor Components to your Blazor app. Now let's take a deeper look and explore more components and demos.
         </RadzenText>
         <RadzenText class="rz-text-align-center rz-text-align-lg-start rz-mt-8">
             <a class="rz-button rz-button-lg rz-primary" href="/datagrid">Explore Demos</a>

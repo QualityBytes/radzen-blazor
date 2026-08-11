@@ -1,8 +1,9 @@
 @inherits RadzenComponent
 @if (Visible)
 {
-    <li class=@ItemClass role="menuitem" @onclick="@OnClick" @attributes="Attributes" style="@Style">
-        <a id="@(SplitButton?.SplitButtonId() + GetHashCode())" class="rz-menuitem-link">
+    <li id="@(SplitButton?.ItemId(this))" class=@ItemClass role="menuitem" tabindex="-1" aria-disabled="@(Disabled ? "true" : "false")"
+        @onclick="@OnClick" @attributes="Attributes" style="@Style">
+        <span id="@(SplitButton?.SplitButtonId() + GetHashCode())" class="rz-menuitem-link">
             @if (!string.IsNullOrEmpty(Icon))
             {
                 <span class="rz-menuitem-icon" style="@(!string.IsNullOrEmpty(IconColor) ? $"color:{IconColor}" : null)">@Icon</span>
@@ -11,6 +12,6 @@
             {
                 <span class="rz-menuitem-text">@Text</span>
             }
-        </a>
+        </span>
     </li>
 }

@@ -118,6 +118,20 @@ $rz-chat-message-callout-radius: calc(var(--rz-border-radius) / 4) !default;
     line-height: 1;
 }
 
+.rz-chat-date-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--rz-text-secondary-color);
+
+    span {
+        padding: 0.125rem 0.5rem;
+        border-radius: 1rem;
+        background-color: var(--rz-base);
+    }
+}
+
 .rz-chat-message-participant-name {
     font-size: 0.875rem;
     font-weight: 600;
@@ -172,6 +186,33 @@ $rz-chat-message-callout-radius: calc(var(--rz-border-radius) / 4) !default;
     }
 }
 
+.rz-chat-new-messages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0 auto;
+    padding: 0.25rem 0.75rem;
+    border: none;
+    border-radius: 1rem;
+    background-color: var(--rz-primary);
+    color: var(--rz-on-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--rz-shadow-2);
+    z-index: 1;
+    transition: background-color 120ms ease;
+
+    .rzi {
+        font-size: 1rem;
+    }
+
+    &:hover {
+        background-color: var(--rz-primary-dark);
+    }
+}
+
 .rz-chat-input {
     position: sticky;
     bottom: 0;
@@ -200,6 +241,17 @@ $rz-chat-message-callout-radius: calc(var(--rz-border-radius) / 4) !default;
 
 .rz-chat-message-streaming-icon {
     animation: rz-pulse 1.5s infinite;
+}
+
+.rz-chat-typing {
+    font-size: 0.875rem;
+    color: var(--rz-text-tertiary-color);
+    padding: 0 0.5rem 0.5rem 0.5rem;
+    min-height: 1.25rem;
+}
+
+.rz-chat-typing-text {
+    font-style: italic;
 }
 
 /* Right-to-left send button */

@@ -15,10 +15,13 @@
 
     var pathGenerator = GetPathGenerator();
 
+    var valueNullable = IsValueNullable();
+    var rawValueGetter = valueNullable ? GetRawValueGetter() : null;
+
     var data = Items.Select(item =>
     {
       var x = category(item);
-      var y = value(item);
+      var y = valueNullable && rawValueGetter!(item) == null ? double.NaN : value(item);
 
       return new Point<TItem> { X = x, Y = y, Data = item };
     }).ToList();
@@ -33,8 +36,9 @@
       @if (Items.Any())
       {
         var path = $"M {pathGenerator.Path(data)}";
-        var key = $"{path}-{LineType}";
-        <Path @key=@key Style="@style" D="@path" StrokeWidth="@StrokeWidth" Stroke="@Stroke" LineType="@LineType" Fill="none" />
+        var animate = chart.AnimateDataUpdates;
+        var key = animate ? $"animated-{LineType}" : $"{path}-{LineType}";
+        <Path @key=@key Style="@style" D="@path" StrokeWidth="@StrokeWidth" Stroke="@Stroke" LineType="@LineType" Fill="none" Transition="@animate" />
       }
       <Markers Visible="@Markers.Visible" Series="@this" Data="@data" MarkerType="@MarkerType" Stroke="@Markers.Stroke" Fill="@(Markers.Fill ?? Stroke)" StrokeWidth="@Markers.StrokeWidth" Size="@Markers.Size" />
     </g>;

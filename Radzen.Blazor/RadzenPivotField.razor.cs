@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Components;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Threading.Tasks;
 
@@ -11,6 +12,8 @@ namespace Radzen.Blazor
     /// Base component for RadzenPivotDataGrid Rows, Columns and Aggregates.
     /// </summary>
     /// <typeparam name="TItem">The type of the PivotDataGrid item.</typeparam>
+    [UnconditionalSuppressMessage(TrimMessages.Trimming, TrimMessages.IL2026, Justification = TrimMessages.DataTypePreserved)]
+    [UnconditionalSuppressMessage(TrimMessages.Trimming, TrimMessages.IL2087, Justification = TrimMessages.DataTypePreserved)]
     public partial class RadzenPivotField<TItem> : ComponentBase, IDisposable
     {
         /// <summary>
@@ -42,6 +45,13 @@ namespace Radzen.Blazor
         /// </summary>
         [Parameter]
         public bool Sortable { get; set; } = true;
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this field is initially selected (active) in the pivot grid.
+        /// When set to <c>false</c>, the field will be available in the picker but not applied on initial load.
+        /// </summary>
+        [Parameter]
+        public bool Selected { get; set; } = true;
 
         /// <summary>
         /// Gets or sets a value indicating whether this column is filterable.
@@ -108,13 +118,14 @@ namespace Radzen.Blazor
         public RenderFragment<RadzenPivotField<TItem>>? SecondFilterValueTemplate { get; set; }
 
         private SortOrder? internalSortOrder;
+        private bool hasInternalSortOrder;
 
         /// <summary>
         /// Gets the current sort order (internal state).
         /// </summary>
         public SortOrder? GetSortOrder()
         {
-            return internalSortOrder ?? SortOrder;
+            return hasInternalSortOrder ? internalSortOrder : SortOrder;
         }
 
         /// <summary>
@@ -123,6 +134,7 @@ namespace Radzen.Blazor
         internal void SetSortOrderInternal(SortOrder? sortOrder)
         {
             internalSortOrder = sortOrder;
+            hasInternalSortOrder = true;
         }
 
         /// <summary>
@@ -131,6 +143,7 @@ namespace Radzen.Blazor
         internal void ResetSortOrder()
         {
             internalSortOrder = null;
+            hasInternalSortOrder = false;
         }
 
         private object? internalFilterValue;

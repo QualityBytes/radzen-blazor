@@ -1,15 +1,10 @@
-﻿@page "/splitbutton"
-@page "/docs/guides/components/splitbutton.html"
+@page "/splitbutton"
 
 <RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8">
-    SplitButton
+    Blazor SplitButton
 </RadzenText>
 <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.P" class="rz-pb-4">
-    Demonstration and configuration of the Radzen Blazor <strong>SplitButton</strong> component.
-</RadzenText>
-
-<RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.P" class="rz-pb-4">
-    These demos showcase a split button combining a primary action button with a dropdown menu, featuring multiple variants (filled/flat/outlined/text), content options (text/icons/images), different sizes (ExtraSmall/Small/Medium/Large), disabled and busy states, <code>AlwaysOpenPopup</code> mode, and customizable dropdown icons.
+    The Blazor SplitButton pairs a primary action with a dropdown menu of additional options.
 </RadzenText>
 
 <RadzenText Anchor="splitbutton#filled" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-8">
@@ -108,7 +103,7 @@
 <RadzenText TextStyle="TextStyle.Body1" class="rz-mb-8">
     Customize the dropdown icon of SplitButton. Use <code>DropDownIcon</code> parameter to set the icon.
 </RadzenText>
-<RadzenExample ComponentName="SplitButton" Example="CustomizeSplitButtonDropDownIcon">
+<RadzenExample ComponentName="SplitButton" Example="SplitButtonDropDownIcon">
     <SplitButtonDropDownIcon />
 </RadzenExample>
 
@@ -124,12 +119,15 @@
 @code {
     public List<KeyboardShortcut> shortcuts = new()
     {
-        new KeyboardShortcut { Key = "Tab", Action = "Navigate to the SplitButton." },
-        new KeyboardShortcut { Key = "Alt + DownArrow", Action = "Open/Close SplitButton popup." },
-        new KeyboardShortcut { Key = "DownArrow on closed popup", Action = "Select next SplitButton item." },
-        new KeyboardShortcut { Key = "UpArrow on closed popup", Action = "Select previous SplitButton item." },
-        new KeyboardShortcut { Key = "Space or Enter on opened popup", Action = "Selects the focused SplitButton item and closes the popup." },
-        new KeyboardShortcut { Key = "Escape", Action = "Closes the SplitButton popup." },
-        new KeyboardShortcut { Key = "Space or Enter", Action = "Clicks SplitButton." }
+        new KeyboardShortcut { Key = "Tab", Action = "Navigate to the main SplitButton action button or the menu toggle button." },
+        new KeyboardShortcut { Key = "Space or Enter on the action button", Action = "Trigger the main SplitButton action (or, when AlwaysOpenPopup is enabled, open the popup and focus the first item)." },
+        new KeyboardShortcut { Key = "Space or Enter on the menu toggle button", Action = "Open the popup and focus the first item." },
+        new KeyboardShortcut { Key = "DownArrow on the menu toggle button", Action = "Open the popup and focus the first item." },
+        new KeyboardShortcut { Key = "UpArrow on the menu toggle button", Action = "Open the popup and focus the last item." },
+        new KeyboardShortcut { Key = "DownArrow or UpArrow in an opened popup", Action = "Focus next or previous SplitButton item." },
+        new KeyboardShortcut { Key = "Home or End in an opened popup", Action = "Focus first or last SplitButton item." },
+        new KeyboardShortcut { Key = "Space or Enter in an opened popup", Action = "Activate the focused SplitButton item and close the popup." },
+        new KeyboardShortcut { Key = "Escape", Action = "Close the SplitButton popup and return focus to the menu toggle button." },
+        new KeyboardShortcut { Key = "Alphanumeric in an opened popup", Action = "Focus next SplitButton item starting with typed key." }
     };
 }

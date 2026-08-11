@@ -38,6 +38,8 @@ namespace Radzen.Blazor
         [Parameter]
         public string? Path { get; set; }
 
+        private string? alternateText;
+
         /// <summary>
         /// Gets or sets the alternate text describing the image for accessibility and when the image fails to load.
         /// This text is read by screen readers and displayed if the image cannot be shown.
@@ -45,7 +47,7 @@ namespace Radzen.Blazor
         /// </summary>
         /// <value>The image alternate text. Default is "image".</value>
         [Parameter]
-        public string AlternateText { get; set; } = "image";
+        public string AlternateText { get => alternateText ?? Localize(nameof(RadzenStrings.Image_AlternateText)); set => alternateText = value; }
 
         /// <summary>
         /// Gets or sets the callback invoked when the image is clicked.
@@ -62,6 +64,26 @@ namespace Radzen.Blazor
         protected async System.Threading.Tasks.Task OnClick(MouseEventArgs args)
         {
             await Click.InvokeAsync(args);
+        }
+
+        /// <summary>
+        /// Handles keyboard activation for clickable images.
+        /// </summary>
+        /// <param name="args">The <see cref="KeyboardEventArgs"/> instance containing the event data.</param>
+        protected async System.Threading.Tasks.Task OnKeyDown(KeyboardEventArgs args)
+        {
+            ArgumentNullException.ThrowIfNull(args);
+
+            if (!Click.HasDelegate)
+            {
+                return;
+            }
+
+            var key = args.Code != null ? args.Code : args.Key;
+            if (key == "Enter" || key == "Space")
+            {
+                await OnClick(new MouseEventArgs());
+            }
         }
 
         string GetAlternateText()

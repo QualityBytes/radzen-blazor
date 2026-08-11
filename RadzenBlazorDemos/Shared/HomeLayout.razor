@@ -1,7 +1,8 @@
-﻿@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components
 
 @using Radzen.Blazor
 @inherits LayoutComponentBase
+@implements IDisposable
 @inject ThemeService ThemeService
 @inject QueryStringThemeService QueryStringThemeService
 @inject ExampleService ExampleService
@@ -29,7 +30,7 @@
                 <RadzenStack  Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End">
                     <div class="rz-display-none rz-display-sm-inline-flex align-items-center">
                         <RadzenLink Path="/docs/api" Text="API Reference" title="Radzen Blazor Components API Reference" class="rz-mx-2 rz-mx-lg-4" target="_blank" />
-                        <RadzenLink Path="https://github.com/radzenhq/radzen-blazor" Text="GitHub" title="Star Radzen Blazor Components on GitHub" class="rz-text-nowrap rz-mx-2 rz-mx-lg-4" target="_blank" />
+                        <GitHubStarLink />
                     </div>
                     <RadzenAppearanceToggle class="rz-mx-2" />
                     <RadzenSidebarToggle Icon="settings" Click="@(() => configSidebarExpanded = !configSidebarExpanded)" class="rz-m-0" />
@@ -51,7 +52,7 @@
                         {
                             <RadzenColumn Size="2" class="rz-display-none rz-display-md-block">
                                 <div class="demos-right-nav">
-                                    <RadzenText Text="On this page" TextStyle="TextStyle.H6" class="rz-mt-lg-12 rz-mb-4" />
+                                    <RadzenText Text="On this page" TextStyle="TextStyle.H6" TagName="TagName.P" class="rz-mt-lg-12 rz-mb-4" />
                                     <RadzenToc Selector=".rz-body">
                                         @foreach (var item in example.Toc)
                                         {
@@ -81,7 +82,7 @@
                 <RadzenLabel Text="Use WCAG compliant colors" Component="WCAG" Title="Use WCAG 2.2 AA compliant color swatches" />
                 <RadzenButton Icon="info" Variant="Variant.Text" ButtonStyle="ButtonStyle.Base" Size="ButtonSize.ExtraSmall" @ref="wcagColorsInfo" Click="@(args => WcagColorsTooltip(wcagColorsInfo.Element, new TooltipOptions(){ Position = TooltipPosition.Left, Duration = null, Style = "background: var(--rz-base-900); color: var(--rz-base-100)" }))" />
             </RadzenStack>
-            <RadzenSwitch Value="@(ThemeService.Wcag == true)" Name="WCAG" Change="@(ThemeService.SetWcag)" />
+            <RadzenSwitch Value="@(ThemeService.Wcag ?? true)" Name="WCAG" Change="@(ThemeService.SetWcag)" />
         </RadzenStack>
         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.SpaceBetween" Gap="0.5rem" class="rz-mt-5">
             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.25rem">
@@ -143,6 +144,11 @@
         example = ExampleService.FindCurrent(new Uri(UriHelper.Uri));
 
         System.Threading.Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("en-US");
+    }
+
+    public void Dispose()
+    {
+        UriHelper.LocationChanged -= OnLocationChanged;
     }
 
     void OnLocationChanged(object sender, LocationChangedEventArgs args)

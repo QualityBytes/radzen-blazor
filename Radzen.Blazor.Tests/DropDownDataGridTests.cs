@@ -106,6 +106,46 @@ namespace Radzen.Blazor.Tests
         }
 
         [Fact]
+        public void DropDownDataGrid_SearchInput_HasComboboxAriaAttributes()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<string> { "Item1", "Item2" };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<string>>(parameters =>
+            {
+                parameters.Add(p => p.AllowFiltering, true);
+                parameters.Add(p => p.Data, data);
+            });
+
+            var searchInput = component.Find("input.rz-lookup-search-input");
+            var grid = component.Find("div[role='grid']");
+
+            Assert.Equal("combobox", searchInput.GetAttribute("role"));
+            Assert.Equal(grid.Id, searchInput.GetAttribute("aria-controls"));
+            Assert.Equal("grid", searchInput.GetAttribute("aria-haspopup"));
+            Assert.Equal("list", searchInput.GetAttribute("aria-autocomplete"));
+            Assert.NotNull(searchInput.GetAttribute("aria-expanded"));
+        }
+
+        [Fact]
+        public void DropDownDataGrid_EmbeddedGrid_IsNotTabbable()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<string> { "Item1", "Item2" };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<string>>(parameters =>
+            {
+                parameters.Add(p => p.Data, data);
+            });
+
+            var grid = component.Find("div[role='grid']");
+
+            Assert.Equal("-1", grid.GetAttribute("tabindex"));
+        }
+
+        [Fact]
         public void DropDownDataGrid_Renders_Placeholder()
         {
             using var ctx = new TestContext();
@@ -201,6 +241,109 @@ namespace Radzen.Blazor.Tests
         }
 
         [Fact]
+        public void DropDownDataGrid_Renders_Multiple_WithChips_SelectedItemsTitle()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<Customer>
+            {
+                new Customer { Id = 1, CompanyName = "Company1" },
+                new Customer { Id = 2, CompanyName = "Company2" },
+                new Customer { Id = 3, CompanyName = "Company3" }
+            };
+            var selectedItems = new List<int> { 1, 2 };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<IEnumerable<int>>>(parameters =>
+            {
+                parameters.Add(p => p.Multiple, true);
+                parameters.Add(p => p.Chips, true);
+                parameters.Add(p => p.TextProperty, "CompanyName");
+                parameters.Add(p => p.ValueProperty, "Id");
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.Value, selectedItems);
+            });
+
+            var wrapper = component.Find(".rz-dropdown-chips-wrapper");
+            Assert.Equal("Company1,Company2", wrapper.GetAttribute("title"));
+        }
+
+        [Fact]
+        public void DropDownDataGrid_Renders_Multiple_WithLabel_SelectedItemsTitle()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<Customer>
+            {
+                new Customer { Id = 1, CompanyName = "Company1" },
+                new Customer { Id = 2, CompanyName = "Company2" },
+                new Customer { Id = 3, CompanyName = "Company3" }
+            };
+            var selectedItems = new List<int> { 1, 2 };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<IEnumerable<int>>>(parameters =>
+            {
+                parameters.Add(p => p.Multiple, true);
+                parameters.Add(p => p.Chips, false);
+                parameters.Add(p => p.TextProperty, "CompanyName");
+                parameters.Add(p => p.ValueProperty, "Id");
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.Value, selectedItems);
+            });
+
+            var label = component.Find("label.rz-dropdown-label");
+            Assert.Equal("Company1,Company2", label.GetAttribute("title"));
+        }
+
+        [Fact]
+        public void DropDownDataGrid_DoesNotRender_Multiple_SelectedItemsTitle_WithoutTextProperty()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<string> { "Item1", "Item2", "Item3" };
+            var selectedItems = new List<string> { "Item1", "Item3" };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<IEnumerable<string>>>(parameters =>
+            {
+                parameters.Add(p => p.Multiple, true);
+                parameters.Add(p => p.Chips, true);
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.Value, selectedItems);
+            });
+
+            var wrapper = component.Find(".rz-dropdown-chips-wrapper");
+            Assert.False(wrapper.HasAttribute("title"));
+        }
+
+        [Fact]
+        public void DropDownDataGrid_Renders_Multiple_SelectedItemsTitle_CustomSeparator()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<Customer>
+            {
+                new Customer { Id = 1, CompanyName = "Company1" },
+                new Customer { Id = 2, CompanyName = "Company2" },
+                new Customer { Id = 3, CompanyName = "Company3" }
+            };
+            var selectedItems = new List<int> { 1, 2, 3 };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<IEnumerable<int>>>(parameters =>
+            {
+                parameters.Add(p => p.Multiple, true);
+                parameters.Add(p => p.Chips, false);
+                parameters.Add(p => p.Separator, "; ");
+                parameters.Add(p => p.MaxSelectedLabels, 1);
+                parameters.Add(p => p.TextProperty, "CompanyName");
+                parameters.Add(p => p.ValueProperty, "Id");
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.Value, selectedItems);
+            });
+
+            var label = component.Find("label.rz-dropdown-label");
+            Assert.Equal("Company1; Company2; Company3", label.GetAttribute("title"));
+        }
+
+        [Fact]
         public void DropDownDataGrid_Renders_AllowSorting()
         {
             using var ctx = new TestContext();
@@ -283,6 +426,212 @@ namespace Radzen.Blazor.Tests
             });
 
             Assert.Contains("rz-data-grid", component.Markup);
+        }
+
+        // Regression test for https://github.com/radzenhq/radzen-blazor/issues/2546
+        [Fact]
+        public void DropDownDataGrid_LoadData_ReceivesSorts_OnColumnHeaderClick()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            ctx.JSInterop.SetupModule("_content/Radzen.Blazor/Radzen.Blazor.js");
+
+            var data = new List<Customer>
+            {
+                new Customer { Id = 1, CompanyName = "Acme Corp", ContactName = "John Doe" }
+            };
+
+            LoadDataArgs capturedArgs = null;
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<int>>(parameters =>
+            {
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.Count, 1);
+                parameters.Add(p => p.TextProperty, "CompanyName");
+                parameters.Add(p => p.ValueProperty, "Id");
+                parameters.Add(p => p.AllowSorting, true);
+                parameters.Add(p => p.LoadData, args => { capturedArgs = args; });
+            });
+
+            component.Find(".rz-sortable-column").FirstElementChild.Click();
+
+            Assert.NotNull(capturedArgs);
+            Assert.NotNull(capturedArgs.Sorts);
+            Assert.Single(capturedArgs.Sorts);
+            Assert.Equal("CompanyName", capturedArgs.Sorts.First().Property);
+            Assert.Equal(SortOrder.Ascending, capturedArgs.Sorts.First().SortOrder);
+            Assert.Equal("CompanyName asc", capturedArgs.OrderBy);
+        }
+
+        [Fact]
+        public void DropDownDataGrid_LoadData_ReceivesFilter_OnSearchInputChange()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            ctx.JSInterop.SetupModule("_content/Radzen.Blazor/Radzen.Blazor.js");
+            ctx.JSInterop.Setup<string>("Radzen.getInputValue", _ => true).SetResult("foo");
+
+            var data = new List<Customer>
+            {
+                new Customer { Id = 1, CompanyName = "Acme Corp", ContactName = "John Doe" }
+            };
+
+            var loadDataCalls = new List<LoadDataArgs>();
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<int>>(parameters =>
+            {
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.Count, 1);
+                parameters.Add(p => p.TextProperty, "CompanyName");
+                parameters.Add(p => p.ValueProperty, "Id");
+                parameters.Add(p => p.AllowFiltering, true);
+                parameters.Add(p => p.LoadData, args => loadDataCalls.Add(args));
+            });
+
+            component.Find(".rz-lookup-search-input").Change("foo");
+
+            Assert.Contains(loadDataCalls, c => c.Filter == "foo");
+        }
+
+        [Fact]
+        public void DropDownDataGrid_Forwards_IsLoading_ToInnerDataGrid()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<string> { "Item1", "Item2" };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<string>>(parameters =>
+            {
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.IsLoading, true);
+            });
+
+            Assert.Contains("rz-datatable-loading", component.Markup);
+        }
+
+        [Fact]
+        public void DropDownDataGrid_Forwards_LoadingTemplate_ToInnerDataGrid()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<string> { "Item1", "Item2" };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<string>>(parameters =>
+            {
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.IsLoading, true);
+                parameters.Add(p => p.LoadingTemplate, b => b.AddMarkupContent(0, "<span class=\"loading-marker\">Loading...</span>"));
+            });
+
+            Assert.Contains("loading-marker", component.Markup);
+        }
+
+        [Fact]
+        public void DropDownDataGrid_OpenOnFocus_FocusThenClick_OpensPopupOnce()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<Customer>
+            {
+                new Customer { Id = 1, CompanyName = "Acme Corp" }
+            };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<int>>(parameters =>
+            {
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.TextProperty, "CompanyName");
+                parameters.Add(p => p.ValueProperty, "Id");
+                parameters.Add(p => p.OpenOnFocus, true);
+            });
+
+            var root = component.Find("div.rz-dropdown");
+            root.Focus(new Microsoft.AspNetCore.Components.Web.FocusEventArgs());
+            root.Click();
+
+            Assert.Equal(1, ctx.JSInterop.Invocations.Count(i => i.Identifier == "Radzen.openPopup"));
+            Assert.Equal(0, ctx.JSInterop.Invocations.Count(i => i.Identifier == "Radzen.closePopup"));
+        }
+
+        [Fact]
+        public void DropDownDataGrid_OpenOnFocus_ClickWhileOpen_ClosesPopup()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<Customer>
+            {
+                new Customer { Id = 1, CompanyName = "Acme Corp" }
+            };
+
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<int>>(parameters =>
+            {
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.TextProperty, "CompanyName");
+                parameters.Add(p => p.ValueProperty, "Id");
+                parameters.Add(p => p.OpenOnFocus, true);
+            });
+
+            var root = component.Find("div.rz-dropdown");
+            root.Focus(new Microsoft.AspNetCore.Components.Web.FocusEventArgs());
+            root.Click();
+            root.Click();
+
+            Assert.Equal(1, ctx.JSInterop.Invocations.Count(i => i.Identifier == "Radzen.openPopup"));
+            Assert.Equal(1, ctx.JSInterop.Invocations.Count(i => i.Identifier == "Radzen.closePopup"));
+        }
+
+        [Fact]
+        public void DropDownDataGrid_Multiple_CtrlA_SelectsAllItems()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<Customer>
+            {
+                new Customer { Id = 1, CompanyName = "Acme Corp" },
+                new Customer { Id = 2, CompanyName = "Tech Inc" }
+            };
+
+            IEnumerable<int> value = null;
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<IEnumerable<int>>>(parameters =>
+            {
+                parameters.Add(p => p.Multiple, true);
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.TextProperty, "CompanyName");
+                parameters.Add(p => p.ValueProperty, "Id");
+                parameters.Add(p => p.ValueChanged, v => value = v);
+            });
+
+            var root = component.Find("div.rz-dropdown");
+            root.KeyDown(new Microsoft.AspNetCore.Components.Web.KeyboardEventArgs { Key = "a", Code = "KeyA", CtrlKey = true });
+
+            Assert.Equal(new[] { 1, 2 }, value);
+        }
+
+        [Fact]
+        public void DropDownDataGrid_Multiple_CtrlA_DoesNothingWhenSelectAllNotAllowed()
+        {
+            using var ctx = new TestContext();
+            ctx.JSInterop.Mode = JSRuntimeMode.Loose;
+            var data = new List<Customer>
+            {
+                new Customer { Id = 1, CompanyName = "Acme Corp" },
+                new Customer { Id = 2, CompanyName = "Tech Inc" }
+            };
+
+            IEnumerable<int> value = null;
+            var component = ctx.RenderComponent<RadzenDropDownDataGrid<IEnumerable<int>>>(parameters =>
+            {
+                parameters.Add(p => p.Multiple, true);
+                parameters.Add(p => p.AllowSelectAll, false);
+                parameters.Add(p => p.Data, data);
+                parameters.Add(p => p.TextProperty, "CompanyName");
+                parameters.Add(p => p.ValueProperty, "Id");
+                parameters.Add(p => p.ValueChanged, v => value = v);
+            });
+
+            var root = component.Find("div.rz-dropdown");
+            root.KeyDown(new Microsoft.AspNetCore.Components.Web.KeyboardEventArgs { Key = "a", Code = "KeyA", CtrlKey = true });
+
+            Assert.Null(value);
         }
     }
 }

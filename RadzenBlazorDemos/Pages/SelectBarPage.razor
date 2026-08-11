@@ -1,15 +1,10 @@
-﻿@page "/selectbar"
-@page "/docs/guides/components/selectbar.html"
+@page "/selectbar"
 
 <RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8">
-    SelectBar
+    Blazor SelectBar
 </RadzenText>
 <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.P" class="rz-pb-4">
-    Demonstration and configuration of the Radzen Blazor <strong>SelectBar</strong> component.
-</RadzenText>
-
-<RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.P" class="rz-pb-4">
-    These demos showcase a segmented button bar with two-way data binding, single or multiple selection modes, data-bound items, statically declared items, programmatically populated items with disabled states, icon and image support, custom templates, configurable sizes, and horizontal/vertical orientation options.
+    The Blazor SelectBar is a button-group selector for single or multiple choices, with icons and templates.
 </RadzenText>
 
 <RadzenText Anchor="selectbar#get-set-value" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-8">
@@ -134,8 +129,11 @@
 @code {
     public List<KeyboardShortcut> shortcuts = new()
     {
-        new KeyboardShortcut { Key = "Tab", Action = "Navigate to a SelectBar item." },
-        new KeyboardShortcut { Key = "Shift + Tab", Action = "Navigate to a previous SelectBar item." },
+        new KeyboardShortcut { Key = "Tab", Action = "Move focus into the SelectBar." },
+        new KeyboardShortcut { Key = "Left or Up Arrow", Action = "Move focus to the previous item, wrapping from the first to the last item. In single selection mode the newly focused item is also selected." },
+        new KeyboardShortcut { Key = "Right or Down Arrow", Action = "Move focus to the next item, wrapping from the last to the first item. In single selection mode the newly focused item is also selected." },
+        new KeyboardShortcut { Key = "Home", Action = "Move focus to the first item. In single selection mode the item is also selected." },
+        new KeyboardShortcut { Key = "End", Action = "Move focus to the last item. In single selection mode the item is also selected." },
         new KeyboardShortcut { Key = "Space or Enter", Action = "Select the focused SelectBar item." },
         new KeyboardShortcut { Key = "Space or Enter with multiple selection enabled", Action = "Toggle selection of the focused SelectBar item." }
     };

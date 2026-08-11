@@ -1,4 +1,4 @@
-﻿using Radzen;
+using Radzen;
 using Radzen.Blazor;
 using System;
 using System.Collections;
@@ -8,6 +8,7 @@ using System.Globalization;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 
 namespace Radzen
@@ -17,12 +18,15 @@ namespace Radzen
     /// </summary>
     public static class QueryableExtension
     {
+        private const string ReflectionWarning = TrimMessages.DynamicLinqReflection;
+
         static Expression notNullCheck(Expression property) => Nullable.GetUnderlyingType(property.Type) != null || property.Type == typeof(string) ?
             Expression.Coalesce(property, property.Type == typeof(string) ? Expression.Constant(string.Empty) : Expression.Constant(null, property.Type)) : property;
 
         /// <summary>
         /// Projects each element of a sequence into a collection of property values.
         /// </summary>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable Select(this IQueryable source, string propertyName)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -41,10 +45,72 @@ namespace Radzen
             return source.Provider.CreateQuery(selectExpression);
         }
 
+        /// <summary>
+        /// Projects each element of a sequence into a collection of property values.
+        /// </summary>
+        [RequiresUnreferencedCode(ReflectionWarning)]
+        public static IQueryable Select(this IQueryable source, IEnumerable<string> propertyNames)
+        {
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(propertyNames);
+
+            var parameter = Expression.Parameter(source.ElementType, "x");
+
+            var bindings = new List<MemberBinding>();
+            var allProperties = source.ElementType.GetProperties();
+
+            foreach (var property in allProperties.Where(p => propertyNames.Contains(p.Name)))
+            {
+                bindings.Add(Expression.Bind(property, Expression.Property(parameter, property)));
+            }
+
+            var body = Expression.MemberInit(Expression.New(source.ElementType), bindings);
+
+            var delegateType = typeof(Func<,>).MakeGenericType(source.ElementType, source.ElementType);
+
+            var lambda = Expression.Lambda(delegateType, body, parameter);
+
+            var selectExpression = Expression.Call(typeof(Queryable),
+                nameof(Queryable.Select), [source.ElementType, source.ElementType], source.Expression,
+                    Expression.Quote(lambda));
+
+            return source.Provider.CreateQuery(selectExpression);
+        }
+
+        /// <summary>
+        /// Projects each element of a sequence into a collection of property values.
+        /// </summary>
+        [RequiresUnreferencedCode(ReflectionWarning)]
+        public static IQueryable<T> Select<T>(this IQueryable<T> source, IEnumerable<string> propertyNames)
+        {
+            ArgumentNullException.ThrowIfNull(source);
+            ArgumentNullException.ThrowIfNull(propertyNames);
+
+            var parameter = Expression.Parameter(typeof(T), "x");
+
+            var bindings = new List<MemberBinding>();
+            var allProperties = typeof(T).GetProperties();
+
+            foreach (var property in allProperties.Where(p => propertyNames.Contains(p.Name)))
+            {
+                bindings.Add(Expression.Bind(property, Expression.Property(parameter, property)));
+            }
+
+            var body = Expression.MemberInit(Expression.New(typeof(T)), bindings);
+
+            var lambda = Expression.Lambda<Func<T, T>>(body, parameter);
+
+            var selectExpression = Expression.Call(typeof(Queryable),
+                nameof(Queryable.Select), [typeof(T), typeof(T)], source.Expression,
+                    Expression.Quote(lambda));
+
+            return source.Provider.CreateQuery<T>(selectExpression);
+        }
 
         /// <summary>
         /// Projects each element of a sequence to an IEnumerable and flattens the resulting sequences into one sequence.
         /// </summary>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable SelectMany(this IQueryable source, string propertyName)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -73,28 +139,45 @@ namespace Radzen
         /// <summary>
         /// Projects each element of a sequence to an IEnumerable and flattens the resulting sequences into one sequence.
         /// </summary>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable<GroupResult> GroupByMany<T>(this IQueryable<T> source, string[] properties)
         {
             ArgumentNullException.ThrowIfNull(source);
             ArgumentNullException.ThrowIfNull(properties);
 
             var parameter = Expression.Parameter(source.ElementType, "x");
+            var expressions = properties
+                .Select(p => Expression.Lambda<Func<T, object>>(Expression.Convert(GetNestedPropertyExpression(parameter, p), typeof(object)), parameter))
+                .ToArray();
 
-            return GroupByMany(source,
-                properties.Select(p => Expression.Lambda<Func<T, object>>(Expression.Convert(GetNestedPropertyExpression(parameter, p), typeof(object)), parameter).Compile()).ToArray(),
-                    0);
+            return GroupByMany(source, expressions, 0);
         }
 
-        private static IQueryable<GroupResult> GroupByMany<T>(IEnumerable<T> source, Func<T, object>[] lambdas, int index)
+        [RequiresUnreferencedCode(ReflectionWarning)]
+        private static IQueryable<GroupResult> GroupByMany<T>(IQueryable<T> source, Expression<Func<T, object>>[] expressions, int index)
         {
-            return source.GroupBy(lambdas[index]).Select(
-                g => new GroupResult
-                {
-                    Key = g.Key,
-                    Count = g.Count(),
-                    Items = g,
-                    Subgroups = index < lambdas.Length - 1 ? GroupByMany(g, lambdas, index + 1) : null
-                }).AsQueryable();
+            if (index < expressions.Length - 1)
+            {
+                // Intermediate level: use IQueryable GroupBy, then AsEnumerable to allow recursive C# calls
+                return source.GroupBy(expressions[index])
+                    .AsEnumerable()
+                    .Select(g => new GroupResult
+                    {
+                        Key = g.Key,
+                        Count = g.Count(),
+                        Items = null,
+                        Subgroups = GroupByMany(g.AsQueryable(), expressions, index + 1)
+                    }).AsQueryable();
+            }
+
+            // Last (or only) level: pure IQueryable chain, no compilation or materialization
+            return source.GroupBy(expressions[index]).Select(g => new GroupResult
+            {
+                Key = g.Key,
+                Count = g.Count(),
+                Items = g,
+                Subgroups = null
+            });
         }
 
         internal static string RemoveVariableReference(string expression)
@@ -116,6 +199,7 @@ namespace Radzen
         /// Sorts the elements of a sequence in ascending or descending order according to a key.
         /// </summary>
         /// <returns>A <see cref="IQueryable{T}"/> whose elements are sorted according to the specified <paramref name="selector"/>.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IOrderedQueryable<T> OrderBy<T>(this IQueryable<T> source, string? selector = null)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -156,6 +240,7 @@ namespace Radzen
         /// Sorts the elements of a sequence in ascending or descending order according to a key.
         /// </summary>
         /// <returns>A <see cref="IQueryable"/> whose elements are sorted according to the specified <paramref name="selector"/>.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable OrderBy(this IQueryable source, string? selector = null)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -200,6 +285,7 @@ namespace Radzen
         /// </summary>
         /// <param name="source">The <see cref="IQueryable"/> to return the first element of.</param>
         /// <returns>default if source is empty; otherwise, the first element in source.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static dynamic FirstOrDefault(this IQueryable source)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -217,6 +303,7 @@ namespace Radzen
         /// </summary>
         /// <param name="source">The <see cref="IQueryable"/> to return the last element of.</param>
         /// <returns>default if source is empty; otherwise, the last element in source.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static dynamic LastOrDefault(this IQueryable source)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -235,6 +322,7 @@ namespace Radzen
         /// <param name="source">The <see cref="IQueryable"/> that contains the elements to be converted.</param>
         /// <param name="type">The type to convert the elements of source to.</param>
         /// <returns>An <see cref="IQueryable"/> that contains each element of the source sequence converted to the specified type.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable Cast(this IQueryable source, Type type)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -255,6 +343,7 @@ namespace Radzen
         /// <param name="source">The <see cref="IQueryable"/> that contains the elements to be summed.</param>
         /// <param name="type">The type to cast the elements of source to.</param>
         /// <returns>The result.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static dynamic Sum(this IQueryable source, Type type)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -274,6 +363,7 @@ namespace Radzen
         /// <param name="source">The <see cref="IQueryable"/> that contains the elements to be used for average calculation.</param>
         /// <param name="type">The type to cast the elements of source to.</param>
         /// <returns>The result.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static dynamic Average(this IQueryable source, Type type)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -297,6 +387,7 @@ namespace Radzen
         /// <param name="source">The <see cref="IQueryable"/> that contains the elements to be used to get the minimum value.</param>
         /// <param name="type">The type to cast the elements of source to.</param>
         /// <returns>The result.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static dynamic Min(this IQueryable source, Type type)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -305,7 +396,8 @@ namespace Radzen
             var methodInfo = typeof(Queryable)
                 .GetTypeInfo()
                 .GetDeclaredMethods(nameof(Queryable.Min))
-                .First(mi => mi.GetParameters().Length == 1 && mi.ReturnType == type);
+                .First(mi => mi.IsGenericMethod && mi.GetParameters().Length == 1)
+                .MakeGenericMethod(type);
 
             return source.Provider.Execute(Expression.Call(null, methodInfo, source.Expression))!;
         }
@@ -316,17 +408,19 @@ namespace Radzen
         /// <param name="source">The <see cref="IQueryable"/> that contains the elements to be used to get the maximum value.</param>
         /// <param name="type">The type to cast the elements of source to.</param>
         /// <returns>The result.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static dynamic Max(this IQueryable source, Type type)
         {
             ArgumentNullException.ThrowIfNull(source);
             ArgumentNullException.ThrowIfNull(type);
 
-            var maxMethod = typeof(Queryable).GetTypeInfo().GetDeclaredMethods(nameof(Queryable.Max)).FirstOrDefault(mi => mi.GetParameters().Length == 1 && mi.ReturnType == type);
-            if (maxMethod == null)
-            {
-                throw new InvalidOperationException($"Max method not found for type {type}");
-            }
-            return source.Provider.Execute(Expression.Call(null, maxMethod, source.Expression))!;
+            var methodInfo = typeof(Queryable)
+                .GetTypeInfo()
+                .GetDeclaredMethods(nameof(Queryable.Max))
+                .First(mi => mi.IsGenericMethod && mi.GetParameters().Length == 1)
+                .MakeGenericMethod(type);
+
+            return source.Provider.Execute(Expression.Call(null, methodInfo, source.Expression))!;
         }
 
         /// <summary>
@@ -334,6 +428,7 @@ namespace Radzen
         /// </summary>
         /// <param name="source">The sequence to remove duplicate elements from.</param>
         /// <returns>An <see cref="IQueryable"/> that contains distinct elements from the source sequence.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable Distinct(this IQueryable source)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -352,6 +447,7 @@ namespace Radzen
         /// <summary>
         /// Filters using the specified filter descriptors.
         /// </summary>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable Where(
             this IQueryable source,
             IEnumerable<FilterDescriptor> filters,
@@ -379,6 +475,7 @@ namespace Radzen
         /// <summary>
         /// Filters using the specified filter descriptors.
         /// </summary>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable<T> Where<T>(this IQueryable<T> source, IEnumerable<FilterDescriptor> filters,
             LogicalFilterOperator logicalFilterOperator, FilterCaseSensitivity filterCaseSensitivity)
         {
@@ -392,7 +489,9 @@ namespace Radzen
             var filterList = filters as ICollection<FilterDescriptor> ?? filters.ToList();
 
             if (filterList.Count == 0)
+            {
                 return source;
+            }
 
             var parameter = Expression.Parameter(typeof(T), "x");
             Expression? combinedExpression = null;
@@ -400,7 +499,10 @@ namespace Radzen
             foreach (var filter in filterList)
             {
                 var expression = GetExpression<T>(parameter, filter, filterCaseSensitivity, filter.Type ?? typeof(object));
-                if (expression == null) continue;
+                if (expression == null)
+                {
+                    continue;
+                }
 
                 combinedExpression = combinedExpression == null
                     ? expression
@@ -410,90 +512,188 @@ namespace Radzen
             }
 
             if (combinedExpression == null)
+            {
                 return source;
+            }
 
             var lambda = Expression.Lambda<Func<T, bool>>(combinedExpression!, parameter);
 
             return source.Where(lambda);
         }
 
+        [RequiresUnreferencedCode(ReflectionWarning)]
         internal static Expression GetNestedPropertyExpression(Expression expression, string property, Type? type = null)
         {
+            ArgumentNullException.ThrowIfNull(expression);
+            if (string.IsNullOrWhiteSpace(property))
+            {
+                return Expression.Constant(null, typeof(object));
+            }
+
             var parts = property.Split(separator, 2);
-            string currentPart = parts[0];
+            var currentPart = parts[0];
+
+            static Expression BuildIsNull(Expression expr)
+            {
+                var underlying = Nullable.GetUnderlyingType(expr.Type);
+                if (underlying != null)
+                {
+                    return Expression.Not(Expression.Property(expr, "HasValue"));
+                }
+
+                if (!expr.Type.IsValueType)
+                {
+                    return Expression.Equal(expr, Expression.Constant(null, expr.Type));
+                }
+
+                return Expression.Constant(false);
+            }
+
+            static Expression UnwrapNullableIfNeeded(Expression expr)
+            {
+                return Nullable.GetUnderlyingType(expr.Type) != null
+                    ? Expression.Property(expr, "Value")
+                    : expr;
+            }
+
+            static Expression AccessMember(Expression instance, string memberName)
+            {
+                var t = instance.Type;
+
+                if (t.IsInterface)
+                {
+                    var declaring =
+                        new[] { t }.Concat(t.GetInterfaces())
+                            .FirstOrDefault(i => i.GetProperty(memberName) != null);
+
+                    if (declaring == null)
+                    {
+                        throw new InvalidOperationException($"Member '{memberName}' not found on interface '{t}'.");
+                    }
+
+                    return Expression.Property(instance, declaring, memberName);
+                }
+
+                try
+                {
+                    return Expression.PropertyOrField(instance, memberName);
+                }
+                catch (AmbiguousMatchException)
+                {
+                    var prop = t.GetProperty(memberName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy);
+                    if (prop != null)
+                    {
+                        return Expression.Property(instance, prop);
+                    }
+
+                    var field = t.GetField(memberName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy);
+                    if (field != null)
+                    {
+                        return Expression.Field(instance, field);
+                    }
+
+                    throw;
+                }
+            }
+
+            static Expression NullPropagate(Expression parent, Expression accessed)
+            {
+                var isNull = BuildIsNull(parent);
+
+                var whenNull = Expression.Default(accessed.Type);
+
+                return Expression.Condition(isNull, whenNull, accessed);
+            }
+
+            // Skip null propagation for ParameterExpression (the root LINQ parameter is never null).
+            // Adding a null check like `x == null ? default : x.Property` on the root parameter
+            // causes EF Core to fail for keyless entity types (e.g. SQL views) because it cannot
+            // translate `==` on entities without a primary key.
+            var shouldNullPropagate = expression is not ParameterExpression;
+
             Expression member;
 
-            if (expression.Type.IsGenericType && typeof(IDictionary<,>).IsAssignableFrom(expression.Type.GetGenericTypeDefinition()) ||
-                typeof(IDictionary).IsAssignableFrom(expression.Type) || typeof(System.Data.DataRow).IsAssignableFrom(expression.Type))
+            var parentForAccess = UnwrapNullableIfNeeded(expression);
+
+            if ((parentForAccess.Type.IsGenericType && typeof(IDictionary<,>).IsAssignableFrom(parentForAccess.Type.GetGenericTypeDefinition())) ||
+                typeof(IDictionary).IsAssignableFrom(parentForAccess.Type) ||
+                typeof(System.Data.DataRow).IsAssignableFrom(parentForAccess.Type))
             {
                 var key = currentPart.Split('"')[1];
                 var typeString = currentPart.Split('(')[0];
 
-                var indexer = typeof(System.Data.DataRow).IsAssignableFrom(expression.Type) ?
-                    Expression.Property(expression, expression.Type.GetProperty("Item", new[] { typeof(string) })!, Expression.Constant(key)) :
-                        Expression.Property(expression, expression.Type.GetProperty("Item")!, Expression.Constant(key));
-                member = Expression.Convert(
-                    indexer,
-                    parts.Length > 1 ? indexer.Type : type ?? Type.GetType(typeString.EndsWith('?') ? $"System.Nullable`1[System.{typeString.TrimEnd('?')}]" : $"System.{typeString}") ?? typeof(object));
+                var indexer =
+                    typeof(System.Data.DataRow).IsAssignableFrom(parentForAccess.Type)
+                        ? Expression.Property(parentForAccess, parentForAccess.Type.GetProperty("Item", new[] { typeof(string) })!, Expression.Constant(key))
+                        : Expression.Property(parentForAccess, parentForAccess.Type.GetProperty("Item")!, Expression.Constant(key));
+
+                var targetType =
+                    parts.Length > 1
+                        ? indexer.Type
+                        : type
+                            ?? Type.GetType(
+                                typeString.EndsWith('?')
+                                    ? $"System.Nullable`1[System.{typeString.TrimEnd('?')}]"
+                                    : $"System.{typeString}"
+                            )
+                            ?? typeof(object);
+
+                member = Expression.Convert(indexer, targetType);
+
+                member = shouldNullPropagate ? NullPropagate(expression, member) : member;
             }
-            else if (currentPart.Contains('[', StringComparison.Ordinal)) // Handle array or list indexing
+
+            else if (currentPart.Contains('[', StringComparison.Ordinal))
             {
                 var indexStart = currentPart.IndexOf('[', StringComparison.Ordinal);
                 var propertyName = currentPart.Substring(0, indexStart);
                 var indexString = currentPart.Substring(indexStart + 1, currentPart.Length - indexStart - 2);
 
-                member = Expression.PropertyOrField(expression, propertyName);
-                if (int.TryParse(indexString, out int index))
-                {
-                    if (member.Type.IsArray)
-                    {
-                        member = Expression.ArrayIndex(member, Expression.Constant(index));
-                    }
-                    else if (member.Type.IsGenericType &&
-                             (member.Type.GetGenericTypeDefinition() == typeof(List<>) ||
-                              typeof(IList<>).IsAssignableFrom(member.Type.GetGenericTypeDefinition())))
-                    {
-                        var itemProperty = member.Type.GetProperty("Item");
-                        if (itemProperty != null)
-                        {
-                            member = Expression.Property(member, itemProperty, Expression.Constant(index));
-                        }
-                    }
-                }
-                else
+                var collection = AccessMember(parentForAccess, propertyName);
+                collection = shouldNullPropagate ? NullPropagate(expression, collection) : collection;
+
+                if (!int.TryParse(indexString, out var index))
                 {
                     throw new ArgumentException($"Invalid index format: {indexString}");
                 }
-            }
-            else if (expression != null && expression.Type != null && expression.Type.IsInterface)
-            {
-                member = Expression.Property(expression,
-                    new[] { expression.Type }.Concat(expression.Type.GetInterfaces()).FirstOrDefault(t => t.GetProperty(currentPart) != null)!,
-                    currentPart
-                );
+
+                var underlyingCollection = Nullable.GetUnderlyingType(collection.Type) != null
+                    ? Expression.Property(collection, "Value")
+                    : collection;
+
+                Expression indexed;
+                if (underlyingCollection.Type.IsArray)
+                {
+                    indexed = Expression.ArrayIndex(underlyingCollection, Expression.Constant(index));
+                }
+                else
+                {
+                    var itemProp = underlyingCollection.Type.GetProperty("Item");
+                    if (itemProp == null)
+                    {
+                        throw new InvalidOperationException($"Type '{underlyingCollection.Type}' has no indexer 'Item'.");
+                    }
+
+                    indexed = Expression.Property(underlyingCollection, itemProp, Expression.Constant(index));
+                }
+
+                member = NullPropagate(collection, indexed);
             }
             else
             {
-            if (expression == null || string.IsNullOrEmpty(currentPart))
+                var accessed = AccessMember(parentForAccess, currentPart);
+                member = shouldNullPropagate ? NullPropagate(expression, accessed) : accessed;
+            }
+
+            if (parts.Length > 1)
             {
-                return Expression.Constant(null, typeof(object));
+                return GetNestedPropertyExpression(member, parts[1], type);
             }
 
-            var p = expression.Type?.GetProperty(currentPart, BindingFlags.Public | BindingFlags.Instance);
-            member = p != null ? Expression.Property(expression, p) : Expression.PropertyOrField(expression, currentPart);
-            }
-
-            if (expression != null && expression.Type != null && expression.Type.IsValueType && Nullable.GetUnderlyingType(expression.Type) == null)
-            {
-                expression = Expression.Convert(expression, typeof(object));
-            }
-
-            return parts.Length > 1 ? GetNestedPropertyExpression(member, parts[1], type) :
-                (Nullable.GetUnderlyingType(member.Type) != null || member.Type == typeof(string)) ?
-                    expression != null ? Expression.Condition(Expression.Equal(expression, Expression.Constant(null)), Expression.Constant(null, member.Type), member) : member :
-                    member;
+            return member;
         }
 
+        [RequiresUnreferencedCode(ReflectionWarning)]
         internal static Expression GetExpression<T>(ParameterExpression parameter, FilterDescriptor filter, FilterCaseSensitivity filterCaseSensitivity, Type type)
         {
             Type? valueType = filter.FilterValue != null ? filter.FilterValue.GetType() : null;
@@ -551,6 +751,8 @@ namespace Radzen
             }
 
             var constant = Expression.Constant(constantValue, constantType);
+
+            var rawProperty = property;
 
             if (caseInsensitive && !isEnumerable)
             {
@@ -612,10 +814,10 @@ namespace Radzen
                         Expression.Call(typeof(Enumerable), nameof(Enumerable.Except), new Type[] { collectionItemType! }, constant, notNullCheck(property))) : Expression.Constant(true),
                 FilterOperator.StartsWith => Expression.Call(notNullCheck(property), typeof(string).GetMethod("StartsWith", new[] { typeof(string) })!, constant),
                 FilterOperator.EndsWith => Expression.Call(notNullCheck(property), typeof(string).GetMethod("EndsWith", new[] { typeof(string) })!, constant),
-                FilterOperator.IsNull => Expression.Equal(property, Expression.Constant(null, property.Type)),
-                FilterOperator.IsNotNull => Expression.NotEqual(property, Expression.Constant(null, property.Type)),
-                FilterOperator.IsEmpty => Expression.Equal(property, Expression.Constant(String.Empty)),
-                FilterOperator.IsNotEmpty => Expression.NotEqual(property, Expression.Constant(String.Empty)),
+                FilterOperator.IsNull => Expression.Equal(rawProperty, Expression.Constant(null, rawProperty.Type)),
+                FilterOperator.IsNotNull => Expression.NotEqual(rawProperty, Expression.Constant(null, rawProperty.Type)),
+                FilterOperator.IsEmpty => Expression.Equal(rawProperty, Expression.Constant(String.Empty)),
+                FilterOperator.IsNotEmpty => Expression.NotEqual(rawProperty, Expression.Constant(String.Empty)),
                 _ => null
             };
 
@@ -630,24 +832,29 @@ namespace Radzen
             }
 
         Expression? secondExpression = null;
-            if (secondConstant != null)
+            var secondIsNullOrEmptyOperator = filter.SecondFilterOperator == FilterOperator.IsNull
+                || filter.SecondFilterOperator == FilterOperator.IsNotNull
+                || filter.SecondFilterOperator == FilterOperator.IsEmpty
+                || filter.SecondFilterOperator == FilterOperator.IsNotEmpty;
+
+            if (secondConstant != null || secondIsNullOrEmptyOperator)
             {
                 secondExpression = filter.SecondFilterOperator switch
                 {
-                    FilterOperator.Equals => Expression.Equal(notNullCheck(property), secondConstant),
-                    FilterOperator.NotEquals => Expression.NotEqual(notNullCheck(property), secondConstant),
-                    FilterOperator.LessThan => Expression.LessThan(notNullCheck(property), secondConstant),
-                    FilterOperator.LessThanOrEquals => Expression.LessThanOrEqual(notNullCheck(property), secondConstant),
-                    FilterOperator.GreaterThan => Expression.GreaterThan(notNullCheck(property), secondConstant),
-                    FilterOperator.GreaterThanOrEquals => Expression.GreaterThanOrEqual(notNullCheck(property), secondConstant),
-                    FilterOperator.Contains => Expression.Call(notNullCheck(property), typeof(string).GetMethod("Contains", new[] { typeof(string) })!, secondConstant),
-                    FilterOperator.DoesNotContain => Expression.Not(Expression.Call(notNullCheck(property), property.Type.GetMethod("Contains", new[] { typeof(string) })!, secondConstant)),
-                    FilterOperator.StartsWith => Expression.Call(notNullCheck(property), typeof(string).GetMethod("StartsWith", new[] { typeof(string) })!, secondConstant),
-                    FilterOperator.EndsWith => Expression.Call(notNullCheck(property), typeof(string).GetMethod("EndsWith", new[] { typeof(string) })!, secondConstant),
-                    FilterOperator.IsNull => Expression.Equal(property, Expression.Constant(null, property.Type)),
-                    FilterOperator.IsNotNull => Expression.NotEqual(property, Expression.Constant(null, property.Type)),
-                    FilterOperator.IsEmpty => Expression.Equal(property, Expression.Constant(String.Empty)),
-                    FilterOperator.IsNotEmpty => Expression.NotEqual(property, Expression.Constant(String.Empty)),
+                    FilterOperator.Equals => Expression.Equal(notNullCheck(property), secondConstant!),
+                    FilterOperator.NotEquals => Expression.NotEqual(notNullCheck(property), secondConstant!),
+                    FilterOperator.LessThan => Expression.LessThan(notNullCheck(property), secondConstant!),
+                    FilterOperator.LessThanOrEquals => Expression.LessThanOrEqual(notNullCheck(property), secondConstant!),
+                    FilterOperator.GreaterThan => Expression.GreaterThan(notNullCheck(property), secondConstant!),
+                    FilterOperator.GreaterThanOrEquals => Expression.GreaterThanOrEqual(notNullCheck(property), secondConstant!),
+                    FilterOperator.Contains => Expression.Call(notNullCheck(property), typeof(string).GetMethod("Contains", new[] { typeof(string) })!, secondConstant!),
+                    FilterOperator.DoesNotContain => Expression.Not(Expression.Call(notNullCheck(property), property.Type.GetMethod("Contains", new[] { typeof(string) })!, secondConstant!)),
+                    FilterOperator.StartsWith => Expression.Call(notNullCheck(property), typeof(string).GetMethod("StartsWith", new[] { typeof(string) })!, secondConstant!),
+                    FilterOperator.EndsWith => Expression.Call(notNullCheck(property), typeof(string).GetMethod("EndsWith", new[] { typeof(string) })!, secondConstant!),
+                    FilterOperator.IsNull => Expression.Equal(rawProperty, Expression.Constant(null, rawProperty.Type)),
+                    FilterOperator.IsNotNull => Expression.NotEqual(rawProperty, Expression.Constant(null, rawProperty.Type)),
+                    FilterOperator.IsEmpty => Expression.Equal(rawProperty, Expression.Constant(String.Empty)),
+                    FilterOperator.IsNotEmpty => Expression.NotEqual(rawProperty, Expression.Constant(String.Empty)),
                     _ => null
                 };
             }
@@ -729,6 +936,7 @@ namespace Radzen
         /// </summary>
         /// <param name="query">The query.</param>
         /// <returns>IList.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IList ToList(IQueryable query)
         {
             ArgumentNullException.ThrowIfNull(query);
@@ -754,6 +962,7 @@ namespace Radzen
         /// <typeparam name="T"></typeparam>
         /// <param name="columns">The columns.</param>
         /// <returns>System.String.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static string ToFilterString<T>(this IEnumerable<RadzenDataGridColumn<T>> columns) where T : notnull
         {
             Func<RadzenDataGridColumn<T>, bool> canFilter = (c) => c.Filterable && c.FilterPropertyType != null &&
@@ -799,7 +1008,10 @@ namespace Radzen
                     foreach (var filter in filters)
                     {
                         var expression = GetExpression<T>(parameter, filter, gridFilterCaseSensitivity, filter.Type ?? typeof(object));
-                        if (expression == null) continue;
+                        if (expression == null)
+                        {
+                            continue;
+                        }
 
                         combinedExpression = combinedExpression == null
                             ? expression
@@ -837,11 +1049,12 @@ namespace Radzen
         /// <typeparam name="T">The type that is being filtered</typeparam>
         /// <param name="dataFilter">The RadzenDataFilter component</param>
         /// <returns>A Linq-compatible filter string</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static string ToFilterString<T>(this RadzenDataFilter<T> dataFilter)
         {
             ArgumentNullException.ThrowIfNull(dataFilter);
             Func<CompositeFilterDescriptor, bool> canFilter = (c) => dataFilter.properties.Where(col => col.Property == c.Property).FirstOrDefault()?.FilterPropertyType != null &&
-                           (!string.IsNullOrEmpty(c.FilterValue as string)
+                           (!(c.FilterValue == null || (c.FilterValue as string)?.Length == 0)
                             || c.FilterOperator == FilterOperator.IsNotNull || c.FilterOperator == FilterOperator.IsNull
                             || c.FilterOperator == FilterOperator.IsEmpty || c.FilterOperator == FilterOperator.IsNotEmpty)
                            && c.Property != null;
@@ -889,13 +1102,14 @@ namespace Radzen
         /// <param name="logicalFilterOperator">The LogicalFilterOperator</param>
         /// <param name="filterCaseSensitivity">The FilterCaseSensitivity</param>
         /// <returns>A Linq-compatible filter string</returns>
-        public static string ToFilterString<T>(this IEnumerable<CompositeFilterDescriptor> filters, 
+        [RequiresUnreferencedCode(ReflectionWarning)]
+        public static string ToFilterString<T>(this IEnumerable<CompositeFilterDescriptor> filters,
             LogicalFilterOperator logicalFilterOperator = LogicalFilterOperator.And,
             FilterCaseSensitivity filterCaseSensitivity = FilterCaseSensitivity.Default)
         {
             ArgumentNullException.ThrowIfNull(filters);
-            Func<CompositeFilterDescriptor, bool> canFilter = (c) => 
-                           (!string.IsNullOrEmpty(c.FilterValue as string)
+            Func<CompositeFilterDescriptor, bool> canFilter = (c) =>
+                           (!(c.FilterValue == null || (c.FilterValue as string)?.Length == 0)
                             || c.FilterOperator == FilterOperator.IsNotNull || c.FilterOperator == FilterOperator.IsNull
                             || c.FilterOperator == FilterOperator.IsEmpty || c.FilterOperator == FilterOperator.IsNotEmpty)
                            && c.Property != null;
@@ -943,6 +1157,7 @@ namespace Radzen
         /// <param name="filterValue">The specific value to filter by</param>
         /// <param name="columnFilterOperator">The operator used to compare to <paramref name="filterValue"/></param>
         /// <returns>System.String.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         internal static string GetColumnODataFilter<T>(RadzenDataGridColumn<T> column, object? filterValue, FilterOperator columnFilterOperator) where T : notnull
         {
         var filterProperty = column.GetFilterProperty();
@@ -1023,8 +1238,36 @@ namespace Radzen
             {
                 var enumerableValue = ((IEnumerable)(filterValue != null ? filterValue : Enumerable.Empty<object>())).AsQueryable();
 
+                var elementType = enumerableValue.ElementType;
+                var isOData = column.Grid.IsOData();
+                var isDateTimeElement = isOData && (elementType == typeof(DateTime) || elementType == typeof(DateTime?)
+                    || elementType == typeof(DateTimeOffset) || elementType == typeof(DateTimeOffset?));
+                var isDateOnlyElement = isOData && (elementType == typeof(DateOnly) || elementType == typeof(DateOnly?));
+
+                Func<object, string> formatElement = item =>
+                {
+                    if (item is DateTimeOffset dto)
+                    {
+                        return dto.UtcDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ", CultureInfo.InvariantCulture);
+                    }
+
+                    if (item is DateTime dt)
+                    {
+                        return dt.ToString("yyyy-MM-ddTHH:mm:ss.fffZ", CultureInfo.InvariantCulture);
+                    }
+
+                    if (item is DateOnly d)
+                    {
+                        return d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                    }
+
+                    return item?.ToString() ?? "";
+                };
+
                 var enumerableValueAsString = "(" + String.Join(",",
-                        (enumerableValue.ElementType == typeof(string) ? enumerableValue.Cast<string>().Select(i => $@"'{i}'").Cast<object>() : enumerableValue.Cast<object>())) + ")";
+                        elementType == typeof(string) ? enumerableValue.Cast<string>().Select(i => $@"'{i}'").Cast<object>()
+                        : (isDateTimeElement || isDateOnlyElement) ? enumerableValue.Cast<object>().Select(i => (object)formatElement(i))
+                        : enumerableValue.Cast<object>()) + ")";
 
                 var enumerableValueAsStringOrForAny = String.Join(" or ",
                     (enumerableValue.ElementType == typeof(string) ? enumerableValue.Cast<string>()
@@ -1032,10 +1275,18 @@ namespace Radzen
 
                 if (enumerableValue.Cast<object>().Any() && columnFilterOperator == FilterOperator.Contains)
                 {
+                    if (isDateTimeElement || isDateOnlyElement)
+                    {
+                        return "(" + string.Join(" or ", enumerableValue.Cast<object>().Select(i => $"{property} eq {formatElement(i)}")) + ")";
+                    }
                     return $"{property} in {enumerableValueAsString}";
                 }
                 else if (enumerableValue.Cast<object>().Any() && columnFilterOperator == FilterOperator.DoesNotContain)
                 {
+                    if (isDateTimeElement || isDateOnlyElement)
+                    {
+                        return "(" + string.Join(" and ", enumerableValue.Cast<object>().Select(i => $"{property} ne {formatElement(i)}")) + ")";
+                    }
                     return $"not({property} in {enumerableValueAsString})";
                 }
                 else if (enumerableValue.Cast<object>().Any() && columnFilterOperator == FilterOperator.In)
@@ -1112,6 +1363,7 @@ namespace Radzen
         /// <typeparam name="T"></typeparam>
         /// <param name="columns">The columns.</param>
         /// <returns>System.String.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static string ToODataFilterString<T>(this IEnumerable<RadzenDataGridColumn<T>> columns) where T : notnull
         {
             var columnsWithFilter = GetFilterableColumns(columns);
@@ -1180,6 +1432,7 @@ namespace Radzen
         /// <param name="source">The source.</param>
         /// <param name="columns">The columns.</param>
         /// <returns>IQueryable&lt;T&gt;.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable<T> Where<T>(this IQueryable<T> source, IEnumerable<RadzenDataGridColumn<T>> columns) where T : notnull
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -1218,7 +1471,7 @@ namespace Radzen
 
             var columnsWithCustomFilter = columns.Where(canFilterCustom).ToList();
 
-            if (columnsToFilter.Count > 0)
+            if (columnsWithCustomFilter.Count > 0)
             {
                 var expressions = columnsWithCustomFilter.Select(c => (c.GetCustomFilterExpression() ?? "").Replace(" or ", " || ", StringComparison.Ordinal).Replace(" and ", " && ", StringComparison.Ordinal)).Where(e => !string.IsNullOrEmpty(e)).ToList();
                 source = expressions.Count > 0 ?
@@ -1235,6 +1488,7 @@ namespace Radzen
         /// <param name="source">The source.</param>
         /// <param name="dataFilter">The DataFilter.</param>
         /// <returns>IQueryable&lt;T&gt;.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable<T> Where<T>(this IQueryable<T> source, RadzenDataFilter<T> dataFilter)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -1285,6 +1539,7 @@ namespace Radzen
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns>IQueryable&lt;T&gt;.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable<T> Where<T>(this IQueryable<T> source, IEnumerable<CompositeFilterDescriptor> filters, LogicalFilterOperator logicalFilterOperator, FilterCaseSensitivity filterCaseSensitivity)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -1331,6 +1586,7 @@ namespace Radzen
             return source;
         }
 
+        [RequiresUnreferencedCode(ReflectionWarning)]
         private static void AddWhereExpression<T>(ParameterExpression parameter, CompositeFilterDescriptor filter, ref List<Expression> filterExpressions, FilterCaseSensitivity filterCaseSensitivity)
         {
             if (filter.Filters != null)
@@ -1397,6 +1653,7 @@ namespace Radzen
         /// <param name="op">The StringFilterOperator.</param>
         /// <param name="cs">The FilterCaseSensitivity.</param>
         /// <returns>IQueryable&lt;T&gt;.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static IQueryable Where(this IQueryable source, string property, string? value, StringFilterOperator op, FilterCaseSensitivity cs)
         {
             ArgumentNullException.ThrowIfNull(source);
@@ -1474,11 +1731,12 @@ namespace Radzen
         /// </summary>
         /// <param name="dataFilter">The DataFilter.</param>
         /// <returns>System.String.</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static string ToODataFilterString<T>(this RadzenDataFilter<T> dataFilter)
         {
             ArgumentNullException.ThrowIfNull(dataFilter);
             Func<CompositeFilterDescriptor, bool> canFilter = (c) => dataFilter.properties.Where(col => col.Property == c.Property).FirstOrDefault()?.FilterPropertyType != null &&
-               (!string.IsNullOrEmpty(c.FilterValue as string)
+               (!(c.FilterValue == null || (c.FilterValue as string)?.Length == 0)
                 || c.FilterOperator == FilterOperator.IsNotNull || c.FilterOperator == FilterOperator.IsNull
                 || c.FilterOperator == FilterOperator.IsEmpty || c.FilterOperator == FilterOperator.IsNotEmpty)
                && c.Property != null;
@@ -1514,13 +1772,14 @@ namespace Radzen
         /// <param name="logicalFilterOperator">The LogicalFilterOperator</param>
         /// <param name="filterCaseSensitivity">The FilterCaseSensitivity</param>
         /// <returns>A OData-compatible filter string</returns>
+        [RequiresUnreferencedCode(ReflectionWarning)]
         public static string ToODataFilterString<T>(this IEnumerable<CompositeFilterDescriptor> filters,
             LogicalFilterOperator logicalFilterOperator = LogicalFilterOperator.And,
             FilterCaseSensitivity filterCaseSensitivity = FilterCaseSensitivity.Default)
         {
             ArgumentNullException.ThrowIfNull(filters);
-            Func<CompositeFilterDescriptor, bool> canFilter = (c) => 
-               (!string.IsNullOrEmpty(c.FilterValue as string)
+            Func<CompositeFilterDescriptor, bool> canFilter = (c) =>
+               (!(c.FilterValue == null || (c.FilterValue as string)?.Length == 0)
                 || c.FilterOperator == FilterOperator.IsNotNull || c.FilterOperator == FilterOperator.IsNull
                 || c.FilterOperator == FilterOperator.IsEmpty || c.FilterOperator == FilterOperator.IsNotEmpty)
                && c.Property != null;
@@ -1543,7 +1802,8 @@ namespace Radzen
             return "";
         }
 
-        private static void AddODataExpression<T>(Func<CompositeFilterDescriptor, bool> canFilter, 
+        [RequiresUnreferencedCode(ReflectionWarning)]
+        private static void AddODataExpression<T>(Func<CompositeFilterDescriptor, bool> canFilter,
             CompositeFilterDescriptor filter, ref List<string> filterExpressions, 
             LogicalFilterOperator logicalFilterOperator = LogicalFilterOperator.And,
             FilterCaseSensitivity filterCaseSensitivity = FilterCaseSensitivity.Default)
@@ -1576,7 +1836,10 @@ namespace Radzen
 
                 var propertyExpression = GetNestedPropertyExpression(parameter, filter.Property);
 
-                if (propertyExpression == null) return;
+                if (propertyExpression == null)
+                {
+                    return;
+                }
 
                 var filterPropertyType = filter.Type ?? propertyExpression.Type;
 
@@ -1623,7 +1886,9 @@ namespace Radzen
                 else
                 {
                     if (IsEnumerable(filterPropertyType) && filterPropertyType != typeof(string))
+                    {
                         return;
+                    }
 
                     var value = $"{filter.FilterValue}";
 
@@ -1695,7 +1960,7 @@ namespace Radzen
             return columns
                 .Where(c => c.Filterable
                     && c.FilterPropertyType != null
-                    && (!string.IsNullOrEmpty(c.GetFilterValue() as string)
+                    && (!(c.GetFilterValue() == null || (c.GetFilterValue() as string)?.Length == 0)
                         || !c.CanSetFilterValue()
                         || c.HasCustomFilter())
                     && c.GetFilterProperty() != null)

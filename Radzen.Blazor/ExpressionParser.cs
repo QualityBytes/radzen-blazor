@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -13,6 +14,7 @@ namespace Radzen;
 /// <summary>
 /// Parse lambda expressions from strings.
 /// </summary>
+[RequiresUnreferencedCode(TrimMessages.ExpressionParserReflection)]
 public class ExpressionParser
 {
     /// <summary>
@@ -44,7 +46,7 @@ public class ExpressionParser
     /// <summary>
     /// Parses a lambda expression that returns untyped result.
     /// </summary>
-    public static LambdaExpression ParseLambda(string expression, Type type, Func<string, Type?>? typeResolver = null)
+    public static LambdaExpression ParseLambda(string expression, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type type, Func<string, Type?>? typeResolver = null)
     {
         var parser = new ExpressionParser(expression, typeResolver);
 
@@ -96,7 +98,7 @@ public class ExpressionParser
         return tokens[position + offset];
     }
 
-    private LambdaExpression ParseLambda(Type paramType)
+    private LambdaExpression ParseLambda([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type paramType)
     {
         var parameterIdentifier = Expect(TokenType.Identifier);
 
@@ -147,6 +149,7 @@ public class ExpressionParser
         {
             Advance(1);
             var right = ParseBinary(parameter) ?? throw new InvalidOperationException($"Expected expression after {token.Value} at position {position}");
+            AlignBinaryOperandTypes(ref left, ref right);
             left = Expression.MakeBinary(token.Type.ToExpressionType(), left, ConvertIfNeeded(right, left.Type));
         }
 
@@ -367,7 +370,7 @@ public class ExpressionParser
         throw new InvalidOperationException($"No suitable method '{methodName}' found for type '{expression.Type}'");
     }
 
-    private static Type? GetItemType(Type enumerableOrArray)
+    private static Type? GetItemType([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)] Type enumerableOrArray)
     {
         return enumerableOrArray.IsArray ? enumerableOrArray.GetElementType() : enumerableOrArray.GetGenericArguments()[0];
     }
@@ -399,6 +402,20 @@ public class ExpressionParser
 
         if (token.Type == TokenType.Identifier)
         {
+            if (token.Value == "default" && Peek(1).Type == TokenType.OpenParen)
+            {
+                Advance(2);
+
+                if (!TryParseTypeReference(out var defaultType))
+                {
+                    throw new InvalidOperationException($"Could not resolve type in default expression at position {position}");
+                }
+
+                Expect(TokenType.CloseParen);
+
+                return Expression.Default(defaultType);
+            }
+
             var matchingParameter = parameterStack.FirstOrDefault(p => p.Name == token.Value);
             if (matchingParameter != null)
             {
@@ -412,6 +429,11 @@ public class ExpressionParser
             {
                 Advance(1);
                 return ParseStaticMemberAccess(type, parameter);
+            }
+
+            if (TryParseQualifiedType(out var qualifiedType))
+            {
+                return ParseStaticMemberAccess(qualifiedType, parameter);
             }
 
             if (Peek(1).Type == TokenType.OpenParen)
@@ -542,19 +564,10 @@ public class ExpressionParser
                 else
                 {
                     Type? elementType = null;
-                    var nullable = false;
 
-                    if (token.Type == TokenType.Identifier)
+                    if (TryParseQualifiedArrayType(out var parsedElementType))
                     {
-                        var typeName = token.Value;
-                        elementType = GetWellKnownType(typeName);
-                        Advance(1);
-
-                        if (Peek().Type == TokenType.QuestionMark)
-                        {
-                            nullable = true;
-                            Advance(1);
-                        }
+                        elementType = parsedElementType;
                     }
 
                     Expect(TokenType.OpenBracket);
@@ -583,11 +596,6 @@ public class ExpressionParser
                     if (elementType == null)
                     {
                         elementType = elements.Count > 0 ? elements[0].Type : typeof(object);
-                    }
-
-                    if (nullable)
-                    {
-                        elementType = typeof(Nullable<>).MakeGenericType(elementType);
                     }
 
                     return Expression.NewArrayInit(elementType, elements.Select(e => ConvertIfNeeded(e, elementType)));
@@ -653,7 +661,7 @@ public class ExpressionParser
         {
             var name = typeName.ToString();
 
-            var type = GetWellKnownType(name) ?? typeResolver?.Invoke(name) ?? throw new InvalidOperationException($"Could not resolve type: {typeName}");
+            var type = ResolveType(name) ?? throw new InvalidOperationException($"Could not resolve type: {typeName}");
 
             if (nullable && type.IsValueType)
             {
@@ -680,7 +688,7 @@ public class ExpressionParser
         return false;
     }
 
-    private Expression ParseStaticMemberAccess(Type type, ParameterExpression parameter)
+    private Expression ParseStaticMemberAccess([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields | DynamicallyAccessedMemberTypes.PublicMethods)] Type type, ParameterExpression parameter)
     {
         Expect(TokenType.Dot);
 
@@ -705,7 +713,7 @@ public class ExpressionParser
         throw new InvalidOperationException($"Expected method invocation after {token.Value} at position {position}");
     }
 
-    private Expression ParseStaticInvocation(Type type, string methodName, ParameterExpression parameter)
+    private Expression ParseStaticInvocation([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] Type type, string methodName, ParameterExpression parameter)
     {
         Advance(1);
 
@@ -727,6 +735,213 @@ public class ExpressionParser
         var method = type.GetMethod(methodName, [.. arguments.Select(a => a.Type)]) ?? throw new InvalidOperationException($"Method {methodName} not found on type {type.Name}");
 
         return Expression.Call(null, method, arguments);
+    }
+
+    /// <summary>
+    /// Tries to parse a type reference (e.g. bool, int, System.DateTime, System.DateTime?) and returns the resolved type.
+    /// Advances position past the type name. Does not backtrack — expects the full token sequence to be a type.
+    /// Used for contexts like default(T) where the entire content is a type name.
+    /// </summary>
+    private bool TryParseTypeReference(out Type type)
+    {
+        type = null!;
+
+        var token = Peek();
+        if (token.Type != TokenType.Identifier)
+        {
+            return false;
+        }
+
+        var startPosition = position;
+        var parts = new List<string> { token.Value };
+        Advance(1);
+
+        while (Peek().Type == TokenType.Dot)
+        {
+            Advance(1);
+            token = Peek();
+            if (token.Type != TokenType.Identifier)
+            {
+                position = startPosition;
+                return false;
+            }
+            parts.Add(token.Value);
+            Advance(1);
+        }
+
+        var nullable = false;
+        if (Peek().Type == TokenType.QuestionMark)
+        {
+            nullable = true;
+            Advance(1);
+        }
+
+        var typeName = string.Join(".", parts);
+        var resolvedType = ResolveType(typeName);
+        if (resolvedType != null)
+        {
+            if (nullable && resolvedType.IsValueType)
+            {
+                resolvedType = typeof(Nullable<>).MakeGenericType(resolvedType);
+            }
+
+            type = resolvedType;
+            return true;
+        }
+
+        position = startPosition;
+        return false;
+    }
+
+    /// <summary>
+    /// Tries to parse a qualified type name (e.g. System.DateTime or System.DateTime?) and returns the resolved type.
+    /// Advances position past the type name. The next token will be . for member access or [ for array.
+    /// Uses backtracking to find the longest resolvable type prefix (e.g. System.DateTime in System.DateTime.SpecifyKind).
+    /// </summary>
+    private bool TryParseQualifiedType(out Type type)
+    {
+        type = null!;
+
+        var token = Peek();
+        if (token.Type != TokenType.Identifier)
+        {
+            return false;
+        }
+
+        var startPosition = position;
+        var parts = new List<string> { token.Value };
+        Advance(1);
+
+        while (Peek().Type == TokenType.Dot)
+        {
+            Advance(1);
+            token = Peek();
+            if (token.Type != TokenType.Identifier)
+            {
+                return false;
+            }
+            parts.Add(token.Value);
+            Advance(1);
+        }
+
+        var nullable = false;
+        if (Peek().Type == TokenType.QuestionMark)
+        {
+            nullable = true;
+            Advance(1);
+        }
+
+        for (var i = parts.Count; i >= 1; i--)
+        {
+            var typeName = string.Join(".", parts.Take(i));
+            var resolvedType = ResolveType(typeName);
+            if (resolvedType != null)
+            {
+                if (nullable && resolvedType.IsValueType)
+                {
+                    resolvedType = typeof(Nullable<>).MakeGenericType(resolvedType);
+                }
+
+                position = startPosition;
+                var tokensToConsume = (i * 2) - 1 + (nullable ? 1 : 0);
+                for (var t = 0; t < tokensToConsume; t++)
+                {
+                    Advance(1);
+                }
+
+                type = resolvedType;
+                return true;
+            }
+        }
+
+        position = startPosition;
+        return false;
+    }
+
+    /// <summary>
+    /// Tries to parse a qualified array element type (e.g. System.DateTime? or DateTime) before [].
+    /// Advances position past the type name to the [. Returns the element type for the array.
+    /// </summary>
+    private bool TryParseQualifiedArrayType(out Type? elementType)
+    {
+        elementType = null;
+
+        var token = Peek();
+        if (token.Type != TokenType.Identifier)
+        {
+            return false;
+        }
+
+        var startPosition = position;
+        var parts = new List<string> { token.Value };
+        Advance(1);
+
+        while (Peek().Type == TokenType.Dot)
+        {
+            Advance(1);
+            token = Peek();
+            if (token.Type != TokenType.Identifier)
+            {
+                position = startPosition;
+                return false;
+            }
+            parts.Add(token.Value);
+            Advance(1);
+        }
+
+        var nullable = false;
+        if (Peek().Type == TokenType.QuestionMark)
+        {
+            nullable = true;
+            Advance(1);
+        }
+
+        if (Peek().Type != TokenType.OpenBracket)
+        {
+            position = startPosition;
+            return false;
+        }
+
+        for (var i = parts.Count; i >= 1; i--)
+        {
+            var typeName = string.Join(".", parts.Take(i));
+            var resolvedType = ResolveType(typeName);
+            if (resolvedType != null)
+            {
+                if (nullable && resolvedType.IsValueType)
+                {
+                    resolvedType = typeof(Nullable<>).MakeGenericType(resolvedType);
+                }
+                elementType = resolvedType;
+                return true;
+            }
+        }
+
+        position = startPosition;
+        return false;
+    }
+
+    /// <summary>
+    /// Resolves a type name using well-known types, the optional type resolver, or by searching loaded assemblies.
+    /// This allows any type from loaded assemblies to be resolved without hardcoding.
+    /// </summary>
+    private Type? ResolveType(string typeName)
+    {
+        return GetWellKnownType(typeName)
+            ?? typeResolver?.Invoke(typeName)
+            ?? ResolveTypeFromAssemblies(typeName);
+    }
+
+    [RequiresUnreferencedCode(TrimMessages.AssemblyScanning)]
+    private static Type? ResolveTypeFromAssemblies(string typeName)
+    {
+        return AppDomain.CurrentDomain.GetAssemblies()
+            .SelectMany(a => a.GetTypes())
+            .FirstOrDefault(t =>
+            {
+                var fullName = t.FullName;
+                return fullName != null && fullName.Replace("+", ".", StringComparison.Ordinal) == typeName;
+            });
     }
 
     private static Type? GetWellKnownType(string typeName)
@@ -802,6 +1017,7 @@ public class ExpressionParser
         {
             Advance(1);
             var right = ParseShift(parameter) ?? throw new InvalidOperationException($"Expected expression after {token.Value} at position {position}");
+            AlignBinaryOperandTypes(ref left, ref right);
             left = Expression.MakeBinary(token.Type.ToExpressionType(), left, ConvertIfNeeded(right, left.Type));
         }
 
@@ -915,5 +1131,25 @@ public class ExpressionParser
         }
 
         return expression;
+    }
+
+    private static void AlignBinaryOperandTypes(ref Expression left, ref Expression right)
+    {
+        if (left.Type == right.Type)
+        {
+            return;
+        }
+
+        var leftUnderlying = Nullable.GetUnderlyingType(left.Type);
+        var rightUnderlying = Nullable.GetUnderlyingType(right.Type);
+
+        if (leftUnderlying != null && rightUnderlying == null && leftUnderlying == right.Type)
+        {
+            right = Expression.Convert(right, left.Type);
+        }
+        else if (rightUnderlying != null && leftUnderlying == null && rightUnderlying == left.Type)
+        {
+            left = Expression.Convert(left, right.Type);
+        }
     }
 }

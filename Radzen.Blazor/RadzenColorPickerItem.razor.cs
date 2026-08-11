@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Radzen.Blazor.Rendering;
 using System;
@@ -78,18 +78,21 @@ namespace Radzen.Blazor
         }
 
         bool preventKeyPress;
-        async Task OnKeyPress(KeyboardEventArgs args, Task task)
+        bool stopKeypressPropagation;
+        async Task OnKeyDown(KeyboardEventArgs args)
         {
             var key = args.Code != null ? args.Code : args.Key;
 
-            if (key == "Space" || key == "Enter")
+            if (key == "Space" || key == "Enter" || key == "NumpadEnter")
             {
                 preventKeyPress = true;
+                stopKeypressPropagation = true;
 
-                await task;
+                await OnClick();
             }
             else if (key == "Escape")
             {
+                stopKeypressPropagation = true;
                 if (ColorPicker != null)
                 {
                     await ColorPicker.ClosePopup();
@@ -98,6 +101,7 @@ namespace Radzen.Blazor
             else
             {
                 preventKeyPress = false;
+                stopKeypressPropagation = false;
             }
         }
     }

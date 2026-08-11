@@ -1,10 +1,11 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Radzen.Blazor.Rendering;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -40,15 +41,17 @@ namespace Radzen.Blazor
     ///                      TextProperty="Name" ValueProperty="Id" Orientation="Orientation.Horizontal" /&gt;
     /// </code>
     /// </example>
-    public partial class RadzenCheckBoxList<TValue> : FormComponent<IEnumerable<TValue>>
+    [UnconditionalSuppressMessage(TrimMessages.Trimming, TrimMessages.IL2026, Justification = TrimMessages.DataTypePreserved)]
+    [CascadingTypeParameter(nameof(TValue))]
+    public partial class RadzenCheckBoxList<TValue> : FormComponent<IEnumerable<TValue>>, IRadzenCheckBoxList
     {
-        string ItemClass(RadzenCheckBoxListItem<TValue> item) => ClassList.Create("rz-chkbox-box")
+        string ItemClass(IRadzenCheckBoxListItem item) => ClassList.Create("rz-chkbox-box")
                                                                           .Add("rz-state-active", IsSelected(item))
                                                                           .Add("rz-state-focused", IsFocused(item) && focused)
                                                                           .AddDisabled(Disabled || item.Disabled)
                                                                           .ToString();
 
-        string IconClass(RadzenCheckBoxListItem<TValue> item) => ClassList.Create("rz-chkbox-icon")
+        string IconClass(IRadzenCheckBoxListItem item) => ClassList.Create("rz-chkbox-icon")
                                                                           .Add("notranslate rzi rzi-check", IsSelected(item))
                                                                           .ToString();
 
@@ -126,7 +129,7 @@ namespace Radzen.Blazor
                     item.SetReadOnly(readOnlyResult);
                 }
 
-                return item;
+                return (IRadzenCheckBoxListItem)item;
             })).ToList();
         }
 
@@ -138,7 +141,7 @@ namespace Radzen.Blazor
             UpdateAllItems();
         }
 
-        List<RadzenCheckBoxListItem<TValue>> allItems = new();
+        List<IRadzenCheckBoxListItem> allItems = new();
         /// <summary>
         /// Gets or sets a value indicating whether the user can select all values. Set to <c>false</c> by default.
         /// </summary>
@@ -162,7 +165,7 @@ namespace Radzen.Blazor
 
             if (value == true)
             {
-                Value = allItems.Where(i => !i.Disabled).Select(i => i.Value)!;
+                Value = allItems.Where(i => !i.Disabled).Select(i => i.Value is TValue typedValue ? typedValue : default!).ToList();
             }
             else if (value == false)
             {
@@ -178,7 +181,7 @@ namespace Radzen.Blazor
 
         bool? IsAllSelected()
         {
-            Func<RadzenCheckBoxListItem<TValue>, bool> predicate = i => Value != null && Value.Contains(i.Value);
+            Func<IRadzenCheckBoxListItem, bool> predicate = IsSelected;
             var all = allItems.All(predicate);
             var any = allItems.Any(predicate);
 
@@ -254,13 +257,22 @@ namespace Radzen.Blazor
         [Parameter]
         public RenderFragment? Items { get; set; }
 
-        List<RadzenCheckBoxListItem<TValue>> items = new List<RadzenCheckBoxListItem<TValue>>();
+        List<IRadzenCheckBoxListItem> items = new List<IRadzenCheckBoxListItem>();
 
         /// <summary>
         /// Adds the item.
         /// </summary>
         /// <param name="item">The item.</param>
         public void AddItem(RadzenCheckBoxListItem<TValue> item)
+        {
+            AddItem((IRadzenCheckBoxListItem)item);
+        }
+
+        /// <summary>
+        /// Adds the item.
+        /// </summary>
+        /// <param name="item">The item.</param>
+        public void AddItem(IRadzenCheckBoxListItem item)
         {
             if (items.IndexOf(item) == -1)
             {
@@ -275,6 +287,15 @@ namespace Radzen.Blazor
         /// </summary>
         /// <param name="item">The item.</param>
         public void RemoveItem(RadzenCheckBoxListItem<TValue> item)
+        {
+            RemoveItem((IRadzenCheckBoxListItem)item);
+        }
+
+        /// <summary>
+        /// Removes the item.
+        /// </summary>
+        /// <param name="item">The item.</param>
+        public void RemoveItem(IRadzenCheckBoxListItem item)
         {
             if (items.Remove(item))
             {
@@ -291,35 +312,33 @@ namespace Radzen.Blazor
         /// </summary>
         /// <param name="item">The item.</param>
         /// <returns><c>true</c> if the specified item is selected; otherwise, <c>false</c>.</returns>
-        protected bool IsSelected(RadzenCheckBoxListItem<TValue> item)
+        protected bool IsSelected(IRadzenCheckBoxListItem item)
         {
             ArgumentNullException.ThrowIfNull(item);
-            return Value != null && Value.Contains(item.Value);
+            return Value != null && Value.Cast<object?>().Contains(item.Value);
         }
 
         /// <summary>
         /// Selects the item.
         /// </summary>
         /// <param name="item">The item.</param>
-        protected async System.Threading.Tasks.Task SelectItem(RadzenCheckBoxListItem<TValue> item)
+        protected async System.Threading.Tasks.Task SelectItem(IRadzenCheckBoxListItem item)
         {
             ArgumentNullException.ThrowIfNull(item);
             if (Disabled || item.Disabled || ReadOnly || item.ReadOnly)
+            {
                 return;
+            }
 
             focusedIndex = allItems.IndexOf(item);
 
             List<TValue> selectedValues = new List<TValue>(Value != null ? Value : Enumerable.Empty<TValue>());
 
-            if (item.Value != null && !selectedValues.Contains(item.Value))
+            if (item.Value is TValue typedValue)
             {
-                selectedValues.Add(item.Value);
-            }
-            else
-            {
-                if (item.Value != null)
+                if (!selectedValues.Remove(typedValue))
                 {
-                    selectedValues.Remove(item.Value);
+                    selectedValues.Add(typedValue);
                 }
             }
 
@@ -332,21 +351,34 @@ namespace Radzen.Blazor
             StateHasChanged();
         }
 
+        async Task OnItemKeyDown(KeyboardEventArgs args, IRadzenCheckBoxListItem item)
+        {
+            var key = args.Code != null ? args.Code : args.Key;
+            if (key == "Enter" || key == "Space")
+            {
+                await SelectItem(item);
+            }
+        }
+
         bool focused;
         int focusedIndex = -1;
-        bool preventKeyPress = true;
+        bool stopKeydownPropagation;
+
         async Task OnKeyPress(KeyboardEventArgs args)
         {
             var key = args.Code != null ? args.Code : args.Key;
 
             var item = allItems.ElementAtOrDefault(focusedIndex) ?? allItems.FirstOrDefault();
 
-            if (item == null) return;
+            if (item == null)
+            {
+                return;
+            }
 
             if ((Orientation == Orientation.Horizontal && (key == "ArrowLeft" || key == "ArrowRight")) ||
                 (Orientation == Orientation.Vertical && (key == "ArrowUp" || key == "ArrowDown")))
             {
-                preventKeyPress = true;
+                stopKeydownPropagation = true;
                 var direction = key == "ArrowLeft" || key == "ArrowUp" ? -1 : 1;
 
                 focusedIndex = Math.Clamp(focusedIndex + direction, 0, allItems.FindLastIndex(t => t.Visible && !t.Disabled));
@@ -358,13 +390,13 @@ namespace Radzen.Blazor
             }
             else if (key == "Home" || key == "End")
             {
-                preventKeyPress = true;
+                stopKeydownPropagation = true;
 
                 focusedIndex = key == "Home" ? 0 : allItems.Where(t => HasInvisibleBefore(item) ? true : t.Visible).Count() - 1;
             }
             else if (key == "Space" || key == "Enter")
             {
-                preventKeyPress = true;
+                stopKeydownPropagation = true;
 
                 if (focusedIndex >= 0 && focusedIndex < allItems.Where(t => HasInvisibleBefore(item) ? true : t.Visible).Count())
                 {
@@ -373,18 +405,28 @@ namespace Radzen.Blazor
             }
             else
             {
-                preventKeyPress = false;
+                stopKeydownPropagation = false;
             }
         }
 
-        bool HasInvisibleBefore(RadzenCheckBoxListItem<TValue> item)
+        bool HasInvisibleBefore(IRadzenCheckBoxListItem item)
         {
             return allItems.Take(allItems.IndexOf(item)).Any(t => !t.Visible && !t.Disabled);
         }
 
-        bool IsFocused(RadzenCheckBoxListItem<TValue> item)
+        bool IsFocused(IRadzenCheckBoxListItem item)
         {
             return allItems.IndexOf(item) == focusedIndex;
+        }
+
+        string? GetActiveDescendantId()
+        {
+            if (!focused)
+            {
+                return null;
+            }
+
+            return allItems.ElementAtOrDefault(focusedIndex)?.GetItemId();
         }
         void OnFocus()
         {

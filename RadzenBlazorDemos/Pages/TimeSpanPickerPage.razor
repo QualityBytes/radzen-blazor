@@ -1,15 +1,10 @@
-﻿@page "/timespanpicker"
-@page "/docs/guides/components/timespanpicker.html"
+@page "/timespanpicker"
 
 <RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8">
-    TimeSpanPicker
+    Blazor TimeSpanPicker
 </RadzenText>
 <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.P" class="rz-pb-4">
-    Demonstration and configuration of the Radzen Blazor <strong>TimeSpanPicker</strong> component.
-</RadzenText>
-
-<RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.P" class="rz-pb-4">
-    These demos showcase a time span picker with two-way data binding, min/max value constraints with automatic button hiding, inline picker mode, various configuration options, custom format strings, and custom input parsing with <code>ParseInput</code> parameter for flexible time span entry.
+    Pick a duration or time span with the Blazor TimeSpanPicker - inline mode, custom formatting, and min/max values.
 </RadzenText>
 
 <RadzenText Anchor="timespanpicker#bind-value" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-8">
@@ -84,6 +79,16 @@
     <TimeSpanPickerParseInput />
 </RadzenExample>
 
+
+<RadzenText Anchor="timespanpicker#sizes" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12">
+    TimeSpanPicker Sizes
+</RadzenText>
+<RadzenText TextStyle="TextStyle.Body1" class="rz-mb-8">
+    Use the <code>InputSize</code> property to set the TimeSpanPicker size. Available sizes are ExtraSmall, Small, Medium (default), and Large.
+</RadzenText>
+<RadzenExample ComponentName="TimeSpanPicker" Example="TimeSpanPickerSizes">
+    <TimeSpanPickerSizes />
+</RadzenExample>
 
 <RadzenText Anchor="timespanpicker#keyboard-navigation" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12">
     Keyboard Navigation

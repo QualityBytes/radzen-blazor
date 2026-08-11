@@ -1,15 +1,10 @@
-﻿@page "/accordion"
-@page "/docs/guides/components/accordion.html"
+@page "/accordion"
 
 <RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8">
-    Accordion
+    Blazor Accordion
 </RadzenText>
 <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.P" class="rz-pb-4">
-    Demonstration and configuration of the Radzen Blazor Accordion component.
-</RadzenText>
-
-<RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.P" class="rz-pb-4">
-    These demos showcase expandable accordion panels with single or multiple expand modes, dynamically created items with two-way binding, expand/collapse events, and the ability to disable expand/collapse functionality.
+    The Blazor Accordion shows collapsible panels with single or multiple expand modes, dynamic items, and expand/collapse events.
 </RadzenText>
 
 <RadzenText Anchor="accordion#single-expand" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-8">
@@ -52,6 +47,16 @@
     <AccordionEvents />
 </RadzenExample>
 
+<RadzenText Anchor="accordion#client-render-mode" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12">
+    Client-side rendering
+</RadzenText>
+<RadzenText TextStyle="TextStyle.Body1" class="rz-mb-8">
+    Set <code>RenderMode</code> to <code>AccordionRenderMode.Client</code> to handle expand/collapse with JavaScript. All items are rendered initially and toggled client-side for faster interaction.
+</RadzenText>
+<RadzenExample ComponentName="Accordion" Example="AccordionClientRenderMode">
+    <AccordionClientRenderMode />
+</RadzenExample>
+
 <RadzenText Anchor="accordion#disable-expand-collapse" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-8">
     Disable expand/collapse
 </RadzenText>
@@ -73,9 +78,11 @@
 @code {
     public List<KeyboardShortcut> shortcuts = new()
     {
-        new KeyboardShortcut { Key = "Tab", Action = "Navigate to an Accordion." },
-        new KeyboardShortcut { Key = "DownArrow", Action = "Focus next Accordion item." },
-        new KeyboardShortcut { Key = "UpArrow", Action = "Focus previous Accordion item." },
+        new KeyboardShortcut { Key = "Tab", Action = "Move focus to the next/previous focusable element; each header is part of the page Tab sequence." },
+        new KeyboardShortcut { Key = "DownArrow", Action = "Focus the next enabled item (stops at the last; disabled items are skipped)." },
+        new KeyboardShortcut { Key = "UpArrow", Action = "Focus the previous enabled item (stops at the first; disabled items are skipped)." },
+        new KeyboardShortcut { Key = "Home", Action = "Focus the first enabled item." },
+        new KeyboardShortcut { Key = "End", Action = "Focus the last enabled item." },
         new KeyboardShortcut { Key = "Space or Enter", Action = "Change the state of a focused Accordion item switching between expanded and collapsed." }
     };
 }

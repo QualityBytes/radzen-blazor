@@ -1,15 +1,10 @@
-﻿@page "/rating"
-@page "/docs/guides/components/rating.html"
+@page "/rating"
 
 <RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8">
-    Rating
+    Blazor Rating
 </RadzenText>
 <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.P" class="rz-pb-4">
-    Demonstration and configuration of the Radzen Blazor <strong>Rating</strong> component.
-</RadzenText>
-
-<RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.P" class="rz-pb-4">
-    These demos showcase a star rating component with two-way data binding, change event handling, configurable number of stars, and disabled or read-only states for displaying ratings.
+    The Blazor Rating captures a star rating, with a configurable number of stars and disabled or read-only modes.
 </RadzenText>
 
 <RadzenText Anchor="rating#get-set-value" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-8">
@@ -74,8 +69,10 @@
 @code {
     public List<KeyboardShortcut> shortcuts = new()
     {
-        new KeyboardShortcut { Key = "Tab", Action = "Navigate to a Rating item." },
-        new KeyboardShortcut { Key = "Shift + Tab", Action = "Navigate to a previous Rating item." },
-        new KeyboardShortcut { Key = "Space or Enter", Action = "Select a focused Rating item." }
+        new KeyboardShortcut { Key = "Tab", Action = "Navigate to the clear button or the selected Rating star." },
+        new KeyboardShortcut { Key = "Shift + Tab", Action = "Navigate to the previous focusable element." },
+        new KeyboardShortcut { Key = "RightArrow or UpArrow", Action = "Select and focus the next Rating star." },
+        new KeyboardShortcut { Key = "LeftArrow or DownArrow", Action = "Select and focus the previous Rating star." },
+        new KeyboardShortcut { Key = "Space or Enter", Action = "Select the focused Rating star or clear the value when the clear button is focused." }
     };
 }

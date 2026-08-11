@@ -3,11 +3,14 @@ using Microsoft.JSInterop;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Linq;
 using System.Reflection;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using IComponent = Microsoft.AspNetCore.Components.IComponent;
 
 namespace Radzen
 {
@@ -39,6 +42,8 @@ namespace Radzen
     /// }
     /// </code>
     /// </example>
+    [UnconditionalSuppressMessage(TrimMessages.Trimming, TrimMessages.IL2026, Justification = TrimMessages.DataTypePreserved)]
+    [UnconditionalSuppressMessage(TrimMessages.Trimming, TrimMessages.IL2111, Justification = TrimMessages.ComponentTypePreserved)]
     public class DialogService : IDisposable
     {
         private DotNetObjectReference<DialogService>? reference;
@@ -78,6 +83,23 @@ namespace Radzen
             }
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DialogService"/> class.
+        /// </summary>
+        /// <param name="uriHelper">The URI helper.</param>
+        /// <param name="jsRuntime">IJSRuntime instance.</param>
+        /// <param name="serviceProvider">The service provider used to resolve the localizer.</param>
+        public DialogService(NavigationManager? uriHelper, IJSRuntime? jsRuntime, IServiceProvider? serviceProvider) : this(uriHelper, jsRuntime)
+        {
+            ServiceProvider = serviceProvider;
+        }
+
+        IServiceProvider? ServiceProvider { get; set; }
+
+        private Localizer? localizer;
+        internal Localizer Localizer => localizer ??= ServiceProvider?.GetService(typeof(Localizer)) as Localizer ?? Localizer.Default;
+        internal string Localize(string key) => Localizer.Get(key, System.Globalization.CultureInfo.CurrentUICulture);
+
         private void UriHelper_OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
         {
             while (dialogs.Count > 0)
@@ -104,7 +126,7 @@ namespace Radzen
         /// <summary>
         /// Occurs when a new dialog is open.
         /// </summary>
-        public event Action<string?, Type, Dictionary<string, object>, DialogOptions>? OnOpen;
+        public event Action<string?, Type, Dictionary<string, object?>, DialogOptions>? OnOpen;
 
         /// <summary>
         /// Raises the Close event for the side dialog
@@ -114,7 +136,7 @@ namespace Radzen
         /// <summary>
         /// Raises the Open event for the side dialog
         /// </summary>
-        public event Action<Type, Dictionary<string, object>, SideDialogOptions>? OnSideOpen;
+        public event Action<Type, Dictionary<string, object?>, SideDialogOptions>? OnSideOpen;
 
         /// <summary>
         /// Opens a dialog with the specified arguments.
@@ -123,7 +145,7 @@ namespace Radzen
         /// <param name="title">The text displayed in the title bar of the dialog.</param>
         /// <param name="parameters">The dialog parameters.</param>
         /// <param name="options">The dialog options.</param>
-        public virtual void Open<T>(string title, Dictionary<string, object>? parameters = null, DialogOptions? options = null) where T : ComponentBase
+        public virtual void Open<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T>(string title, Dictionary<string, object?>? parameters = null, DialogOptions? options = null) where T : IComponent
         {
             OpenDialog<T>(title, parameters, options);
         }
@@ -132,23 +154,18 @@ namespace Radzen
         /// Opens a dialog with the specified arguments.
         /// </summary>
         /// <param name="title">The text displayed in the title bar of the dialog.</param>
-        /// <param name="componentType">The type of the component to be displayed in the dialog. Must inherit from <see cref="ComponentBase"/>.</param>
+        /// <param name="componentType">The type of the component to be displayed in the dialog. Must implement <see cref="IComponent"/>.</param>
         /// <param name="parameters">The dialog parameters.</param>
         /// <param name="options">The dialog options.</param>
-        public virtual void Open(string title, Type componentType, Dictionary<string, object>? parameters = null, DialogOptions? options = null)
+        [RequiresUnreferencedCode(TrimMessages.GenericMethodReflection)]
+        public virtual void Open(string title, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type componentType, Dictionary<string, object?>? parameters = null, DialogOptions? options = null)
         {
-            if (!typeof(ComponentBase).IsAssignableFrom(componentType))
+            if (!typeof(IComponent).IsAssignableFrom(componentType))
             {
-                throw new ArgumentException("The component type must be a subclass of ComponentBase.", nameof(componentType));
+                throw new ArgumentException("The component type must implement IComponent.", nameof(componentType));
             }
 
-            var method = GetType().GetMethod(nameof(OpenDialog), BindingFlags.Instance | BindingFlags.NonPublic);
-            if (method == null)
-            {
-                throw new InvalidOperationException("OpenDialog method not found.");
-            }
-
-            method.MakeGenericMethod(componentType).Invoke(this, new object[] { title, parameters!, options! });
+            OpenDialog(title, componentType, parameters, options);
         }
 
         /// <summary>
@@ -162,8 +179,9 @@ namespace Radzen
         /// <summary>
         /// The tasks
         /// </summary>
-        protected List<TaskCompletionSource<dynamic>> tasks = new List<TaskCompletionSource<dynamic>>();
-        private TaskCompletionSource<dynamic>? sideDialogResultTask;
+        protected List<TaskCompletionSource<dynamic?>> tasks = new List<TaskCompletionSource<dynamic?>>();
+        private TaskCompletionSource<dynamic?>? sideDialogResultTask;
+        private SideDialogOptions? currentSideDialogOptions;
 
         /// <summary>
         /// Opens a dialog with the specified arguments.
@@ -173,9 +191,9 @@ namespace Radzen
         /// <param name="parameters">The dialog parameters. Passed as property values of <typeparamref name="T" />.</param>
         /// <param name="options">The dialog options.</param>
         /// <returns>The value passed as argument to <see cref="Close" />.</returns>
-        public virtual Task<dynamic> OpenAsync<T>(string title, Dictionary<string, object>? parameters = null, DialogOptions? options = null) where T : ComponentBase
+        public virtual Task<dynamic?> OpenAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T>(string title, Dictionary<string, object?>? parameters = null, DialogOptions? options = null) where T : IComponent
         {
-            var task = new TaskCompletionSource<dynamic>();
+            var task = new TaskCompletionSource<dynamic?>();
             tasks.Add(task);
 
             OpenDialog<T>(title, parameters, options);
@@ -187,28 +205,23 @@ namespace Radzen
         /// Opens a dialog with the specified arguments dynamically.
         /// </summary>
         /// <param name="title">The text displayed in the title bar of the dialog.</param>
-        /// <param name="componentType">The type of the Blazor component to be displayed in a dialog. Must inherit from <see cref="ComponentBase"/>.</param>
+        /// <param name="componentType">The type of the Blazor component to be displayed in a dialog. Must implement <see cref="IComponent"/>.</param>
         /// <param name="parameters">The dialog parameters, passed as property values of the specified component.</param>
         /// <param name="options">The dialog options.</param>
         /// <returns>A task that represents the result passed as an argument to <see cref="Close"/>.</returns>
-        /// <exception cref="ArgumentException">Thrown if <paramref name="componentType"/> does not inherit from <see cref="ComponentBase"/>.</exception>
-        public virtual Task<dynamic> OpenAsync(string title, Type componentType, Dictionary<string, object>? parameters = null, DialogOptions? options = null)
+        /// <exception cref="ArgumentException">Thrown if <paramref name="componentType"/> does not implement <see cref="IComponent"/>.</exception>
+        [RequiresUnreferencedCode(TrimMessages.GenericMethodReflection)]
+        public virtual Task<dynamic?> OpenAsync(string title, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type componentType, Dictionary<string, object?>? parameters = null, DialogOptions? options = null)
         {
-            if (!typeof(ComponentBase).IsAssignableFrom(componentType))
+            if (!typeof(IComponent).IsAssignableFrom(componentType))
             {
-                throw new ArgumentException("The component type must be a subclass of ComponentBase.", nameof(componentType));
+                throw new ArgumentException("The component type must implement IComponent.", nameof(componentType));
             }
 
-            var task = new TaskCompletionSource<dynamic>();
+            var task = new TaskCompletionSource<dynamic?>();
             tasks.Add(task);
 
-            var method = GetType().GetMethod(nameof(OpenDialog), BindingFlags.Instance | BindingFlags.NonPublic);
-            if (method == null)
-            {
-                throw new InvalidOperationException("OpenDialog method not found.");
-            }
-
-            method.MakeGenericMethod(componentType).Invoke(this, new object[] { title, parameters!, options! });
+            OpenDialog(title, componentType, parameters, options);
 
             return task.Task;
         }
@@ -222,18 +235,19 @@ namespace Radzen
         /// <param name="parameters">The dialog parameters. Passed as property values of <typeparamref name="T"/></param>
         /// <param name="options">The side dialog options.</param>
         /// <returns>A task that completes when the dialog is closed or a new one opened</returns>
-        public Task<dynamic> OpenSideAsync<T>(string title, Dictionary<string, object>? parameters = null, SideDialogOptions? options = null)
-            where T : ComponentBase
+        public Task<dynamic?> OpenSideAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T>(string title, Dictionary<string, object?>? parameters = null, SideDialogOptions? options = null)
+            where T : IComponent
         {
-            CloseSide();
-            sideDialogResultTask = new TaskCompletionSource<dynamic>();
+            CloseSideSilently();
+            sideDialogResultTask = new TaskCompletionSource<dynamic?>();
             if (options == null)
             {
                 options = new SideDialogOptions();
             }
 
             options.Title = title;
-            OnSideOpen?.Invoke(typeof(T), parameters ?? new Dictionary<string, object>(), options);
+            currentSideDialogOptions = options;
+            OnSideOpen?.Invoke(typeof(T), parameters ?? new Dictionary<string, object?>(), options);
             return sideDialogResultTask.Task;
         }
 
@@ -241,20 +255,20 @@ namespace Radzen
         /// Opens a side dialog with the specified arguments dynamically.
         /// </summary>
         /// <param name="title">The text displayed in the title bar of the side dialog.</param>
-        /// <param name="componentType">The type of the Blazor component to be displayed in the side dialog. Must inherit from <see cref="ComponentBase"/>.</param>
+        /// <param name="componentType">The type of the Blazor component to be displayed in the side dialog. Must implement <see cref="IComponent"/>.</param>
         /// <param name="parameters">The dialog parameters, passed as property values of the specified component.</param>
         /// <param name="options">The side dialog options.</param>
         /// <returns>A task that represents the result passed as an argument to <see cref="CloseSide"/>.</returns>
-        /// <exception cref="ArgumentException">Thrown if <paramref name="componentType"/> does not inherit from <see cref="ComponentBase"/>.</exception>
-        public Task<dynamic> OpenSideAsync(string title, Type componentType, Dictionary<string, object>? parameters = null, SideDialogOptions? options = null)
+        /// <exception cref="ArgumentException">Thrown if <paramref name="componentType"/> does not implement <see cref="IComponent"/>.</exception>
+        public Task<dynamic?> OpenSideAsync(string title, Type componentType, Dictionary<string, object?>? parameters = null, SideDialogOptions? options = null)
         {
-            if (!typeof(ComponentBase).IsAssignableFrom(componentType))
+            if (!typeof(IComponent).IsAssignableFrom(componentType))
             {
-                throw new ArgumentException("The component type must be a subclass of ComponentBase.", nameof(componentType));
+                throw new ArgumentException("The component type must implement IComponent.", nameof(componentType));
             }
 
-            CloseSide();
-            sideDialogResultTask = new TaskCompletionSource<dynamic>();
+            CloseSideSilently();
+            sideDialogResultTask = new TaskCompletionSource<dynamic?>();
 
             if (options == null)
             {
@@ -262,7 +276,8 @@ namespace Radzen
             }
 
             options.Title = title;
-            OnSideOpen?.Invoke(componentType, parameters ?? new Dictionary<string, object>(), options);
+            currentSideDialogOptions = options;
+            OnSideOpen?.Invoke(componentType, parameters ?? new Dictionary<string, object?>(), options);
 
             return sideDialogResultTask.Task;
         }
@@ -275,10 +290,10 @@ namespace Radzen
         /// <param name="title">The text displayed in the title bar of the side dialog.</param>
         /// <param name="parameters">The dialog parameters. Passed as property values of <typeparamref name="T"/></param>
         /// <param name="options">The side dialog options.</param>
-        public void OpenSide<T>(string title, Dictionary<string, object>? parameters = null, SideDialogOptions? options = null)
-            where T : ComponentBase
+        public void OpenSide<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T>(string title, Dictionary<string, object?>? parameters = null, SideDialogOptions? options = null)
+            where T : IComponent
         {
-            CloseSide();
+            CloseSideSilently();
 
             if (options == null)
             {
@@ -286,25 +301,26 @@ namespace Radzen
             }
 
             options.Title = title;
-            OnSideOpen?.Invoke(typeof(T), parameters ?? new Dictionary<string, object>(), options);
+            currentSideDialogOptions = options;
+            OnSideOpen?.Invoke(typeof(T), parameters ?? new Dictionary<string, object?>(), options);
         }
 
         /// <summary>
         /// Opens a side dialog with the specified arguments dynamically.
         /// </summary>
         /// <param name="title">The text displayed in the title bar of the side dialog.</param>
-        /// <param name="componentType">The type of the Blazor component to be displayed in the side dialog. Must inherit from <see cref="ComponentBase"/>.</param>
+        /// <param name="componentType">The type of the Blazor component to be displayed in the side dialog. Must implement <see cref="IComponent"/>.</param>
         /// <param name="parameters">The dialog parameters, passed as property values of the specified component.</param>
         /// <param name="options">The side dialog options.</param>
-        /// <exception cref="ArgumentException">Thrown if <paramref name="componentType"/> does not inherit from <see cref="ComponentBase"/>.</exception>
-        public void OpenSide(string title, Type componentType, Dictionary<string, object>? parameters = null, SideDialogOptions? options = null)
+        /// <exception cref="ArgumentException">Thrown if <paramref name="componentType"/> does not implement <see cref="IComponent"/>.</exception>
+        public void OpenSide(string title, Type componentType, Dictionary<string, object?>? parameters = null, SideDialogOptions? options = null)
         {
-            if (!typeof(ComponentBase).IsAssignableFrom(componentType))
+            if (!typeof(IComponent).IsAssignableFrom(componentType))
             {
-                throw new ArgumentException("The component type must be a subclass of ComponentBase.", nameof(componentType));
+                throw new ArgumentException("The component type must implement IComponent.", nameof(componentType));
             }
 
-            CloseSide();
+            CloseSideSilently();
 
             if (options == null)
             {
@@ -312,9 +328,19 @@ namespace Radzen
             }
 
             options.Title = title;
-            OnSideOpen?.Invoke(componentType, parameters ?? new Dictionary<string, object>(), options);
+            currentSideDialogOptions = options;
+            OnSideOpen?.Invoke(componentType, parameters ?? new Dictionary<string, object?>(), options);
         }
 
+
+        private void CloseSideSilently()
+        {
+            if (sideDialogResultTask?.Task.IsCompleted == false)
+            {
+                sideDialogResultTask.TrySetResult(null!);
+            }
+            currentSideDialogOptions = null;
+        }
 
         /// <summary>
         /// Closes the side dialog
@@ -327,6 +353,7 @@ namespace Radzen
                 sideDialogResultTask.TrySetResult(result);
             }
 
+            currentSideDialogOptions = null;
             OnSideClose?.Invoke(result);
         }
 
@@ -359,13 +386,15 @@ namespace Radzen
         /// <param name="options">The dialog options.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The value passed as argument to <see cref="Close" />.</returns>
-        public virtual Task<dynamic> OpenAsync(string title, RenderFragment<DialogService> childContent, DialogOptions? options = null, CancellationToken? cancellationToken = null)
+        public virtual Task<dynamic?> OpenAsync(string title, RenderFragment<DialogService> childContent, DialogOptions? options = null, CancellationToken? cancellationToken = null)
         {
-            var task = new TaskCompletionSource<dynamic>();
+            var task = new TaskCompletionSource<dynamic?>();
 
             // register the cancellation token
             if (cancellationToken.HasValue)
+            {
                 cancellationToken.Value.Register(() => task.TrySetCanceled());
+            }
 
             tasks.Add(task);
 
@@ -385,13 +414,15 @@ namespace Radzen
         /// <param name="options">The dialog options.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>The value passed as argument to <see cref="Close" />.</returns>
-        public virtual Task<dynamic> OpenAsync(RenderFragment<DialogService> titleContent, RenderFragment<DialogService> childContent, DialogOptions? options = null, CancellationToken? cancellationToken = null)
+        public virtual Task<dynamic?> OpenAsync(RenderFragment<DialogService> titleContent, RenderFragment<DialogService> childContent, DialogOptions? options = null, CancellationToken? cancellationToken = null)
         {
-            var task = new TaskCompletionSource<dynamic>();
+            var task = new TaskCompletionSource<dynamic?>();
 
             // register the cancellation token
             if (cancellationToken.HasValue)
+            {
                 cancellationToken.Value.Register(() => task.TrySetCanceled());
+            }
 
             tasks.Add(task);
 
@@ -422,15 +453,20 @@ namespace Radzen
         /// <summary>
         /// The dialogs
         /// </summary>
-        protected List<object> dialogs = new List<object>();
+        protected List<DialogOptions> dialogs = new List<DialogOptions>();
 
-        internal void OpenDialog<T>(string? title, Dictionary<string, object>? parameters, DialogOptions? options)
+        internal void OpenDialog<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T>(string? title, Dictionary<string, object?>? parameters, DialogOptions? options)
         {
-            dialogs.Add(new object());
+            OpenDialog(title, typeof(T), parameters, options);
+        }
 
+        internal void OpenDialog(string? title, Type componentType, Dictionary<string, object?>? parameters, DialogOptions? options)
+        {
             // Validate and set default values for the dialog options
             options ??= new();
-            parameters ??= new Dictionary<string, object>();
+            parameters ??= new Dictionary<string, object?>();
+
+            dialogs.Add(options);
             options.Width = !String.IsNullOrEmpty(options.Width) ? options.Width : "600px";
             options.Left = !String.IsNullOrEmpty(options.Left) ? options.Left : "";
             options.Top = !String.IsNullOrEmpty(options.Top) ? options.Top : "";
@@ -441,7 +477,7 @@ namespace Radzen
             options.WrapperCssClass = !String.IsNullOrEmpty(options.WrapperCssClass) ? options.WrapperCssClass : "";
             options.ContentCssClass = !String.IsNullOrEmpty(options.ContentCssClass) ? options.ContentCssClass : "";
 
-            OnOpen?.Invoke(title, typeof(T), parameters, options);
+            OnOpen?.Invoke(title, componentType, parameters, options);
         }
 
         /// <summary>
@@ -467,6 +503,62 @@ namespace Radzen
             }
         }
 
+        /// <summary>
+        /// Attempts to close the last opened dialog. Invokes <see cref="DialogOptionsBase.CanClose"/> if set.
+        /// </summary>
+        /// <param name="result">The result.</param>
+        /// <returns><c>true</c> if the dialog was closed; <c>false</c> if closing was prevented by <see cref="DialogOptionsBase.CanClose"/>.</returns>
+        public virtual async Task<bool> TryCloseAsync(dynamic? result = null)
+        {
+            var dialogOptions = dialogs.LastOrDefault();
+
+            if (dialogOptions?.CanClose is { } canClose && !await canClose())
+            {
+                return false;
+            }
+
+            Close(result);
+            return true;
+        }
+
+        /// <summary>
+        /// Attempts to close the side dialog. Invokes <see cref="DialogOptionsBase.CanClose"/> if set.
+        /// </summary>
+        /// <param name="result">The result.</param>
+        /// <returns><c>true</c> if the side dialog was closed; <c>false</c> if closing was prevented by <see cref="DialogOptionsBase.CanClose"/>.</returns>
+        public virtual async Task<bool> TryCloseSideAsync(dynamic? result = null)
+        {
+            if (currentSideDialogOptions?.CanClose is { } canClose && !await canClose())
+            {
+                return false;
+            }
+
+            CloseSide(result);
+            return true;
+        }
+
+        /// <summary>
+        /// Attempts to close the last opened dialog. Called from JavaScript ESC handler.
+        /// </summary>
+        /// <param name="result">The result.</param>
+        /// <returns><c>true</c> if the dialog was closed; <c>false</c> if closing was prevented.</returns>
+        [JSInvokable("DialogService.TryClose")]
+        public virtual async Task<bool> TryCloseFromJs(dynamic? result = null)
+        {
+            return await TryCloseAsync(result);
+        }
+
+        /// <summary>
+        /// Attempts to close the side dialog. Called from JavaScript ESC handler.
+        /// </summary>
+        /// <param name="result">The result.</param>
+        /// <returns><c>true</c> if the side dialog was closed; <c>false</c> if closing was prevented.</returns>
+        [JSInvokable("DialogService.TryCloseSide")]
+        public virtual async Task<bool> TryCloseSideFromJs(dynamic? result = null)
+        {
+            return await TryCloseSideAsync(result);
+        }
+
         /// <inheritdoc />
         public void Dispose()
         {
@@ -484,16 +576,20 @@ namespace Radzen
         /// <param name="options">The options.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns><c>true</c> if the user clicked the OK button, <c>false</c> otherwise.</returns>
-        public virtual async Task<bool?> Confirm(string message = "Confirm?", string title = "Confirm", ConfirmOptions? options = null, CancellationToken? cancellationToken = null)
+        public virtual async Task<bool?> Confirm(string? message = null, string? title = null, ConfirmOptions? options = null, CancellationToken? cancellationToken = null)
         {
+            message ??= Localize(nameof(Blazor.RadzenStrings.Dialog_ConfirmMessage));
+            title ??= Localize(nameof(Blazor.RadzenStrings.Dialog_ConfirmTitle));
+
             // Validate and set default values for the dialog options
             options ??= new();
-            options.OkButtonText = !String.IsNullOrEmpty(options.OkButtonText) ? options.OkButtonText : "Ok";
-            options.CancelButtonText = !String.IsNullOrEmpty(options.CancelButtonText) ? options.CancelButtonText : "Cancel";
+            options.OkButtonText = !String.IsNullOrEmpty(options.OkButtonText) ? options.OkButtonText : Localize(nameof(Blazor.RadzenStrings.Dialog_OkText));
+            options.CancelButtonText = !String.IsNullOrEmpty(options.CancelButtonText) ? options.CancelButtonText : Localize(nameof(Blazor.RadzenStrings.Dialog_CancelText));
             options.Width = !String.IsNullOrEmpty(options.Width) ? options.Width : ""; // Width is set to 600px by default by OpenAsync
             options.Style = !String.IsNullOrEmpty(options.Style) ? options.Style : "";
             options.CssClass = !String.IsNullOrEmpty(options.CssClass) ? $"rz-dialog-confirm {options.CssClass}" : "rz-dialog-confirm";
             options.WrapperCssClass = !String.IsNullOrEmpty(options.WrapperCssClass) ? $"rz-dialog-wrapper {options.WrapperCssClass}" : "rz-dialog-wrapper";
+            options.Role = "alertdialog";
 
             return await OpenAsync(title, ds =>
             {
@@ -533,16 +629,19 @@ namespace Radzen
         /// <param name="options">The options.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns><c>true</c> if the user clicked the OK button, <c>false</c> otherwise.</returns>
-        public virtual async Task<bool?> Confirm(RenderFragment message, string title = "Confirm", ConfirmOptions? options = null, CancellationToken? cancellationToken = null)
+        public virtual async Task<bool?> Confirm(RenderFragment message, string? title = null, ConfirmOptions? options = null, CancellationToken? cancellationToken = null)
         {
+            title ??= Localize(nameof(Blazor.RadzenStrings.Dialog_ConfirmTitle));
+
             // Validate and set default values for the dialog options
             options ??= new();
-            options.OkButtonText = !String.IsNullOrEmpty(options.OkButtonText) ? options.OkButtonText : "Ok";
-            options.CancelButtonText = !String.IsNullOrEmpty(options.CancelButtonText) ? options.CancelButtonText : "Cancel";
+            options.OkButtonText = !String.IsNullOrEmpty(options.OkButtonText) ? options.OkButtonText : Localize(nameof(Blazor.RadzenStrings.Dialog_OkText));
+            options.CancelButtonText = !String.IsNullOrEmpty(options.CancelButtonText) ? options.CancelButtonText : Localize(nameof(Blazor.RadzenStrings.Dialog_CancelText));
             options.Width = !String.IsNullOrEmpty(options.Width) ? options.Width : ""; // Width is set to 600px by default by OpenAsync
             options.Style = !String.IsNullOrEmpty(options.Style) ? options.Style : "";
             options.CssClass = !String.IsNullOrEmpty(options.CssClass) ? $"rz-dialog-confirm {options.CssClass}" : "rz-dialog-confirm";
             options.WrapperCssClass = !String.IsNullOrEmpty(options.WrapperCssClass) ? $"rz-dialog-wrapper {options.WrapperCssClass}" : "rz-dialog-wrapper";
+            options.Role = "alertdialog";
 
             return await OpenAsync(title, ds =>
             {
@@ -582,15 +681,18 @@ namespace Radzen
         /// <param name="options">The options.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns><c>true</c> if the user clicked the OK button, <c>false</c> otherwise.</returns>
-        public virtual async Task<bool?> Alert(string message = "", string title = "Message", AlertOptions? options = null, CancellationToken? cancellationToken = null)
+        public virtual async Task<bool?> Alert(string message = "", string? title = null, AlertOptions? options = null, CancellationToken? cancellationToken = null)
         {
+            title ??= Localize(nameof(Blazor.RadzenStrings.Dialog_AlertTitle));
+
             // Validate and set default values for the dialog options
             options ??= new();
-            options.OkButtonText = !String.IsNullOrEmpty(options.OkButtonText) ? options.OkButtonText : "Ok";
+            options.OkButtonText = !String.IsNullOrEmpty(options.OkButtonText) ? options.OkButtonText : Localize(nameof(Blazor.RadzenStrings.Dialog_OkText));
             options.Width = !String.IsNullOrEmpty(options.Width) ? options.Width : "";
             options.Style = !String.IsNullOrEmpty(options.Style) ? options.Style : "";
             options.CssClass = !String.IsNullOrEmpty(options.CssClass) ? $"rz-dialog-alert {options.CssClass}" : "rz-dialog-alert";
             options.WrapperCssClass = !String.IsNullOrEmpty(options.WrapperCssClass) ? $"rz-dialog-wrapper {options.WrapperCssClass}" : "rz-dialog-wrapper";
+            options.Role = "alertdialog";
             options.ContentCssClass = !String.IsNullOrEmpty(options.ContentCssClass) ? $"rz-dialog-content {options.ContentCssClass}" : "rz-dialog-content";
 
             return await OpenAsync(title, ds =>
@@ -625,15 +727,18 @@ namespace Radzen
         /// <param name="options">The options.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns><c>true</c> if the user clicked the OK button, <c>false</c> otherwise.</returns>
-        public virtual async Task<bool?> Alert(RenderFragment message, string title = "Message", AlertOptions? options = null, CancellationToken? cancellationToken = null)
+        public virtual async Task<bool?> Alert(RenderFragment message, string? title = null, AlertOptions? options = null, CancellationToken? cancellationToken = null)
         {
+            title ??= Localize(nameof(Blazor.RadzenStrings.Dialog_AlertTitle));
+
             // Validate and set default values for the dialog options
             options ??= new();
-            options.OkButtonText = !String.IsNullOrEmpty(options.OkButtonText) ? options.OkButtonText : "Ok";
+            options.OkButtonText = !String.IsNullOrEmpty(options.OkButtonText) ? options.OkButtonText : Localize(nameof(Blazor.RadzenStrings.Dialog_OkText));
             options.Width = !String.IsNullOrEmpty(options.Width) ? options.Width : "";
             options.Style = !String.IsNullOrEmpty(options.Style) ? options.Style : "";
             options.CssClass = !String.IsNullOrEmpty(options.CssClass) ? $"rz-dialog-alert {options.CssClass}" : "rz-dialog-alert";
             options.WrapperCssClass = !String.IsNullOrEmpty(options.WrapperCssClass) ? $"rz-dialog-wrapper {options.WrapperCssClass}" : "rz-dialog-wrapper";
+            options.Role = "alertdialog";
             options.ContentCssClass = !String.IsNullOrEmpty(options.ContentCssClass) ? $"rz-dialog-content {options.ContentCssClass}" : "rz-dialog-content";
 
             return await OpenAsync(title, ds =>
@@ -712,6 +817,42 @@ namespace Radzen
                 {
                     showClose = value;
                     OnPropertyChanged(nameof(ShowClose));
+                }
+            }
+        }
+
+        private string? ariaLabel = "Dialog";
+        /// <summary>
+        /// Gets or sets the dialog aria-label text when no title is rendered.
+        /// </summary>
+        /// <value>The dialog aria-label text.</value>
+        public string? AriaLabel
+        {
+            get => ariaLabel;
+            set
+            {
+                if (ariaLabel != value)
+                {
+                    ariaLabel = value;
+                    OnPropertyChanged(nameof(AriaLabel));
+                }
+            }
+        }
+
+        private string? closeAriaLabel;
+        /// <summary>
+        /// Gets or sets the close button aria-label text. When not set a localized default is used.
+        /// </summary>
+        /// <value>The close button aria-label text.</value>
+        public string? CloseAriaLabel
+        {
+            get => closeAriaLabel;
+            set
+            {
+                if (closeAriaLabel != value)
+                {
+                    closeAriaLabel = value;
+                    OnPropertyChanged(nameof(CloseAriaLabel));
                 }
             }
         }
@@ -856,6 +997,27 @@ namespace Radzen
             }
         }
 
+        private Func<Task<bool>>? canClose;
+
+        /// <summary>
+        /// Gets or sets a callback invoked when the user attempts to close the dialog
+        /// (via X button, overlay click, or ESC key). Return <c>false</c> to prevent closing.
+        /// Not invoked when <see cref="DialogService.Close"/> is called programmatically.
+        /// </summary>
+        [JsonIgnore]
+        public Func<Task<bool>>? CanClose
+        {
+            get => canClose;
+            set
+            {
+                if (canClose != value)
+                {
+                    canClose = value;
+                    OnPropertyChanged(nameof(CanClose));
+                }
+            }
+        }
+
         private RenderFragment<DialogService>? titleContent;
         private bool resizable;
 
@@ -954,7 +1116,7 @@ namespace Radzen
             }
         }
 
-        private bool autoFocusFirstElement;
+        private bool autoFocusFirstElement = true;
 
         /// <summary>
         /// Gets or sets a value indicating whether to focus the first focusable HTML element. Set to <c>true</c> by default.
@@ -982,7 +1144,11 @@ namespace Radzen
             get => minWidth;
             set
             {
-                if (Equals(value, minWidth)) return;
+                if (Equals(value, minWidth))
+                {
+                    return;
+                }
+
                 minWidth = value;
                 OnPropertyChanged(nameof(MinWidth));
             }
@@ -998,39 +1164,53 @@ namespace Radzen
             get => minHeight;
             set
             {
-                if (Equals(value, minHeight)) return;
+                if (Equals(value, minHeight))
+                {
+                    return;
+                }
+
                 minHeight = value;
                 OnPropertyChanged(nameof(MinHeight));
             }
         }
 
-        private string resizeBarTitle = "Drag to resize";
+        private string? resizeBarTitle;
+        internal string? ResizeBarTitleValue => resizeBarTitle;
 
         /// <summary>
         /// Gets or sets the title of the resize bar.
         /// </summary>
         public string ResizeBarTitle
         {
-            get => resizeBarTitle;
+            get => resizeBarTitle ?? Localizer.Default.Get(nameof(Blazor.RadzenStrings.Dialog_ResizeBarTitle), System.Globalization.CultureInfo.CurrentUICulture);
             set
             {
-                if (value == resizeBarTitle) return;
+                if (value == resizeBarTitle)
+                {
+                    return;
+                }
+
                 resizeBarTitle = value;
                 OnPropertyChanged(nameof(ResizeBarTitle));
             }
         }
 
-        private string resizeBarAriaLabel = "Resize side dialog";
+        private string? resizeBarAriaLabel;
+        internal string? ResizeBarAriaLabelValue => resizeBarAriaLabel;
 
         /// <summary>
         /// Gets or sets the aria label of the resize bar.
         /// </summary>
         public string ResizeBarAriaLabel
         {
-            get => resizeBarAriaLabel;
+            get => resizeBarAriaLabel ?? Localizer.Default.Get(nameof(Blazor.RadzenStrings.Dialog_ResizeBarAriaLabel), System.Globalization.CultureInfo.CurrentUICulture);
             set
             {
-                if (value == resizeBarAriaLabel) return;
+                if (value == resizeBarAriaLabel)
+                {
+                    return;
+                }
+
                 resizeBarAriaLabel = value;
                 OnPropertyChanged(nameof(ResizeBarAriaLabel));
             }
@@ -1235,6 +1415,8 @@ namespace Radzen
             }
         }
 
+        internal string Role { get; set; } = "dialog";
+
         private bool closeDialogOnEsc = true;
 
         /// <summary>
@@ -1346,13 +1528,13 @@ namespace Radzen
             }
         }
 
-        private Dictionary<string, object>? parameters;
+        private Dictionary<string, object?>? parameters;
 
         /// <summary>
         /// Gets or sets the parameters.
         /// </summary>
         /// <value>The parameters.</value>
-        public Dictionary<string, object>? Parameters
+        public Dictionary<string, object?>? Parameters
         {
             get => parameters;
             set

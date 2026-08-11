@@ -1,19 +1,24 @@
-﻿@page "/steps"
-@page "/docs/guides/components/steps.html"
+@page "/steps"
 
 <RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8">
-    Steps
+    Blazor Steps
 </RadzenText>
 <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.P" class="rz-pb-4">
-    Use Radzen Blazor <strong>Steps</strong> component to guide users through a process or sequence of actions. The component consists of a series of numbered steps that represent the various stages of the process.
-</RadzenText>
-
-<RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.P" class="rz-pb-4">
-    This demo shows a wizard-style steps component with navigation between sequential stages, including the <code>CanChange</code> event for conditional validation that prevents users from proceeding until requirements are met.
+    The Blazor Steps component guides users through a multi-step process (wizard) with numbered stages.
 </RadzenText>
 
 <RadzenExample ComponentName="Steps" Example="StepsConfig">
     <StepsConfig />
+</RadzenExample>
+
+<RadzenText Anchor="steps#transition" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12">
+    Transition
+</RadzenText>
+<RadzenText TextStyle="TextStyle.Body1" class="rz-mb-8">
+    Use the <code>Transition</code> parameter to animate the step content when switching between steps. Set it to <code>StepsTransition.Fade</code> for a fade-in effect or <code>StepsTransition.Slide</code> for a slide-in effect. Use <code>TransitionDuration</code> to control the animation speed.
+</RadzenText>
+<RadzenExample ComponentName="Steps" Example="StepsTransitionConfig">
+    <StepsTransitionConfig />
 </RadzenExample>
 
 <RadzenText Anchor="steps#canchange-event" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12">
@@ -25,3 +30,24 @@
 <RadzenExample ComponentName="StepsCanChange" Example="StepsCanChange">
     <StepsCanChange />
 </RadzenExample>
+
+<RadzenText Anchor="steps#keyboard-navigation" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12">
+    Keyboard Navigation
+</RadzenText>
+<RadzenText TextStyle="TextStyle.Body1" class="rz-mb-8">
+    The following keys or key combinations provide a way for users to navigate and interact with Radzen Blazor Steps component.
+</RadzenText>
+
+<KeyboardNavigationDataGrid Data="@shortcuts" />
+
+@code {
+    public List<KeyboardShortcut> shortcuts = new()
+    {
+        new KeyboardShortcut { Key = "Tab", Action = "Move focus to the selected step." },
+        new KeyboardShortcut { Key = "Left Arrow", Action = "Move focus to the previous step, wrapping from the first step to the last." },
+        new KeyboardShortcut { Key = "Right Arrow", Action = "Move focus to the next step, wrapping from the last step to the first." },
+        new KeyboardShortcut { Key = "Home", Action = "Move focus to the first step." },
+        new KeyboardShortcut { Key = "End", Action = "Move focus to the last step." },
+        new KeyboardShortcut { Key = "Space or Enter", Action = "Select the focused step when step selection is allowed and the step is not disabled." }
+    };
+}

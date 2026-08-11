@@ -152,6 +152,12 @@ namespace Radzen
         /// <value>The summary content.</value>
         public RenderFragment<NotificationService>? SummaryContent { get; set; }
 
+        /// <summary>
+        /// Gets or sets the close button aria-label. When not set a localized default is used.
+        /// </summary>
+        /// <value>The close button aria-label.</value>
+        public string? CloseAriaLabel { get; set; }
+
 
         #region Implementation of IEquatable<NotificationMessage> and operators overloading
 
@@ -162,9 +168,15 @@ namespace Radzen
         /// <returns></returns>
         public bool Equals(NotificationMessage? other)
         {
-            if(other == null) return false;
+            if(other == null)
+            {
+                return false;
+            }
 
-            if(object.ReferenceEquals(this, other)) return true;
+            if (object.ReferenceEquals(this, other))
+            {
+                return true;
+            }
 
             return this.Severity == other.Severity
                 && this.Summary == other.Summary

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
@@ -156,11 +156,30 @@ namespace Radzen.Blazor
         [Parameter]
         public string? Placeholder { get; set; }
 
+        private string? togglePopupAriaLabel;
+
         /// <summary>
         /// Specifies the aria label for the toggle popup button.
         /// </summary>
         [Parameter]
-        public string TogglePopupAriaLabel { get; set; } = "Toggle popup";
+        public string TogglePopupAriaLabel { get => togglePopupAriaLabel ?? Localize(nameof(RadzenStrings.TimeSpanPicker_TogglePopupAriaLabel)); set => togglePopupAriaLabel = value; }
+
+        private string? popupAriaLabel;
+
+        /// <summary>
+        /// Specifies the aria label for the popup.
+        /// </summary>
+        [Parameter]
+        public string PopupAriaLabel { get => popupAriaLabel ?? Localize(nameof(RadzenStrings.TimeSpanPicker_PopupAriaLabel)); set => popupAriaLabel = value; }
+
+        private string? clearAriaLabel;
+
+        /// <summary>
+        /// Gets or sets the clear button aria label text.
+        /// </summary>
+        /// <value>The clear button aria label text.</value>
+        [Parameter]
+        public string ClearAriaLabel { get => clearAriaLabel ?? Localize(nameof(RadzenStrings.TimeSpanPicker_ClearAriaLabel)); set => clearAriaLabel = value; }
         #endregion
 
         #region Parameters: panel config
@@ -227,33 +246,37 @@ namespace Radzen.Blazor
         [Parameter]
         public string? MillisecondsStep { get; set; }
 
-        #if NET7_0_OR_GREATER
         /// <summary>
         /// Specifies the step of the microseconds field in the picker panel.
         /// </summary>
         [Parameter]
         public string? MicrosecondsStep { get; set; }
-#endif
         #endregion
 
         #region Parameters: panel texts
+        private string? confirmationButtonText;
+
         /// <summary>
         /// Specifies the text of the confirmation button. Used only if <see cref="ShowConfirmationButton"/> is <code>true</code>.
         /// </summary>
         [Parameter]
-        public string ConfirmationButtonText { get; set; } = "OK";
+        public string ConfirmationButtonText { get => confirmationButtonText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_ConfirmationButtonText)); set => confirmationButtonText = value; }
+
+        private string? positiveButtonText;
 
         /// <summary>
         /// Specifies the text of the positive value button.
         /// </summary>
         [Parameter]
-        public string PositiveButtonText { get; set; } = "+";
+        public string PositiveButtonText { get => positiveButtonText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_PositiveButtonText)); set => positiveButtonText = value; }
+
+        private string? negativeButtonText;
 
         /// <summary>
         /// Specifies the text of the negative value button.
         /// </summary>
         [Parameter]
-        public string NegativeButtonText { get; set; } = "−";
+        public string NegativeButtonText { get => negativeButtonText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_NegativeButtonText)); set => negativeButtonText = value; }
 
         /// <summary>
         /// Specifies the text displayed next to the fields in the panel when the value is positive and there's no sign picker.
@@ -261,49 +284,61 @@ namespace Radzen.Blazor
         [Parameter]
         public string PositiveValueText { get; set; } = string.Empty;
 
+        private string? negativeValueText;
+
         /// <summary>
         /// Specifies the text displayed next to the fields in the panel when the value is negative and there's no sign picker.
         /// </summary>
         [Parameter]
-        public string NegativeValueText { get; set; } = "−";
+        public string NegativeValueText { get => negativeValueText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_NegativeValueText)); set => negativeValueText = value; }
+
+        private string? daysUnitText;
 
         /// <summary>
         /// Specifies the days label text.
         /// </summary>
         [Parameter]
-        public string DaysUnitText { get; set; } = "Days";
+        public string DaysUnitText { get => daysUnitText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_DaysUnitText)); set => daysUnitText = value; }
+
+        private string? hoursUnitText;
 
         /// <summary>
         /// Specifies the hours label text.
         /// </summary>
         [Parameter]
-        public string HoursUnitText { get; set; } = "Hours";
+        public string HoursUnitText { get => hoursUnitText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_HoursUnitText)); set => hoursUnitText = value; }
+
+        private string? minutesUnitText;
 
         /// <summary>
         /// Specifies the minutes label text.
         /// </summary>
         [Parameter]
-        public string MinutesUnitText { get; set; } = "Minutes";
+        public string MinutesUnitText { get => minutesUnitText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_MinutesUnitText)); set => minutesUnitText = value; }
+
+        private string? secondsUnitText;
 
         /// <summary>
         /// Specifies the seconds label text.
         /// </summary>
         [Parameter]
-        public string SecondsUnitText { get; set; } = "Seconds";
+        public string SecondsUnitText { get => secondsUnitText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_SecondsUnitText)); set => secondsUnitText = value; }
+
+        private string? millisecondsUnitText;
 
         /// <summary>
         /// Specifies the milliseconds label text.
         /// </summary>
         [Parameter]
-        public string MillisecondsUnitText { get; set; } = "Milliseconds";
+        public string MillisecondsUnitText { get => millisecondsUnitText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_MillisecondsUnitText)); set => millisecondsUnitText = value; }
 
-#if NET7_0_OR_GREATER
+        private string? microsecondsUnitText;
+
         /// <summary>
         /// Specifies the microseconds label text.
         /// </summary>
         [Parameter]
-        public string MicrosecondsUnitText { get; set; } = "Microseconds";
-        #endif
+        public string MicrosecondsUnitText { get => microsecondsUnitText ?? Localize(nameof(RadzenStrings.TimeSpanPicker_MicrosecondsUnitText)); set => microsecondsUnitText = value; }
         #endregion
 
         #region Parameters: other config
@@ -341,7 +376,9 @@ namespace Radzen.Blazor
             set
             {
                 if (form == value || value is null)
+                {
                     return;
+                }
 
                 form = value;
                 form.AddComponent(this);
@@ -686,6 +723,7 @@ namespace Radzen.Blazor
             => ShowPopupButton ? Task.CompletedTask : ClickPopupButton();
 
         private bool preventKeyPress;
+        private bool stopKeydownPropagation;
         private async Task PressKey(KeyboardEventArgs args)
         {
             if (PreventPopupToggle)
@@ -697,24 +735,32 @@ namespace Radzen.Blazor
 
             if (key == "Enter")
             {
+                stopKeydownPropagation = true;
                 await TogglePopup();
             }
             else if (key == "Escape")
             {
+                stopKeydownPropagation = true;
                 await ClosePopup();
                 await FocusAsync();
+            }
+            else
+            {
+                stopKeydownPropagation = false;
             }
         }
         #endregion
 
         #region Internal: popup general actions
-        private Popup? popup;
+        private RadzenPopup? popup;
 
         private Task TogglePopup()
             => Inline ? Task.CompletedTask : popup?.ToggleAsync(Element) ?? Task.CompletedTask;
 
         private Task ClosePopup()
             => Inline ? Task.CompletedTask : popup?.CloseAsync(Element) ?? Task.CompletedTask;
+
+        private bool isPopupOpen;
 
         private async Task PopupKeyDown(KeyboardEventArgs args)
         {
@@ -728,11 +774,13 @@ namespace Radzen.Blazor
 
         private void OnPopupOpen()
         {
+            isPopupOpen = true;
             ResetUnconfirmedValue();
             preventKeyPress = true;
         }
         private void OnPopupClose()
         {
+            isPopupOpen = false;
             ResetUnconfirmedValue();
             preventKeyPress = false;
         }
@@ -747,9 +795,7 @@ namespace Radzen.Blazor
                 TimeSpanUnit.Minute => TimeSpan.FromMinutes(value),
                 TimeSpanUnit.Second => TimeSpan.FromSeconds(value),
                 TimeSpanUnit.Millisecond => TimeSpan.FromMilliseconds(value),
-                #if NET7_0_OR_GREATER
                 TimeSpanUnit.Microsecond => TimeSpan.FromMicroseconds(value),
-                #endif
                 _ => TimeSpan.Zero,
             };
         private static int GetTimeSpanUnitValue(TimeSpanUnit unit, TimeSpan timeSpan)
@@ -760,9 +806,7 @@ namespace Radzen.Blazor
                 TimeSpanUnit.Minute => timeSpan.Minutes,
                 TimeSpanUnit.Second => timeSpan.Seconds,
                 TimeSpanUnit.Millisecond => timeSpan.Milliseconds,
-                #if NET7_0_OR_GREATER
                 TimeSpanUnit.Microsecond => timeSpan.Microseconds,
-                #endif
                 _ => 0,
             };
         private static readonly Dictionary<TimeSpanUnit, int> _timeUnitMaxAbsoluteValues = new()
@@ -771,10 +815,8 @@ namespace Radzen.Blazor
                 { TimeSpanUnit.Hour, 23 },
                 { TimeSpanUnit.Minute, 59 },
                 { TimeSpanUnit.Second, 59 },
-                { TimeSpanUnit.Millisecond, 999 }
-                #if NET7_0_OR_GREATER
-                , { TimeSpanUnit.Microsecond, 999 }
-                #endif
+                { TimeSpanUnit.Millisecond, 999 },
+                { TimeSpanUnit.Microsecond, 999 }
             };
         private static readonly Dictionary<TimeSpanUnit, int> _timeUnitZeroValues = Enum
             .GetValues<TimeSpanUnit>()
@@ -836,14 +878,12 @@ namespace Radzen.Blazor
             }
             timeUnitMaxValues[TimeSpanUnit.Millisecond] = 0;
 
-#if NET7_0_OR_GREATER
             if (boundary.Microseconds != 0)
             {
                 timeUnitMaxValues[TimeSpanUnit.Microsecond] = Math.Abs(boundary.Microseconds);
                 return timeUnitMaxValues;
             }
             timeUnitMaxValues[TimeSpanUnit.Microsecond] = 0;
-#endif
 
             return timeUnitMaxValues;
         }
@@ -926,9 +966,16 @@ namespace Radzen.Blazor
         #endregion
 
         #region Internal: styles
+        /// <summary>
+        /// Gets or sets the size of the component.
+        /// </summary>
+        [Parameter]
+        public InputSize InputSize { get; set; } = InputSize.Medium;
+
         /// <inheritdoc />
         protected override string GetComponentCssClass()
              => ClassList.Create("rz-timespanpicker")
+                .AddInputSize(InputSize)
                 .Add("rz-timespanpicker-inline", Inline)
                 .AddDisabled(Disabled)
                 .Add("rz-state-empty", !HasValue)

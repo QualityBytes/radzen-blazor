@@ -1,15 +1,10 @@
-﻿@page "/tabs"
-@page "/docs/guides/components/tabs.html"
+@page "/tabs"
 
 <RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8">
-    Tabs
+    Blazor Tabs
 </RadzenText>
 <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.P" class="rz-pb-4">
-    Demonstration and configuration of the Radzen Blazor <strong>Tabs</strong> component.
-</RadzenText>
-
-<RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.P" class="rz-pb-4">
-    These demos showcase tabbed interfaces with various configurations including tab positioning, server/client render modes, dynamic tab item modifications, tab wrapping behavior, and conditional tab change prevention with the <code>CanChange</code> event.
+    The Blazor Tabs component organizes content into tabbed panels, with positioning, dynamic tabs, and lazy or client/server rendering.
 </RadzenText>
 
 <RadzenText Anchor="tabs#tabs-position" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-8">
@@ -74,6 +69,16 @@
 </RadzenExample>
 
 
+<RadzenText Anchor="tabs#reorder" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12">
+    Reorder tabs
+</RadzenText>
+<RadzenText TextStyle="TextStyle.Body1" class="rz-mb-8">
+    Set <code>AllowReorder</code> to <code>true</code> to enable drag and drop reordering of tabs.
+</RadzenText>
+<RadzenExample ComponentName="Tabs" Example="TabsReorder">
+    <TabsReorder />
+</RadzenExample>
+
 <RadzenText Anchor="tabs#keyboard-navigation" TextStyle="TextStyle.H5" TagName="TagName.H2" class="rz-pt-12">
     Keyboard Navigation
 </RadzenText>
@@ -87,8 +92,12 @@
     public List<KeyboardShortcut> shortcuts = new()
     {
         new KeyboardShortcut { Key = "Tab", Action = "Navigate to a Tabs component." },
-        new KeyboardShortcut { Key = "RightArrow", Action = "Focus next Tab." },
-        new KeyboardShortcut { Key = "LeftArrow", Action = "Focus previous Tab." },
+        new KeyboardShortcut { Key = "RightArrow", Action = "Focus next Tab in a horizontal tab list, wrapping from the last Tab to the first and skipping disabled Tabs." },
+        new KeyboardShortcut { Key = "LeftArrow", Action = "Focus previous Tab in a horizontal tab list, wrapping from the first Tab to the last and skipping disabled Tabs." },
+        new KeyboardShortcut { Key = "DownArrow", Action = "Focus next Tab in a vertical tab list, wrapping from the last Tab to the first and skipping disabled Tabs." },
+        new KeyboardShortcut { Key = "UpArrow", Action = "Focus previous Tab in a vertical tab list, wrapping from the first Tab to the last and skipping disabled Tabs." },
+        new KeyboardShortcut { Key = "Home", Action = "Focus the first Tab." },
+        new KeyboardShortcut { Key = "End", Action = "Focus the last Tab." },
         new KeyboardShortcut { Key = "Space or Enter on a focused Tab", Action = "Select the Tab." }
     };
 }

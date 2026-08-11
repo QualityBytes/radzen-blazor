@@ -7,29 +7,32 @@
 @{var firstLevel = Grid?.AllowCompositeDataCells == true ? 0 : (Grid?.deepestChildColumnLevel ?? 0); }
 @for(var i = firstLevel; (Grid?.AllowCompositeDataCells == true ? i <= (Grid?.deepestChildColumnLevel ?? 0) + 1 : i < (Grid?.deepestChildColumnLevel ?? 0) + 1); i++)
 {
-<tr class="@(Grid?.RowStyle(Item, Index) ?? "")" @attributes="@(rowArgs?.Item2)">
+<tr role="row" aria-selected="@(Grid?.RowAriaSelected(Item, Index))" aria-level="@(Grid?.RowAriaLevel(Item))" aria-rowindex="@(Grid?.RowAriaRowIndex(Index))" class="@(Grid?.RowStyle(Item, Index) ?? "")" @attributes="@(rowArgs?.Item2)">
     @if (Grid?.ShowGroupExpandColumn == true)
     {
         @foreach(var g in Grid.Groups)
         {
             @if (i == firstLevel)
             {
-              <td class="rz-col-icon" rowspan="@((Grid?.AllowCompositeDataCells == true ? ((Grid?.deepestChildColumnLevel ?? 0) + 1) : 1))">
+              <td role="gridcell" class="rz-col-icon" rowspan="@((Grid?.AllowCompositeDataCells == true ? ((Grid?.deepestChildColumnLevel ?? 0) + 1) : 1))">
                   <span class="rz-column-title"></span>
               </td>
             }
-           
+
         }
     }
     @if (Grid?.Template != null && Grid?.ShowExpandColumn == true && i == firstLevel)
     {
-        <td class="rz-col-icon" rowspan="@((Grid?.AllowCompositeDataCells == true ? ((Grid?.deepestChildColumnLevel ?? 0) + 1) : 1))">
+        <td role="gridcell" class="rz-col-icon" rowspan="@((Grid?.AllowCompositeDataCells == true ? ((Grid?.deepestChildColumnLevel ?? 0) + 1) : 1))">
             <span class="rz-column-title"></span>
             @if (rowArgs?.Item1.Expandable == true && !(Grid?.LoadChildData.HasDelegate ?? false))
             {
-                <a id="@((Grid?.GridId() ?? "") + Item.GetHashCode())" aria-label="@(Grid?.ExpandChildItemAriaLabel ?? "")" @onclick:preventDefault="true" @onclick="@(_ => Grid?.ExpandItem(Item)!)" @onclick:stopPropagation>
+                <button type="button" tabindex="-1" id="@((Grid?.GridId() ?? "") + Item.GetHashCode())" aria-label="@(Grid?.ExpandChildItemAriaLabel ?? "")"
+                        aria-expanded="@(Grid != null && Grid.IsRowExpanded(Item) ? "true" : "false")"
+                        class="rz-button rz-button-sm rz-button-icon-only rz-variant-text rz-base rz-shade-default"
+                        @onclick="@(_ => Grid?.ExpandItem(Item)!)" @onclick:stopPropagation>
                     <span class="@(Grid?.ExpandedItemStyle(Item) ?? "")"></span>
-                </a>
+                </button>
             }
         </td>
     }
@@ -55,18 +58,23 @@
 
             object? colspan = null;
             cellAttr?.TryGetValue("colspan", out colspan);
-
-            if (colspan != null)
-            {
-                j = j + (int)Convert.ChangeType(colspan, TypeCode.Int32) - 1;
-            }
+            int colspanValue = colspan != null ? (int)Convert.ChangeType(colspan, TypeCode.Int32) : 1;
 
             object? rowspan = null;
             cellAttr?.TryGetValue("rowspan", out rowspan);
 
             if (rowspan != null && Grid != null)
             {
-                Grid.rowSpans.Add(j, (int)Convert.ChangeType(rowspan, TypeCode.Int32));
+                int rowspanValue = (int)Convert.ChangeType(rowspan, TypeCode.Int32);
+                for (int c = j; c < j + colspanValue; c++)
+                {
+                    Grid.rowSpans[c] = rowspanValue;
+                }
+            }
+
+            if (colspan != null)
+            {
+                j = j + colspanValue - 1;
             }
 
             @if (Grid != null && cellAttr != null && rowArgs != null)
@@ -82,8 +90,8 @@
 {
     @if (Grid.IsRowInEditMode(Item) && Grid.EditTemplate != null)
     {
-        <tr class="rz-expanded-row-content" @onkeydown:stopPropagation>
-            <td colspan="@(Columns.Sum(c => c.GetColSpan()) + (Grid.ShowExpandColumn ? 1 : 0) + Grid.Groups.Count)">
+        <tr role="row" class="rz-expanded-row-content" @onkeydown:stopPropagation>
+            <td role="gridcell" colspan="@(Columns.Sum(c => c.GetColSpan()) + (Grid.ShowExpandColumn ? 1 : 0) + Grid.Groups.Count)">
                 <div class="rz-expanded-row-template" style="position:sticky">
                     <CascadingValue Value=@EditContext>
                         <CascadingValue Value=this>
@@ -96,8 +104,8 @@
     }
     else if (Grid.Template != null)
     {
-        <tr class="rz-expanded-row-content" @onkeydown:stopPropagation>
-            <td colspan="@(Columns.Sum(c => c.GetColSpan()) + (Grid.ShowExpandColumn ? 1 : 0) + Grid.Groups.Count)">
+        <tr role="row" class="rz-expanded-row-content" @onkeydown:stopPropagation>
+            <td role="gridcell" colspan="@(Columns.Sum(c => c.GetColSpan()) + (Grid.ShowExpandColumn ? 1 : 0) + Grid.Groups.Count)">
                 <div class="rz-expanded-row-template" style="position:sticky">
                     @Grid.Template(Item)
                 </div>

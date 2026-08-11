@@ -1,3 +1,4 @@
+@use 'sass:map';
 $grid-data-border-shadow: none !default;
 $grid-cell-border: var(--rz-border-normal) !default;
 $grid-right-cell-border: $grid-cell-border !default;
@@ -234,8 +235,14 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
 }
 
 .rz-grid-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
 
   th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     background-color: var(--rz-grid-header-background-color);
     padding: 0;
     white-space: nowrap;
@@ -838,7 +845,7 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
         inset-inline-start: calc(var(--rz-border-width) + 1px);
         height: calc(var(--rz-input-height) - var(--rz-border-width) * 2 - 2px);
         max-height: calc(var(--rz-input-height) - var(--rz-border-width) * 2 - 2px);
-        line-height: calc(map-get($button-sizes, md, line-height) - var(--rz-border-width) * 2 - 2px);
+        line-height: calc(map.get($button-sizes, md, line-height) - var(--rz-border-width) * 2 - 2px);
         border-radius: calc(var(--rz-input-border-radius) - var(--rz-border-width) - 1px);
       }
 
@@ -846,7 +853,7 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
         inset-inline-start: calc(var(--rz-border-width));
         height: calc(var(--rz-input-height) - var(--rz-border-width) * 2);
         max-height: calc(var(--rz-input-height) - var(--rz-border-width) * 2);
-        line-height: calc(map-get($button-sizes, md, line-height) - var(--rz-border-width) * 2);
+        line-height: calc(map.get($button-sizes, md, line-height) - var(--rz-border-width) * 2);
         border-start-start-radius: calc(var(--rz-input-border-radius) - var(--rz-border-width));
         border-start-end-radius: 0;
         border-end-start-radius: calc(var(--rz-input-border-radius) - var(--rz-border-width));
@@ -857,12 +864,12 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
     &:has(.rz-filter-button) {
       .rz-cell-filter-label {
         position: relative;
-        min-width: calc(2 * map-get($button-sizes, md, min-width));
+        min-width: calc(2 * map.get($button-sizes, md, min-width));
       }
       
       .rz-textbox,
       .rz-inputtext {
-        text-indent: map-get($button-sizes, md, min-width);
+        text-indent: map.get($button-sizes, md, min-width);
       }
     }
   }
@@ -912,7 +919,7 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
   inset: 0;
   background-color: var(--rz-grid-loading-indicator-background-color);
   opacity: var(--rz-grid-loading-indicator-background-opacity);
-  z-index: 2;
+  z-index: 3;
 }
 
 .rz-datatable-loading-content {
@@ -921,7 +928,7 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
   top: 50%;
   transform: translate(-50%, -50%);
   color: var(--rz-grid-loading-indicator-color);
-  z-index: 2;
+  z-index: 3;
 
   .rzi-circle-o-notch {
     @extend %rzi;
@@ -1055,6 +1062,9 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
 }
 
 .rz-grid-filter-icon {
+  background: none;
+  border: none;
+  padding: 0;
   justify-self: flex-end;
   color: var(--rz-grid-filter-color);
   margin-inline: var(--rz-grid-header-filter-icon-margin-inline);
@@ -1092,18 +1102,6 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
 
 .rz-grid-table td, .rz-grid-table th {
   padding: var(--rz-grid-cell-padding);
-}
-
-.rz-grid-table thead {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-
-  th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-  }
 }
 
 .rz-grid-table-fixed {
@@ -1150,7 +1148,7 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
 .rz-grid-table tfoot, .rz-grid-table tfoot td {
   position: sticky;
   bottom: 0;
-  z-index: 1;
+  z-index: 2;
 }
 
 .rz-grid-table {
@@ -1270,6 +1268,10 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
     display: flex;
     align-items: center;
     text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
   }
 }
 
@@ -1292,6 +1294,22 @@ $column-draggable-shadow: 0 8px 10px 0 rgba(0, 0, 0, 0.1) !default;
 .rz-filter-menu-symbol {
   width: 1.75rem;
   display: inline-block;
+}
+
+.rz-filter-menu-item {
+  width: 100%;
+  text-align: start;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rz-cell-filter-clear {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
 .rz-filter-button {

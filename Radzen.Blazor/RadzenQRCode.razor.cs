@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
+using Radzen.Blazor.Rendering;
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Text;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace Radzen.Blazor
 {
@@ -88,19 +90,19 @@ namespace Radzen.Blazor
         /// <value>The size in CSS units. Default is "100%".</value>
         [Parameter] public string Size { get; set; } = "100%";
 
-		/// <summary>
-		/// Gets or sets the color of the QR code modules (the dark squares/dots).
-		/// Supports any valid CSS color. Use high contrast with background for best scanability.
-		/// </summary>
-		/// <value>The foreground color. Default is "#000" (black).</value>
-		[Parameter] public string Foreground { get; set; } = "#000";
+        /// <summary>
+        /// Gets or sets the color of the QR code modules (the dark squares/dots).
+        /// Supports any valid CSS color. Use high contrast with background for best scanability.
+        /// </summary>
+        /// <value>The foreground color. Default is "#000" (black).</value>
+        [Parameter] public string Foreground { get; set; } = "#000";
 
-		/// <summary>
-		/// Gets or sets the background color of the QR code.
-		/// Should contrast well with the foreground color for reliable scanning.
-		/// </summary>
-		/// <value>The background color. Default is "#FFF" (white).</value>
-		[Parameter] public string Background { get; set; } = "#FFF";
+        /// <summary>
+        /// Gets or sets the background color of the QR code.
+        /// Should contrast well with the foreground color for reliable scanning.
+        /// </summary>
+        /// <value>The background color. Default is "#FFF" (white).</value>
+        [Parameter] public string Background { get; set; } = "#FFF";
 
         /// <summary>
         /// Gets or sets the visual shape of the QR code modules (data squares).
@@ -152,16 +154,104 @@ namespace Radzen.Blazor
         [Parameter] public double ImageBackgroundOpacity { get; set; } = 1.0;
 
         /// <summary>
+        /// Gets or sets the quiet zone (margin) size in QR code modules around the QR code.
+        /// The quiet zone helps scanners detect the QR code boundaries. The QR standard recommends 4 modules.
+        /// Set to 0 to remove the margin entirely.
+        /// </summary>
+        /// <value>The quiet zone size in modules. Default is 4.</value>
+        [Parameter] public int QuietZone { get; set; } = 4;
+
+        /// <summary>
         /// Gets the component CSS class.
         /// </summary>
         protected override string GetComponentCssClass() => "rz-qrcode";
         private static string Format(double v) => v.ToString(CultureInfo.InvariantCulture);
+        private static (string Color, double Opacity) GetSvgFillParts(string? color)
+        {
+            if (string.IsNullOrWhiteSpace(color))
+            {
+                return ("none", 1);
+            }
+
+            if (string.Equals(color, "transparent", StringComparison.OrdinalIgnoreCase))
+            {
+                return ("rgb(0, 0, 0)", 0);
+            }
+
+            var rgb = RGB.Parse(color);
+            if (rgb == null)
+            {
+                return (color, 1);
+            }
+
+            var opacity = Math.Clamp(rgb.Alpha, 0, 1);
+            var fill = $"rgb({Format(rgb.Red)}, {Format(rgb.Green)}, {Format(rgb.Blue)})";
+            return (fill, opacity);
+        }
         private static bool IsFinderCell(int r, int c, int n)
         {
             bool inTL = r < 7 && c < 7;
             bool inTR = r < 7 && c >= n - 7;
             bool inBL = r >= n - 7 && c < 7;
             return inTL || inTR || inBL;
+        }
+
+        /// <summary>
+        /// Returns the SVG markup of the rendered QR code as a string.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="Task{String}"/> representing the asynchronous operation. The task result contains the SVG markup of the QR code.
+        /// </returns>
+        public async Task<string> ToSvg()
+        {
+            if (JSRuntime != null)
+            {
+                return await JSRuntime.InvokeAsync<string>("Radzen.outerHTML", Element);
+            }
+            return string.Empty;
+        }
+
+        /// <summary>
+        /// Renders the QR code as a PNG image and downloads it in the browser.
+        /// </summary>
+        /// <param name="fileName">The download file name. Default is <c>qrcode.png</c>.</param>
+        /// <param name="width">The PNG width in pixels. When omitted the rendered size scaled by the device pixel ratio is used.</param>
+        /// <param name="height">The PNG height in pixels. When omitted it is derived from <paramref name="width"/> preserving the aspect ratio.</param>
+        public async Task ToPng(string fileName = "qrcode.png", int? width = null, int? height = null)
+        {
+            if (JSRuntime != null)
+            {
+                var svg = await ToSvg();
+                await JSRuntime.InvokeVoidAsync("Radzen.downloadSvgAsPng", svg, fileName, width, height);
+            }
+        }
+
+        /// <summary>
+        /// Renders the QR code as a PNG image and returns the image data.
+        /// Use this to store the QR code in a database, embed it in documents, or send it to an API instead of downloading it.
+        /// </summary>
+        /// <param name="width">The PNG width in pixels. When <c>null</c> the rendered size scaled by the device pixel ratio is used.</param>
+        /// <param name="height">The PNG height in pixels. When <c>null</c> it is derived from <paramref name="width"/> preserving the aspect ratio.</param>
+        /// <returns>
+        /// A <see cref="Task{TResult}"/> representing the asynchronous operation. The task result contains the PNG image data.
+        /// </returns>
+        public async Task<byte[]> ToPng(int? width, int? height = null)
+        {
+            if (JSRuntime != null)
+            {
+                var svg = await ToSvg();
+
+                if (!string.IsNullOrEmpty(svg))
+                {
+                    await using var png = await JSRuntime.InvokeAsync<IJSStreamReference>("Radzen.svgToPng", svg, width, height);
+                    using var stream = await png.OpenReadStreamAsync(maxAllowedSize: 32 * 1024 * 1024);
+                    using var memoryStream = new MemoryStream();
+                    await stream.CopyToAsync(memoryStream);
+                    return memoryStream.ToArray();
+                }
+            }
+
+            return Array.Empty<byte>();
         }
     }
 }

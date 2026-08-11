@@ -1,14 +1,10 @@
 @page "/markdown"
 
 <RadzenText TextStyle="TextStyle.H2" TagName="TagName.H1" class="rz-pt-8">
-    Markdown
+    Blazor Markdown
 </RadzenText>
 <RadzenText TextStyle="TextStyle.Subtitle1" TagName="TagName.P" class="rz-pb-4">
-    Demonstration and configuration of the Radzen Blazor <strong>Markdown</strong> component.
-</RadzenText>
-
-<RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.P" class="rz-pb-4">
-    In this demo markdown content renders with <strong>headings</strong>, <strong>bold text</strong>, <strong>lists</strong>, and <strong>code blocks</strong>, with a dropdown to select <code>AutoLinkHeadingDepth</code> (0-6) which automatically generates anchor links for headings up to the specified depth level.
+    The Blazor Markdown component (RadzenMarkdown) renders Markdown content as HTML, with auto-linked headings and support for embedding Blazor components inside the markdown.
 </RadzenText>
 
 <RadzenExample ComponentName="Markdown" Example="MarkdownConfig">
@@ -16,7 +12,7 @@
 </RadzenExample>
 
 <RadzenAlert AlertStyle="AlertStyle.Light" class="rz-mt-4">
-Blazor tags inside RadzenMarkdown will be processed. To avoid that you can use a multline string literal.
+Blazor tags inside RadzenMarkdown will be processed. To avoid that you can use a multiline string literal.
     <pre><code>
 &lt;RadzenMarkdown&gt;
 ```

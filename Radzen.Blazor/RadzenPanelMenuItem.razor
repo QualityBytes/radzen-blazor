@@ -3,41 +3,20 @@
 @inherits RadzenComponent
 @if (Visible)
 {
-    <li @ref=@Element style=@Style @attributes=@Attributes class=@GetCssClass() id=@GetId() @onclick=@(this.AsNonRenderingEventHandler<MouseEventArgs>(OnClick)) @onclick:stopPropagation>
+    <li @ref=@Element style=@Style @attributes=@Attributes class="@(GetCssClass() + ExpandableClass)" id=@GetId()
+        role="menuitem" tabindex="-1" aria-disabled="@(Disabled ? "true" : "false")"
+        aria-controls="@(RenderSubmenu ? $"{GetId()}-submenu" : null)"
+        aria-expanded="@(ChildContent != null ? expanded.ToString().ToLowerInvariant() : null)"
+        @onclick=@(this.AsNonRenderingEventHandler<MouseEventArgs>(OnClick)) @onclick:stopPropagation @onkeydown="OnKeyDown">
         <div class=@WrapperClass>
             @if (Path != null)
             {
-                <NavLink tabindex="-1" target="@Target" class=@LinkClass style="@(Parent?.DisplayStyle == MenuItemDisplayStyle.Icon?"margin-inline-end:0px;":"")" href="@Path" Match="@Match">
-                    @if (!string.IsNullOrEmpty(Icon) && (Parent?.DisplayStyle == MenuItemDisplayStyle.Icon || Parent?.DisplayStyle == MenuItemDisplayStyle.IconAndText))
+                <NavLink tabindex="-1" target="@Target" class=@LinkClass style="@(Parent?.DisplayStyle == MenuItemDisplayStyle.Icon?"margin-inline-end:0px;":"")" href="@Path" Match="@Match" @onclick="@Toggle">
+                    @if (!string.IsNullOrEmpty(Icon) && Parent?.DisplayStyle != MenuItemDisplayStyle.Text)
                     {
-                        <i class="notranslate rzi rz-navigation-item-icon" style="@getIconStyle()">@Icon</i>
+                        <i class="notranslate rzi rz-navigation-item-icon" aria-hidden="true" style="@getIconStyle()">@Icon</i>
                     }
-                    @if (!string.IsNullOrEmpty(Image) && (Parent?.DisplayStyle == MenuItemDisplayStyle.Icon || Parent?.DisplayStyle == MenuItemDisplayStyle.IconAndText))
-                    {
-                        <img class="notranslate rz-navigation-item-icon" src="@Image" alt=@ImageAlternateText />
-                    }
-                    @if (Template != null)
-                    {
-                        @Template
-                    }
-                    else if (Parent?.DisplayStyle == MenuItemDisplayStyle.Text || Parent?.DisplayStyle == MenuItemDisplayStyle.IconAndText)
-                    {
-                        <span class="rz-navigation-item-text" @onclick="@Toggle">@Text</span>
-                    }
-                    @if (ChildContent != null && Parent?.ShowArrow == true)
-                    {
-                        <i class=@ToggleClass @onclick="@Toggle" @onclick:preventDefault>keyboard_arrow_down</i>
-                    }
-                </NavLink>
-            }
-            else
-            {
-                <div class="rz-navigation-item-link" style="@(Parent?.DisplayStyle == MenuItemDisplayStyle.Icon?"margin-inline-end:0px;":"")" @onclick="@Toggle">
-                    @if (!string.IsNullOrEmpty(Icon) && (Parent?.DisplayStyle == MenuItemDisplayStyle.Icon || Parent?.DisplayStyle == MenuItemDisplayStyle.IconAndText))
-                    {
-                        <i class="notranslate rzi rz-navigation-item-icon" style="@getIconStyle()">@Icon</i>
-                    }
-                    @if (!string.IsNullOrEmpty(Image) && (Parent?.DisplayStyle == MenuItemDisplayStyle.Icon || Parent?.DisplayStyle == MenuItemDisplayStyle.IconAndText))
+                    @if (!string.IsNullOrEmpty(Image) && Parent?.DisplayStyle != MenuItemDisplayStyle.Text)
                     {
                         <img class="notranslate rz-navigation-item-icon" src="@Image" alt=@ImageAlternateText />
                     }
@@ -45,21 +24,48 @@
                     {
                         @Template
                     }
-                    else if (Parent?.DisplayStyle == MenuItemDisplayStyle.Text || Parent?.DisplayStyle == MenuItemDisplayStyle.IconAndText)
+                    else if (Parent?.DisplayStyle != MenuItemDisplayStyle.Icon)
                     {
                         <span class="rz-navigation-item-text">@Text</span>
                     }
                     @if (ChildContent != null && Parent?.ShowArrow == true)
                     {
-                        <i class=@ToggleClass>keyboard_arrow_down</i>
+                        <i class=@ToggleClass aria-hidden="true">keyboard_arrow_down</i>
+                    }
+                </NavLink>
+            }
+            else
+            {
+                <div class="rz-navigation-item-link" style="@(Parent?.DisplayStyle == MenuItemDisplayStyle.Icon?"margin-inline-end:0px;":"")"
+                     tabindex="-1"
+                     @onclick="@Toggle" @onkeydown="OnToggleKeyDown">
+                    @if (!string.IsNullOrEmpty(Icon) && Parent?.DisplayStyle != MenuItemDisplayStyle.Text)
+                    {
+                        <i class="notranslate rzi rz-navigation-item-icon" aria-hidden="true" style="@getIconStyle()">@Icon</i>
+                    }
+                    @if (!string.IsNullOrEmpty(Image) && Parent?.DisplayStyle != MenuItemDisplayStyle.Text)
+                    {
+                        <img class="notranslate rz-navigation-item-icon" src="@Image" alt=@ImageAlternateText />
+                    }
+                    @if (Template != null)
+                    {
+                        @Template
+                    }
+                    else if (Parent?.DisplayStyle != MenuItemDisplayStyle.Icon)
+                    {
+                        <span class="rz-navigation-item-text">@Text</span>
+                    }
+                    @if (ChildContent != null && Parent?.ShowArrow == true)
+                    {
+                        <i class=@ToggleClass aria-hidden="true">keyboard_arrow_down</i>
                     }
                 </div>
             }
         </div>
-        @if (ChildContent != null)
+        @if (RenderSubmenu)
         {
             <Expander Expanded=@expanded>
-                <ul class="rz-navigation-menu">
+                <ul id="@($"{GetId()}-submenu")" class="rz-navigation-menu" role="menu">
                     <CascadingValue Value=this>
                         @ChildContent
                     </CascadingValue>

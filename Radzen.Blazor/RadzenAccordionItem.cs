@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 using System;
 using System.Threading.Tasks;
 
@@ -187,11 +187,21 @@ namespace Radzen.Blazor
                 shouldRefresh = true;
             }
 
+            if (parameters.DidParameterChange(nameof(Text), Text) ||
+                parameters.DidParameterChange(nameof(Icon), Icon) ||
+                parameters.DidParameterChange(nameof(IconColor), IconColor) ||
+                parameters.DidParameterChange(nameof(Disabled), Disabled) ||
+                parameters.DidParameterChange(nameof(ChildContent), ChildContent) ||
+                parameters.DidParameterChange(nameof(Template), Template))
+            {
+                shouldRefresh = true;
+            }
+
             await base.SetParametersAsync(parameters);
 
             if (shouldRefresh)
             {
-                Accordion?.Refresh();
+                Accordion?.ItemRefresh();
             }
         }
 
@@ -207,6 +217,8 @@ namespace Radzen.Blazor
             GC.SuppressFinalize(this);
         }
 
+        internal ElementReference HeaderElement;
+
         internal string? GetItemId()
         {
             return GetId();
@@ -214,7 +226,7 @@ namespace Radzen.Blazor
 
         internal string GetItemCssClass()
         {
-            return $"{GetCssClass()} {(Accordion?.IsFocused(this) == true ? "rz-state-focused" : "")}".Trim();
+            return GetCssClass();
         }
 
         /// <inheritdoc />

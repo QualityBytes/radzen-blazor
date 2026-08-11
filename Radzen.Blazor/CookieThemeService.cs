@@ -55,7 +55,7 @@ namespace Radzen
     /// <summary>
     /// Persist the current theme in a cookie. Requires <see cref="ThemeService" /> to be registered in the DI container.
     /// </summary>
-    public class CookieThemeService
+    public class CookieThemeService : IDisposable
     {
         private readonly CookieThemeServiceOptions options;
         private readonly IJSRuntime jsRuntime;
@@ -82,7 +82,7 @@ namespace Radzen
         {
             try
             {
-                var cookies = await jsRuntime.InvokeAsync<string>("eval", "document.cookie");
+                var cookies = await jsRuntime.InvokeAsync<string>("Radzen.getCookies");
 
                 var themeCookie = cookies?.Split("; ").Select(x =>
                 {
@@ -119,7 +119,14 @@ namespace Radzen
                 cookie += "; Secure";
             }
 
-            _ = jsRuntime.InvokeVoidAsync("eval", $"document.cookie = \"{cookie}\"");
+            jsRuntime.InvokeVoid("Radzen.setCookie", cookie);
+        }
+
+        /// <inheritdoc />
+        public void Dispose()
+        {
+            themeService.ThemeChanged -= OnThemeChanged;
+            GC.SuppressFinalize(this);
         }
     }
 

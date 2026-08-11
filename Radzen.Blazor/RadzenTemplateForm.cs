@@ -29,9 +29,7 @@ namespace Radzen.Blazor
     /// }
     /// </code>
     /// </example>
-#if NET6_0_OR_GREATER
     [CascadingTypeParameter(nameof(TItem))]
-#endif
     public class RadzenTemplateForm<TItem> : RadzenComponent, IRadzenForm
     {
         /// <summary>
@@ -183,7 +181,7 @@ namespace Radzen.Blazor
 
                 if (valid)
                 {
-                    await Submit.InvokeAsync(Data);
+                    await Submit.InvokeAsync(Data ?? (EditContext.Model is TItem model ? model : default));
 
                     if (Action != null && JSRuntime != null)
                     {

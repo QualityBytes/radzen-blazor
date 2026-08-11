@@ -1,4 +1,4 @@
-﻿@using System.Linq
+@using System.Linq
 @using Radzen.Blazor.Rendering
 
 @inherits RadzenComponent
@@ -11,21 +11,24 @@
 }
 @if (Visible)
 {
-<div @ref="@Element" role="tablist" style=@Style @attributes="Attributes" class="@GetCssClass()" id="@GetId()" 
-    tabindex="0" @onkeydown="@((args) => OnKeyPress(args))" @onkeydown:preventDefault=preventKeyPress @onkeydown:stopPropagation=preventKeyPress>
+<div @ref="@Element" style=@Style @attributes="Attributes" class="@GetCssClass()" id="@GetId()">
     @for (var i = 0; i < items.Count; i++)
     {
-        var item = items[i];    
+        var item = items[i];
         if (!item.Visible)
             continue;
 
-        <div @ref="@item.Element" id="@item.GetItemId()" @attributes="item.Attributes" class="@item.GetItemCssClass()" style="@item.Style" @onkeydown:stopPropagation>
-            <a @onclick="@((args) => SelectItem(item))" aria-label="@ItemAriaLabel(i, item)" title="@ItemTitle(i, item)" @onclick:preventDefault="true" role="tab" 
-               id="@($"rz-accordiontab-{items.IndexOf(item)}")" aria-controls="@($"rz-accordiontab-{items.IndexOf(item)}-content")" aria-expanded="true">
-                <span class="@ToggleIconClass(item)">keyboard_arrow_down</span>
+        var accordionId = $"{GetId()}-accordiontab-{items.IndexOf(item)}";
+        <div @ref="@item.Element" id="@item.GetItemId()" @attributes="item.Attributes" class="@item.GetItemCssClass()" style="@item.Style"
+                role="heading" aria-level="@AriaLevel">
+            <button type="button" @ref="@item.HeaderElement" @onclick="@((args) => SelectItem(item))"
+                    @onkeydown="@(args => OnHeaderKeyDown(args, item))" @onkeydown:preventDefault="preventKeyPress" disabled="@item.Disabled"
+                    aria-label="@(string.IsNullOrEmpty(item.Text) ? ItemAriaLabel(i, item) : null)" title="@(string.IsNullOrEmpty(item.Text) ? ItemTitle(i, item) : null)"
+                    id="@accordionId" aria-controls="@($"{accordionId}-content")" aria-expanded="@(item.GetSelected() ? "true" : "false")">
+                <span class="@ToggleIconClass(item)" aria-hidden="true">keyboard_arrow_down</span>
                 @if (!string.IsNullOrEmpty(item.Icon))
                 {
-            <i class="notranslate rzi" style="@(!string.IsNullOrEmpty(item.IconColor) ? $"color:{item.IconColor}" : null)">@item.Icon</i>
+            <i class="notranslate rzi" aria-hidden="true" style="@(!string.IsNullOrEmpty(item.IconColor) ? $"color:{item.IconColor}" : null)">@item.Icon</i>
                 }
                 @if (item.Template != null)
                 {
@@ -35,11 +38,11 @@
                 {
                     <span>@item.Text</span>
                 }
-            </a>
+            </button>
         </div>
-        <Expander Expanded=@item.GetSelected() role="tabpanel"
-                id="@($"rz-accordiontab-{items.IndexOf(item)}-content")" aria-labelledby="@($"rz-accordiontab-{items.IndexOf(item)}")">
-            <div class="rz-accordion-content" @onkeydown:stopPropagation>
+        <Expander Expanded=@item.GetSelected()
+                id="@($"{accordionId}-content")" aria-labelledby="@accordionId">
+            <div class="rz-accordion-content">
                 @item.ChildContent
             </div>
         </Expander>
