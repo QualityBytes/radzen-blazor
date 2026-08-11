@@ -509,6 +509,23 @@ namespace Radzen
 
         private string Path => Embedded ? $"_content/Radzen.Blazor/css" : "css";
 
+        /// <summary>
+        /// Whether the theme ships inside the Radzen.Blazor NuGet package.
+        /// Decides where <see cref="Href"/> and the icon font are loaded from:
+        /// <c>_content/Radzen.Blazor/</c> for embedded themes, the host app's
+        /// own <c>wwwroot/</c> otherwise.
+        /// </summary>
+        /// <remarks>
+        /// Die QB-Themes (qb, odysys, invyflow und deren -dark-Varianten)
+        /// gehoeren bewusst NICHT hierher. Sie werden zwar in diesem Repo
+        /// gebaut, aber nicht ueber das Paket ausgeliefert: die Host-App
+        /// kopiert das kompilierte CSS nach wwwroot/css/ und die Fonts nach
+        /// wwwroot/fonts/. Siehe themes/README.md, Abschnitt "Auslieferung".
+        ///
+        /// Wer sie hier eintraegt, laesst die App auf
+        /// _content/Radzen.Blazor/css/&lt;theme&gt;-base.css zeigen — eine Datei,
+        /// die im offiziellen Paket nicht existiert.
+        /// </remarks>
         internal bool Embedded => Theme switch
         {
             "material" => true,
@@ -521,8 +538,6 @@ namespace Radzen
             "software-dark" => true,
             "default" => true,
             "dark" => true,
-            "qb" => true,
-            "odysys" => true,
             _ => false
         };
 
