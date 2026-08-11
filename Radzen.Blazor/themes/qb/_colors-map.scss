@@ -6,22 +6,29 @@
 // Das ist die Stelle, an der die QB-Semantik auf Radzens Namensschema trifft –
 // und die einzige Datei, die beide Welten kennen muss.
 //
-// Zwei Sorten Einträge, die Unterscheidung ist wichtig:
+// Drei Sorten Einträge. Welche Rampe richtig ist, hängt daran, WOGEGEN der
+// Wert lesbar sein muss:
 //
 //   Semantische Tokens  ($fill-brand-strong, $text-error, …)
 //     überall dort, wo die Palette die Rolle bereits benennt.
 //
-//   fill-Primitive      ($brand-fill-800, $teal-fill-200, …)
-//     bei den "-light"/"-lighter"-Stufen. Radzens primary/secondary- und
-//     Severity-Gruppen sind durchgängig FLÄCHE mit weissem Text darauf
-//     (siehe die zugehörigen "on-*"-Einträge). Deshalb die fill-Rampe, die
-//     auch im Dark-Theme deckend bleibt — die accent-Rampe würde dort
-//     weissen Text auf hellen Grund setzen.
+//   "-light" → fill-Rampe  ($brand-fill-800, $teal-fill-800, …)
+//     Das sind FLÄCHEN mit weissem Text darauf (siehe die zugehörigen
+//     "on-*-light"-Einträge, alle $rz-white). Beurteilt wird das Paar
+//     Fläche+Text, nicht der Hintergrund. Deshalb bleiben sie auch im
+//     Dark-Theme deckend — die accent-Rampe würde hier weissen Text auf
+//     hellen Grund setzen.
 //
-// Historie: Bis Schritt 2b zeigten viele Einträge auf modus-benannte
-// Primitive ($brand-light-1000). Das liess u. a. "secondary" in jedem
-// Dark-Theme auf das helle Navy auflösen — die Ursache des unsichtbaren
-// Panel-Menü-Indikators.
+//   "-lighter" → accent-Rampe  ($brand-accent-200, $teal-accent-200, …)
+//     Das sind TINTS bei 20 %, deren einziger Zweck es ist, sich vom
+//     Hintergrund abzuheben (Auswahl im Tree, Badge- und Alert-Flächen).
+//     Ein Tint aus der fill-Rampe liegt im Dark-Theme praktisch unsichtbar
+//     auf der dunklen Fläche — gemessen 1.05:1 gegen die Karte.
+//
+// Die Unterscheidung zwischen "-light" und "-lighter" ist der eigentliche
+// Punkt: gleicher Name, verschiedene Aufgabe. Beim ersten Anlauf wurden
+// beide gleich behandelt, wodurch die Auswahlmarkierung im Tree im
+// Dark-Theme unsichtbar blieb.
 
 // ── Theme Colors Map ───────────────────────────────────────────────
 // on-* contrast entries for accessibility
@@ -66,7 +73,7 @@ $rz-theme-colors-map: map-merge(
     */
     "primary": $fill-brand-strong,
     "primary-light": $brand-fill-800,
-    "primary-lighter": $brand-fill-200,
+    "primary-lighter": $brand-accent-200,
     "primary-dark": $rz-primary-dark,
     "primary-darker": $rz-primary-darker, 
 
@@ -87,7 +94,7 @@ $rz-theme-colors-map: map-merge(
     */
     "secondary":  $fill-brand-strong,
     "secondary-light": $brand-fill-800,
-    "secondary-lighter": $brand-fill-200,
+    "secondary-lighter": $brand-accent-200,
     "secondary-dark": $rz-secondary-dark,
     "secondary-darker": $rz-secondary-darker, 
 
@@ -104,7 +111,7 @@ $rz-theme-colors-map: map-merge(
     */
     "info": $fill-information-strong,
     "info-light": $teal-fill-800,
-    "info-lighter": $teal-fill-200,
+    "info-lighter": $teal-accent-200,
     "info-dark": $rz-info-dark,
     "info-darker": $rz-info-darker, 
 
@@ -121,7 +128,7 @@ $rz-theme-colors-map: map-merge(
     */
     "success": $fill-success-strong,
     "success-light": $green-fill-800,
-    "success-lighter": $green-fill-200,
+    "success-lighter": $green-accent-200,
     "success-dark": $rz-success-dark, 
     "success-darker": $rz-success-darker,
 
@@ -138,7 +145,7 @@ $rz-theme-colors-map: map-merge(
     */
     "warning": $fill-warning-strong,
     "warning-light": $amber-fill-800,
-    "warning-lighter": $amber-fill-200,
+    "warning-lighter": $amber-accent-200,
     "warning-dark": $rz-warning-dark, 
     "warning-darker": $rz-warning-darker,  
 
@@ -156,7 +163,7 @@ $rz-theme-colors-map: map-merge(
     */
     "danger": $fill-error-strong,
     "danger-light": $red-fill-800,
-    "danger-lighter": $red-fill-200,
+    "danger-lighter": $red-accent-200,
     "danger-dark": $rz-danger-dark,  
     "danger-darker": $rz-danger-darker, 
     
@@ -171,7 +178,7 @@ $rz-theme-colors-map: map-merge(
     // "danger". Alias 1:1 onto the existing danger values so those classes render.
     "error": $fill-error-strong,
     "error-light": $red-fill-800,
-    "error-lighter": $red-fill-200,
+    "error-lighter": $red-accent-200,
     "error-dark": $rz-danger-dark,
 
     "on-error": $rz-white,
