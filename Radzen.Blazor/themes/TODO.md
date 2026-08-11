@@ -380,9 +380,13 @@ identische Dateien.
 
 ## Auslieferungskette
 
-**Entschieden und getestet: Weg B.** Das kompilierte CSS wird von Hand nach
-`D3.Web/wwwroot/css/` kopiert; `ThemeService` lädt es von dort. Praktisch
-erprobt am 2026-08-11.
+**Entschieden und erprobt: Weg B.** Das kompilierte CSS wird von Hand nach
+`D3.Web/wwwroot/css/` kopiert; `ThemeService` lädt es von dort.
+
+Am 2026-08-11 einmal vollständig durchlaufen: Neubau aller 14 Themes,
+`odysys-base.css` und `odysys-dark-base.css` nach D3.Web kopiert, in der
+App geprüft. Damit sind auch die Änderungen dieser Session im Betrieb
+angekommen — insbesondere die Dark-Mode-Kontraste.
 
 Wie der Pfad zustande kommt — `ThemeService.cs:506–527`:
 
