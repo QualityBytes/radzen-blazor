@@ -112,13 +112,25 @@ dort saß die Ursache mehrerer Dark-Mode-Fehler.
       Rahmen. Entweder auf ein vollständiges Shorthand umstellen (ändert das
       Aussehen) oder den Token streichen.
 
-### Nicht umstellen: die `-light`/`-lighter`-Einträge der Farb-Map
+### `-light` bleibt fill, `-lighter` wurde korrigiert
 
-Die 14 Einträge `"<severity>-light"` und `"<severity>-lighter"` bleiben auf
-den Primitiven. Sie sind **nicht** fehlerhaft: `--rz-primary-light` ist auch
-im Dark-Theme dunkles Navy und trägt weissen Text (`--rz-on-primary-light`).
-Das Paar Fläche/Text ist geschlossen. Ein Umbiegen auf die Dark-Primitive
-(hellen Periwinkle) würde weissen Text auf hellem Grund ergeben.
+Hier stand ursprünglich, **beide** Gruppen blieben auf der fill-Rampe, weil
+`--rz-primary-light` auch im Dark dunkles Navy ist und weissen Text trägt.
+Für `-light` stimmt das. Für `-lighter` war es eine unbelegte Verallgemeinerung
+und falsch — aufgefallen erst beim Test in der App.
+
+| | Aufgabe | Maßstab |
+|---|---|---|
+| `-light` (80 %) | Fläche mit weissem Text | Paar Fläche+Text ✓ |
+| `-lighter` (20 %) | Tint, der sich abheben soll | **gegen den Hintergrund** |
+
+Geprüft worden war nur Text-auf-Tint (6.02:1). Tint-gegen-Hintergrund lag bei
+1.046:1 — die Tree-Auswahl war im Dark unsichtbar, erkennbar nur an der
+Schriftfarbe. Seit dem Wechsel auf die accent-Rampe: 1.487:1.
+
+**Lehre für ähnliche Fälle:** Bei einem Farbwert zuerst fragen, *wogegen* er
+lesbar sein muss. Ein Kontrastwert allein beweist nichts, wenn er gegen das
+falsche Gegenüber gemessen wurde.
 
 Daraus folgt eine offene Design-Frage:
 
