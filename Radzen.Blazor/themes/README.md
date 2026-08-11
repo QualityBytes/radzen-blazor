@@ -261,14 +261,21 @@ doppelt an.
 
 ## Auslieferung
 
-Der Build kompiliert nach `Radzen.Blazor/wwwroot/css/`. Wie das CSS von dort
-in eine Host-App kommt, ist derzeit **nicht geklärt**: Die bekannte App
-referenziert das offizielle `Radzen.Blazor`-NuGet-Paket, das keine
-QB-Themes enthält, und trägt eine Handkopie der kompilierten Datei in ihrem
-eigenen `wwwroot/css/`.
+Der Build kompiliert nach `Radzen.Blazor/wwwroot/css/`. Von dort wird das
+CSS **von Hand** in die Host-App kopiert, nach `wwwroot/css/`. `ThemeService`
+lädt es dort, weil es den Pfad `css/<theme>-base.css` bildet.
 
-Praktische Folge: Änderungen hier erreichen keine App automatisch. Siehe
-`TODO.md`, Abschnitt „Auslieferungskette".
+Zu kopieren sind nur die `-base`-Varianten — `ThemeService` hängt immer
+`-base.css` an.
+
+Zwei Dinge, die man dabei wissen muss:
+
+- **Änderungen hier erreichen keine App automatisch.** Wer etwas ändert, muss
+  neu bauen und kopieren.
+- **`ThemeService.Embedded`** führt `qb` und `odysys` noch als „embedded" und
+  zeigt für sie auf `_content/Radzen.Blazor/css/` statt auf `css/`. Die
+  Dark-Varianten und InvyFlow stehen bereits richtig. Siehe `TODO.md`,
+  Abschnitt „Auslieferungskette".
 
 ---
 

@@ -328,8 +328,6 @@ und InvyFlow erben von der QB-Basis.
 - [x] `palettes/_odysys-dark.scss` erbt von `qb-dark`: **361 → 46 Zeilen**,
       185 → 11 Variablen. Delta sind nur die beiden Brand-Rampen und die
       Amber-Fill-Rampe.
-- [ ] Entry Points `qb-dark.scss` und `qb-dark-base.scss` anlegen
-      (9-Zeilen-Muster, `$theme-dark: true`).
 - [x] InvyFlow-Dark angelegt: `palettes/_invyflow-dark.scss` plus die zwei
       Entry Points. Ohne Deltas, weil InvyFlow die QB-Marke nutzt.
 
@@ -380,22 +378,43 @@ identische Dateien.
 
 ---
 
-## Auslieferungskette (unabhängig vom Refactoring)
+## Auslieferungskette
 
-Der wackeligste Teil, aufgefallen beim Prüfen der Host-App:
+**Entschieden und getestet: Weg B.** Das kompilierte CSS wird von Hand nach
+`D3.Web/wwwroot/css/` kopiert; `ThemeService` lädt es von dort. Praktisch
+erprobt am 2026-08-11.
 
-- [ ] `D3.Web` referenziert `Radzen.Blazor 7.3.3` von **nuget.org** — das
-      offizielle Paket, das kein einziges QB-Theme enthält. Das Styling kommt
-      stattdessen aus `D3.Web/wwwroot/css/odysys-base.css`, einer
-      byte-identischen **Handkopie** des Repo-Kompilats vom 28.07.
-- [ ] Folge: Änderungen hier erreichen die App erst, wenn jemand neu baut und
-      kopiert. Auch `Radzen.Blazor/wwwroot/css/` ist älter als die letzten
-      SCSS-Commits, die Kopie in der App also doppelt veraltet.
-- [ ] Klären: eigener NuGet-Feed für das Fork-Paket, oder ProjectReference?
+Wie der Pfad zustande kommt — `ThemeService.cs:506–527`:
 
-**Vorerst zurückgestellt (Entscheidung 2026-08-10):** Das fertige CSS wird am
-Ende von Hand ins Projekt kopiert und dort geprüft. Der Punkt bleibt offen,
-blockiert aber nichts — er ist unabhängig vom Refactoring.
+```csharp
+internal string Href => $"{Path}/{Theme}-base.css?v={Version}";
+private string Path => Embedded ? "_content/Radzen.Blazor/css" : "css";
+internal bool Embedded => Theme switch { … "qb" => true, "odysys" => true, _ => false };
+```
+
+- [ ] **`qb` und `odysys` aus der `Embedded`-Liste entfernen.** Sie stehen dort
+      auf `true` und zeigen damit auf `_content/Radzen.Blazor/css/` — also ins
+      NuGet-Paket, das diese Themes nicht enthält (D3.Web referenziert das
+      offizielle `Radzen.Blazor 7.3.3`; im Build-Manifest der App stehen unter
+      `_content/` nur die Radzen-eigenen Themes).
+
+      Die Dark-Varianten und InvyFlow stehen bereits korrekt auf `false` und
+      laden aus `css/`. Nach der Änderung verhalten sich alle vierzehn Entry
+      Points gleich.
+
+      Einzeiler, ändert aber welche Datei die App lädt — deshalb nicht
+      nebenbei gemacht.
+
+- [ ] **Kopierschritt festhalten.** Aus `Radzen.Blazor/wwwroot/css/` nach
+      `D3.Web/wwwroot/css/` gehören die `-base`-Varianten
+      (`ThemeService` hängt immer `-base.css` an):
+      `odysys-base.css`, `odysys-dark-base.css`.
+      Als Skript oder Build-Target, damit niemand eine veraltete Kopie
+      übersieht — `Radzen.Blazor/wwwroot/css/` war beim Prüfen selbst schon
+      älter als die letzten SCSS-Commits.
+
+- [ ] Offen bleibt, ob langfristig ein eigener NuGet-Feed oder eine
+      ProjectReference sinnvoller ist als das Kopieren.
 
 ---
 
