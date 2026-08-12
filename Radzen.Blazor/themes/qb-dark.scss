@@ -8,6 +8,7 @@ $theme-dark: true;
 
 @import 'fonts';
 @import 'components';
+@import 'qb/patches-late';
 
 // Sagt dem Browser, dass native/ungestylte Elemente (<hr>, Formular-Chrome,
 // Scrollbar-Fallback, Textauswahl) den dunklen UA-Stylesatz nutzen sollen

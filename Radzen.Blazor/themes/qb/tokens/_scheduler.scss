@@ -1,11 +1,11 @@
 // QualityBytes – Scheduler
 // Überschreibt die !default-Werte aus components/blazor/_scheduler.scss.
 
-$scheduler-border: 1px solid $stroke-weak !default;
-$scheduler-border-color: $stroke-weak !default;
-$scheduler-minor-border-color: $background-raised !default;
-$scheduler-other-month-background-color: $background-raised !default;
-$scheduler-weekend-background-color: $background-raised !default;
+$scheduler-border: 1px solid var(--qb-surface-border) !default;
+$scheduler-border-color: var(--qb-surface-border) !default;
+$scheduler-minor-border-color: var(--qb-background) !default;
+$scheduler-other-month-background-color: var(--qb-background) !default;
+$scheduler-weekend-background-color: var(--qb-background) !default;
 $scheduler-border-radius: var(--rz-border-radius) !default;
 $scheduler-shadow: var(--rz-shadow-1) !default;
 $scheduler-background-color: var(--rz-base-background-color) !default;
@@ -32,17 +32,17 @@ $scheduler-today-button-margin-inline-start: 0.75rem !default;
 $scheduler-today-button-padding: 0.5rem 1rem !default;
 $scheduler-today-button-font-size: 0.875rem !default;
 $scheduler-today-button-text-transform: none !default;
-$scheduler-view-button-border: 1px solid $stroke-weak !default;
+$scheduler-view-button-border: 1px solid var(--qb-surface-border) !default;
 $scheduler-view-button-color: var(--rz-text-color) !default;
 $scheduler-view-button-background-color: var(--rz-base-background-color) !default;
 $scheduler-view-selected-color: var(--rz-white) !default;
 $scheduler-view-selected-background-color: var(--rz-primary) !default;
 $scheduler-view-selected-border-color: var(--rz-primary) !default;
-$scheduler-header-background-color: $background-raised !default;
+$scheduler-header-background-color: var(--qb-background) !default;
 $scheduler-header-font-size: 0.75rem !default;
 $scheduler-header-text-transform: uppercase !default;
 $scheduler-header-color: var(--rz-text-secondary-color) !default;
-$scheduler-header-border: 1px solid $stroke-weak !default;
+$scheduler-header-border: 1px solid var(--qb-surface-border) !default;
 $scheduler-header-padding: 0.5rem 0 !default;
 $scheduler-event-color: var(--rz-white) !default;
 $scheduler-event-background-color: var(--rz-info) !default;

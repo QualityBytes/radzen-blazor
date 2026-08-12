@@ -2,10 +2,10 @@
 // Überschreibt die !default-Werte aus components/blazor/_profile-menu.scss.
 
 // TODO: Farben achten!
-$profile-menu-background-color: $rz-white !default;
-$profile-menu-top-item-background-color: $rz-white !default;
+$profile-menu-background-color: var(--qb-surface-overlay) !default;
+$profile-menu-top-item-background-color: var(--qb-surface-overlay) !default;
 $profile-menu-border: var(--rz-border-base-300) !default;
 $profile-menu-padding-block: 0.5rem !default;
 $profile-menu-padding-inline: 1rem !default;
-$profile-menu-toggle-button-color: $fill-strong !default;
+$profile-menu-toggle-button-color: var(--qb-text) !default;
 $profile-menu-item-hover-background-color: var(--rz-base-100) !default;

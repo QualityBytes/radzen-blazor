@@ -1,5 +1,5 @@
 // QualityBytes – Checkbox
 // Überschreibt die !default-Werte aus components/blazor/_checkbox.scss.
 
-$checkbox-checked-border: 1px solid $stroke-selected !default;
-$checkbox-border-radius: 4px !default;
+$checkbox-checked-border: 1px solid var(--qb-primary-accent) !default;
+$checkbox-border-radius: $qb-radius-control !default;   // Phase 3: war 4px

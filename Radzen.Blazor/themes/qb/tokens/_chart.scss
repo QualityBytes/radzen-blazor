@@ -1,6 +1,6 @@
 // QualityBytes – Chart
 // Überschreibt die !default-Werte aus components/blazor/_chart.scss.
 
-$chart-axis-color: $stroke-weak !default;
+$chart-axis-color: var(--qb-surface-border) !default;
 $chart-tooltip-font-size: 0.8125rem !default;
-$chart-tooltip-item-hover-background-color: $background-raised !default;
+$chart-tooltip-item-hover-background-color: var(--qb-background) !default;

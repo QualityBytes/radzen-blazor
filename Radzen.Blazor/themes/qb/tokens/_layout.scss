@@ -1,6 +1,6 @@
 // QualityBytes – Layout
 // Überschreibt die !default-Werte aus components/blazor/_layout.scss.
 
-$layout-background-color: $background-raised !default;
-$layout-body-background-color: $background-raised !default;
+$layout-background-color: var(--qb-background) !default;
+$layout-body-background-color: var(--qb-background) !default;
 $layout-body-padding: 1.5rem !default;

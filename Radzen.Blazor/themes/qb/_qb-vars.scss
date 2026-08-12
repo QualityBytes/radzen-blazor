@@ -1,0 +1,242 @@
+// QualityBytes – CSS-Variablen der QB-Ebene
+// =========================================
+// Schreibt die Semantikebene als --qb-* nach :root. Pendant zu
+// _css-variables.scss, das dasselbe für --rz-* tut.
+//
+// Zielnamen und die Zuordnung zu den drei Quellen (Fork, QB-Designsystem
+// im DocumentServer, SKAI4 UI-UX-Grundlage) stehen in TOKENS.md. Wer hier
+// einen Namen ändert, ändert ihn dort mit.
+//
+// STAND: Phase 2. Diese Ebene trägt die Werte, --rz-* leitet daraus ab —
+// über 350 Radzen-Variablen lesen sie inzwischen. Von den ursprünglich 209
+// Deklarationen, die sich zwischen Light und Dark textuell unterschieden,
+// sind noch 13 übrig; alles andere folgt jetzt einem Attribut am
+// Wurzelelement statt einem zweiten Stylesheet.
+//
+// Der Prüfmaßstab dabei war: **kein aufgelöster Wert darf sich ändern.**
+// Nachgewiesen über 56.656 --rz-*-Definitionen in allen 34 Themes.
+//
+// Die Werte stehen aufgelöst hier, nicht als var()-Kette. Erst dadurch
+// genügt für den Dark-Modus ein kleiner zweiter Block, der nur diese Ebene
+// neu belegt (siehe ../TODO.md, "*-dark-vars.scss").
+
+:root {
+
+  /* ── Flächen und Linien ──────────────────────────────
+     Achtung, historisch verdreht: der SEITEN-Hintergrund kommt aus
+     $background-raised (weil qb/_constants.scss $rz-body-background-color
+     darauf setzt), die KARTE aus $background-base. Die --qb-*-Namen
+     drehen das auf die Bedeutung zurück. Nicht mechanisch übersetzen. */
+  --qb-background: #{$background-raised};
+  --qb-surface: #{$background-base};
+  --qb-surface-raised: #{$background-overlay};
+  --qb-surface-sunken: #{$background-sunken};
+  --qb-surface-hover: #{$fill-hover};
+  --qb-surface-border: #{$stroke-weak};
+  --qb-surface-inverse: #{$background-inverse};
+  --qb-border-strong: #{$stroke-strong};
+
+  /* ── Neutral Scale ────────────────────────────────────
+     PRIMITIV, keine Rolle. Der Index bedeutet „Abstand von der Fläche zum
+     Vordergrund" und gilt in beiden Modi gleich; die Farben laufen
+     gegenläufig.
+
+     Gelesen wird die Rampe ausschliesslich von qb/_colors-map.scss, die
+     daraus --rz-base-* speist. Eine Anwendung oder Komponente liest sie
+     NIE — dafür sind die semantischen Rollen darunter da. Grundlage
+     Kapitel 16: „Nur die semantische Ebene liest sie."
+
+     Sie steht hier trotzdem als CSS-Variable, weil --rz-base-* zur
+     Laufzeit darauf zeigt. Genau dadurch folgen die 18 modusabhängigen
+     Rampen-Variablen und die 81 davon abgeleiteten dem data-theme-Attribut,
+     ohne dass ein zweites Stylesheet nötig ist.
+
+     ⚠ Zum Wertekonflikt mit den semantischen Rollen (Trennlinie,
+       Feldrahmen) siehe den Kopf von palettes/_qb.scss und TOKENS.md. */
+  --qb-neutral-50: #{$qb-neutral-50};
+  --qb-neutral-100: #{$qb-neutral-100};
+  --qb-neutral-200: #{$qb-neutral-200};
+  --qb-neutral-300: #{$qb-neutral-300};
+  --qb-neutral-400: #{$qb-neutral-400};
+  --qb-neutral-500: #{$qb-neutral-500};
+  --qb-neutral-600: #{$qb-neutral-600};
+  --qb-neutral-700: #{$qb-neutral-700};
+  --qb-neutral-800: #{$qb-neutral-800};
+  --qb-neutral-900: #{$qb-neutral-900};
+  --qb-neutral: #{$qb-neutral};
+  --qb-neutral-lighter: #{$qb-neutral-lighter};
+  --qb-neutral-light: #{$qb-neutral-light};
+  --qb-neutral-dark: #{$qb-neutral-dark};
+  --qb-neutral-darker: #{$qb-neutral-darker};
+
+  /* ── Text ────────────────────────────────────────────── */
+  --qb-text: #{$text-strong};
+  --qb-text-muted: #{$text-weak};
+  --qb-text-disabled: #{$text-disabled};
+
+  /* ── Marke ────────────────────────────────────────────
+     primary ist die FLÄCHE, die on-primary trägt; primary-accent ist der
+     Markenton GEGEN den Seitenhintergrund. Im Light identisch, im Dark
+     nicht — Navy als Akzent auf dunklem Grund erreicht nur 1.50:1.
+     Wer die beiden zusammenlegt, setzt im Dark weissen Text auf helles
+     Periwinkle. Hintergrund: ../README.md, Abschnitt „Light und Dark“. */
+  --qb-primary: #{$fill-brand-strong};
+  --qb-on-primary: #{$rz-white};
+  --qb-primary-accent: #{$text-brand};
+  --qb-primary-background: #{$fill-brand-weak};
+  --qb-primary-border: #{$stroke-brand-strong};
+
+  /* ── Interaktion ──────────────────────────────────────
+     Alles Anklickbare. Getrennt von der Marke, damit Knopf und Link
+     unterscheidbar bleiben. Noch nicht bestätigt: Grundlage Kapitel 20,
+     offene Frage 3. */
+  --qb-interactive: #{$qb-interactive};
+  --qb-interactive-strong: #{$qb-interactive-strong};
+  --qb-interactive-background: #{$qb-interactive-background};
+  --qb-interactive-border: #{$qb-interactive-border};
+
+  /* ── Signal ───────────────────────────────────────────
+     „Hier ist etwas zu tun.“ NICHT die Warnfarbe — die meldet einen
+     Missstand. Im Chip nicht mischen (Grundlage Kapitel 20, Punkt 12). */
+  --qb-signal: #{$qb-signal};
+  --qb-signal-background: #{$qb-signal-background};
+  --qb-on-signal: #{$qb-on-signal};
+
+  /* ── Severity ─────────────────────────────────────────
+     Je Familie: Fläche, Akzent gegen den Hintergrund, Tint, Rahmen, Text
+     auf der Fläche. Der Akzent ist die Rolle, die im Dark fünf
+     Kontrastfehler behoben hat (../TODO.md, Schritt 2) — er darf nicht
+     mit der Fläche zusammenfallen. */
+  --qb-error: #{$fill-error-strong};
+  --qb-error-accent: #{$text-error};
+  --qb-error-background: #{$fill-error-weak};
+  --qb-error-border: #{$stroke-error-strong};
+  --qb-on-error: #{$rz-white};
+
+  --qb-warning: #{$fill-warning-strong};
+  --qb-warning-accent: #{$text-warning};
+  --qb-warning-background: #{$fill-warning-weak};
+  --qb-warning-border: #{$stroke-warning-strong};
+  --qb-on-warning: #{$rz-white};
+
+  --qb-success: #{$fill-success-strong};
+  --qb-success-accent: #{$text-success};
+  --qb-success-background: #{$fill-success-weak};
+  --qb-success-border: #{$stroke-success-strong};
+  --qb-on-success: #{$rz-white};
+
+  --qb-info: #{$fill-information-strong};
+  --qb-info-accent: #{$text-information};
+  --qb-info-background: #{$fill-information-weak};
+  --qb-info-border: #{$stroke-information-strong};
+  --qb-on-info: #{$rz-white};
+
+  /* ── Asymmetrische Flächen und Zustände ───────────────
+     Rollen, deren Light- und Dark-Wert aus verschiedenen §2-Token kommen.
+     Begründung im Kopf von palettes/_qb.scss. */
+  --qb-surface-overlay: #{$qb-surface-overlay};
+  --qb-surface-header: #{$qb-surface-header};
+  --qb-link-hover: #{$qb-link-hover};
+  --qb-toc-link-hover: #{$qb-toc-link-hover};
+  --qb-sidebar-toggle-hover: #{$qb-sidebar-toggle-hover};
+
+  /* ── Schattierungen des Sekundärtons ──────────────────
+     Zur Compile-Zeit gerechnet, nicht per color-mix(): $rz-secondary ist
+     halbtransparent, und dort weichen SCSS-mix() und CSS-color-mix() bis
+     9.9/255 voneinander ab. Begründung am Ende von palettes/_qb.scss. */
+  --qb-secondary-dark: #{$qb-secondary-dark};
+  --qb-secondary-darker: #{$qb-secondary-darker};
+
+  /* ── Severity-Tints (20 %) ────────────────────────────
+     Radzens "-lighter"-Stufe: eine Tint-Fläche, die sich vom Hintergrund
+     abheben soll. Bewusst aus der accent-Rampe, nicht aus fill — ein
+     fill-Tint liegt im Dark praktisch unsichtbar auf der dunklen Fläche
+     (gemessen 1.05:1, siehe ../TODO.md). */
+  --qb-primary-tint: #{$brand-accent-200};
+  --qb-info-tint: #{$teal-accent-200};
+  --qb-success-tint: #{$green-accent-200};
+  --qb-warning-tint: #{$amber-accent-200};
+  --qb-error-tint: #{$red-accent-200};
+
+  /* ── Chart-Serien ─────────────────────────────────────
+     Keine semantische Bedeutung, optimiert auf Unterscheidbarkeit. Sechs
+     der 24 sind im Dark angehoben, damit sie 3:1 gegen die hellste Fläche
+     erreichen — das WCAG-Minimum für grafische Elemente. Deshalb gehören
+     sie in diese Ebene und nicht in eine modusunabhängige Konstante. */
+  @for $i from 1 through 24 {
+    --qb-series-#{$i}: #{map-get((
+      1: $rz-series-1, 2: $rz-series-2, 3: $rz-series-3, 4: $rz-series-4,
+      5: $rz-series-5, 6: $rz-series-6, 7: $rz-series-7, 8: $rz-series-8,
+      9: $rz-series-9, 10: $rz-series-10, 11: $rz-series-11, 12: $rz-series-12,
+      13: $rz-series-13, 14: $rz-series-14, 15: $rz-series-15, 16: $rz-series-16,
+      17: $rz-series-17, 18: $rz-series-18, 19: $rz-series-19, 20: $rz-series-20,
+      21: $rz-series-21, 22: $rz-series-22, 23: $rz-series-23, 24: $rz-series-24
+    ), $i)};
+  }
+
+  /* ── Abstände ─────────────────────────────────────────── */
+  --qb-space-xxs: #{$qb-space-xxs};
+  --qb-space-xs: #{$qb-space-xs};
+  --qb-space-sm: #{$qb-space-sm};
+  --qb-space-md: #{$qb-space-md};
+  --qb-space-lg: #{$qb-space-lg};
+  --qb-space-xl: #{$qb-space-xl};
+  --qb-space-xxl: #{$qb-space-xxl};
+
+  /* ── Radien, Flächen, Bewegung ────────────────────────── */
+  --qb-radius-card: #{$qb-radius-card};
+  --qb-radius-control: #{$qb-radius-control};
+  --qb-shadow-flat: #{$qb-shadow-flat};
+  --qb-shadow-overlay: #{$qb-shadow-overlay};
+  --qb-transition-fast: #{$qb-transition-fast};
+  --qb-transition-base: #{$qb-transition-base};
+
+  /* ── Schrift ──────────────────────────────────────────── */
+  --qb-font-body: #{$qb-font-body};
+  --qb-font-heading: #{$qb-font-heading};
+  --qb-font-mono: #{$qb-font-mono};
+
+  /* ── Ebenenordnung ────────────────────────────────────
+     Verbindlich. Ein neues Overlay bekommt eine Zahl aus dieser Reihe,
+     keine willkürliche (Grundlage Kapitel 5). */
+  --qb-z-sidebar: #{$qb-z-sidebar};
+  --qb-z-mask-header: #{$qb-z-mask-header};
+  --qb-z-save-bar: #{$qb-z-save-bar};
+  --qb-z-topbar: #{$qb-z-topbar};
+  --qb-z-sheet: #{$qb-z-sheet};
+  --qb-z-drawer: #{$qb-z-drawer};
+  --qb-z-assistant: #{$qb-z-assistant};
+  --qb-z-spotlight: #{$qb-z-spotlight};
+  --qb-z-modal: #{$qb-z-modal};
+  --qb-z-keyboard: #{$qb-z-keyboard};
+
+  /* ── Dichte · Standardstufe Kompakt ─────────────────── */
+  --qb-density-field-height: #{$qb-density-field-height};
+  --qb-density-gap-y: #{$qb-density-gap-y};
+  --qb-density-group-gap: #{$qb-density-group-gap};
+  --qb-density-row-height: #{$qb-density-row-height};
+  --qb-density-font-size: #{$qb-density-font-size};
+}
+
+/* ── Dichte · die beiden anderen Stufen ─────────────────
+   Am Wurzelelement umgeschaltet, parallel zu data-theme. Die Stufe wird
+   pro Benutzer gespeichert; Standard ist Kompakt, also :root oben.
+
+   Diese drei Blöcke sind das einzige Stück Phase 1, das sofort nutzbar
+   ist, ohne auf Phase 2 zu warten: Dichte ist rein strukturell und
+   hängt an keiner Farbe. */
+:root[data-density='comfort'] {
+  --qb-density-field-height: #{$qb-density-comfort-field-height};
+  --qb-density-gap-y: #{$qb-density-comfort-gap-y};
+  --qb-density-group-gap: #{$qb-density-comfort-group-gap};
+  --qb-density-row-height: #{$qb-density-comfort-row-height};
+  --qb-density-font-size: #{$qb-density-comfort-font-size};
+}
+
+:root[data-density='ultra'] {
+  --qb-density-field-height: #{$qb-density-ultra-field-height};
+  --qb-density-gap-y: #{$qb-density-ultra-gap-y};
+  --qb-density-group-gap: #{$qb-density-ultra-group-gap};
+  --qb-density-row-height: #{$qb-density-ultra-row-height};
+  --qb-density-font-size: #{$qb-density-ultra-font-size};
+}

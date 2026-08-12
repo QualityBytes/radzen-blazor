@@ -1,0 +1,139 @@
+// QualityBytes – Patches NACH den Radzen-Komponenten
+// ==================================================
+// Regeln, die Upstream-Selektoren mit gleicher Spezifitaet ueberschreiben
+// muessen. qb/_patches.scss wird VOR @import 'components' geladen; bei
+// gleicher Spezifitaet gewinnt dann Radzens spaetere Regel.
+//
+// Gemerkt an einem echten Fehler: der "Duplizieren"-Button
+// (.rz-variant-outlined.rz-primary) blieb im Dark auf #2b3556 statt #97adfc
+// stehen — Kontrast 1.75:1, Text unlesbar. Die Regel war da, sie verlor nur.
+//
+// Diese Datei wird deshalb in den Entry Points NACH 'components' importiert.
+// Wichtig: eine Wert-Pruefung auf Deklarationsebene findet so einen Fehler
+// NICHT, weil beide Regeln im Kompilat stehen. Nur das Kaskaden-Ergebnis
+// im Browser zeigt es.
+
+// ═══════════════════════════════════════════════════════════
+//  Severity-Varianten: Rahmen und Text aus der accent-Rampe
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 14 – outlined/text-Varianten der Severity-Buttons
+// Radzen zieht Rahmen und Text dieser Varianten aus var(--rz-primary),
+// --rz-info usw. — denselben Variablen, die gefüllte Buttons als FLÄCHE mit
+// weissem Text brauchen. Die Variable selbst zu ändern würde gefüllte
+// Buttons zerstören; es fehlt schlicht ein zweites Token für "Markenton als
+// Rahmen/Text". Genau das ist --qb-*-accent.
+//
+// Herkunft: Diese Regeln standen bis Phase 2 als Selektor-Overrides in
+// odysys-dark.scss und odysys-dark-base.scss, weil --rz-primary im Dark
+// (#2b3556) auf dunklem Grund unter 1.5:1 liegt und praktisch unsichtbar
+// ist. Hier stehen sie jetzt für BEIDE Modi: im Light ist der accent-Ton mit
+// dem fill-Ton identisch, die Regeln sind dort also wertgleich zu vorher.
+//
+// Nebeneffekt: qb und invyflow bekommen die Korrektur damit erstmals auch —
+// dort fehlte sie, weil sie nur in den Odysys-Entry-Points stand.
+//
+// TODO: Upstream-Kandidat – ein eigenes Token für Rahmen/Text der
+// outlined- und text-Variante, statt die Flächenvariable mitzubenutzen.
+.rz-button.rz-variant-outlined.rz-primary.rz-shade-default,
+.rz-button.rz-variant-outlined.rz-secondary.rz-shade-default {
+  box-shadow: inset 0 0 0 var(--rz-border-width) var(--qb-primary-accent);
+  color: var(--qb-primary-accent);
+}
+.rz-button.rz-variant-outlined.rz-info.rz-shade-default {
+  box-shadow: inset 0 0 0 var(--rz-border-width) var(--qb-info-accent);
+  color: var(--qb-info-accent);
+}
+.rz-button.rz-variant-outlined.rz-warning.rz-shade-default {
+  box-shadow: inset 0 0 0 var(--rz-border-width) var(--qb-warning-accent);
+  color: var(--qb-warning-accent);
+}
+.rz-button.rz-variant-outlined.rz-error.rz-shade-default {
+  box-shadow: inset 0 0 0 var(--rz-border-width) var(--qb-error-accent);
+  color: var(--qb-error-accent);
+}
+.rz-button.rz-variant-text.rz-primary.rz-shade-default,
+.rz-button.rz-variant-text.rz-secondary.rz-shade-default {
+  color: var(--qb-primary-accent);
+}
+.rz-button.rz-variant-text.rz-info.rz-shade-default {
+  color: var(--qb-info-accent);
+}
+.rz-button.rz-variant-text.rz-warning.rz-shade-default {
+  color: var(--qb-warning-accent);
+}
+.rz-button.rz-variant-text.rz-error.rz-shade-default {
+  color: var(--qb-error-accent);
+}
+
+// Ebenfalls hierher verschoben, gefunden durch die systematische Kaskaden-
+// Pruefung: .rz-menu-toggle bekam die Transition, .rz-navigation-item-link
+// nicht (gemessen: 0s). Derselbe Patch, zwei Selektoren, nur einer gewann —
+// weil Radzen fuer den zweiten eine spaetere Regel mit gleicher Spezifitaet
+// hat. Ein Beleg dafuer, dass diese Fehlerklasse nicht am einzelnen Patch
+// haengt, sondern an der Importreihenfolge.
+// [B] Patch 13 – .rz-navigation-item-link, .rz-menu-toggle
+// Radzen definiert .rz-navigation-item-link (_navigation.scss:1) ohne
+// Transition und ohne Variable dafür.
+// TODO: Upstream-Kandidat – $menu-transition analog zu $tabs-transition.
+.rz-navigation-item-link,
+.rz-menu-toggle {
+  transition: all 0.2s ease;
+}
+
+
+// ═══════════════════════════════════════════════════════════
+//  Karte
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 16 – .rz-card Rahmen
+// Radzen wendet --rz-card-border NUR auf .rz-card.rz-variant-outlined an
+// (components/blazor/_card.scss:27); die Standardkarte holt ihre Kante über
+// box-shadow: var(--rz-card-shadow). Mit "durchgehend flach" (Phase 3) fällt
+// dieser Schatten weg — die Karte hätte danach weder Schatten noch Rahmen.
+//
+// Der Prototyp löst es mit einem Rahmen: ".card{background:var(--surface);
+// border:1px solid var(--border);border-radius:3px;box-shadow:none}". Genau
+// das wird hier nachgezogen, ohne die Variante outlined zu berühren (die
+// setzt zusätzlich background:transparent und behält ihr eigenes Verhalten).
+//
+// Aufgefallen erst im Sichtvergleich mit dem Konzept — die Token-Prüfung sah
+// nur, dass --rz-card-border korrekt gesetzt ist, nicht dass niemand ihn
+// liest. Dieselbe Lücke wie bei den Kaskaden-Verlierern.
+//
+// TODO: Upstream-Kandidat – Kante der gefüllten Karte über einen Token
+// steuerbar machen, statt sie an den Schatten zu binden.
+.rz-card {
+  border: var(--rz-card-border);
+}
+
+
+// ═══════════════════════════════════════════════════════════
+//  Schrift-Alias
+// ═══════════════════════════════════════════════════════════
+
+// [A] Patch 17 – 'Source Sans 3' als zweiter Familienname
+// Die Variable-Font-Datei liegt schon im Theme, aber nur unter dem alten
+// Namen 'Source Sans Pro' (themes/_fonts.scss). Kapitel 7 der Grundlage
+// verlangt 'Source Sans 3' und nennt genau diesen Zustand: "beide Namen
+// zeigen während der Migration auf dieselbe Datei".
+//
+// _fonts.scss ist Fremdcode (nur Upstream-Commits), deshalb steht der
+// zweite @font-face hier statt dort. Kategorie A: entfällt, sobald der
+// Bestand durchgehend 'Source Sans 3' schreibt.
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('#{$fonts-path}/SourceSans3VF-Upright.ttf.woff2') format('woff2 supports variations'),
+       url('#{$fonts-path}/SourceSans3VF-Upright.ttf.woff2') format('woff2-variations');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('#{$fonts-path}/SourceSans3VF-Italic.ttf.woff2') format('woff2 supports variations'),
+       url('#{$fonts-path}/SourceSans3VF-Italic.ttf.woff2') format('woff2-variations');
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+}

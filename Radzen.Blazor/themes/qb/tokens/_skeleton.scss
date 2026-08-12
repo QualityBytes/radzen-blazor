@@ -1,5 +1,5 @@
 // QualityBytes – Skeleton
 // Überschreibt die !default-Werte aus components/blazor/_skeleton.scss.
 
-$skeleton-animation-color: $background-raised !default;
-$skeleton-background-color: $stroke-weak !default;
+$skeleton-animation-color: var(--qb-background) !default;
+$skeleton-background-color: var(--qb-surface-border) !default;

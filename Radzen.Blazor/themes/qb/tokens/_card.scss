@@ -1,7 +1,14 @@
 // QualityBytes – Card
 // Überschreibt die !default-Werte aus components/blazor/_card.scss.
 
-$card-border: none !default;
-$card-flat-background-color: $background-raised !default;
+// PHASE 3 — der Prototyp traegt die Kartenkante mit einem Rahmen, nicht mit
+// Schatten: ".card{border:1px solid var(--border);border-radius:3px;
+// box-shadow:none}". Ohne Rahmen bliebe nur der Flaechenkontrast Karte gegen
+// Seite, und der liegt bei 1.04:1 — praktisch unsichtbar.
+$card-border: 1px solid var(--qb-surface-border) !default;
+$card-flat-background-color: var(--qb-background) !default;
 $card-heading-margin-bottom: 0.75rem !default;
 $card-padding: 1.5rem !default;
+
+// PHASE 3 — Karte 3px laut Kapitel 6; der Basisradius ist 2px (Bedienelement).
+$card-border-radius: $qb-radius-card !default;

@@ -1,7 +1,7 @@
 // QualityBytes – Timeline
 // Überschreibt die !default-Werte aus components/blazor/_timeline.scss.
 
-$rz-timeline-line-color: $stroke-weak !default;
-$rz-timeline-point-background-color: $stroke-strong !default;
+$rz-timeline-line-color: var(--qb-surface-border) !default;
+$rz-timeline-point-background-color: var(--qb-border-strong) !default;
 $rz-timeline-point-border: 3px solid $rz-white !default;
 $rz-timeline-point-border-radius: 50% !default;

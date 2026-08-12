@@ -1,8 +1,8 @@
 // QualityBytes – Header
 // Überschreibt die !default-Werte aus components/blazor/_header.scss.
 
-$header-background-color: $rz-white !default;
+$header-background-color: var(--qb-surface-header) !default;
 $header-border: none !default;
-$header-color: $text-strong !default;
+$header-color: var(--qb-text) !default;
 $header-shadow: $rz-shadow-2 !default; // TODO: rz-variable
 // CSS-Regel .rz-header a → _qb-patches.scss (Patch 4)

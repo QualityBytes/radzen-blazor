@@ -1,5 +1,5 @@
 // QualityBytes – Switch
 // Überschreibt die !default-Werte aus components/blazor/_switch.scss.
 
-$switch-background-color: $stroke-strong !default;
+$switch-background-color: var(--qb-border-strong) !default;
 $switch-circle-background-color: $rz-white !default;

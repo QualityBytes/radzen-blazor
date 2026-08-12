@@ -83,12 +83,21 @@ Blöcke.
 Nur diese werden kompiliert — je eine `.css` in `wwwroot/css/`:
 
 ```xml
-<!-- Radzen.Blazor.csproj -->
-<Sass Include=".../themes/*.scss" Exclude=".../themes/_*.scss" />
+<!-- Radzen.Blazor.csproj, Zeile 66 -->
+<SassFile Include="$(MSBuildProjectDirectory)/themes/**/*.scss" />
 ```
 
-Sie enthalten fast keinen Code, nur Konfiguration und Imports. Derzeit 14
-Stück, nach dem Muster `<marke>[-dark][-base].scss`.
+Achtung, hier stand lange ein `Exclude` auf `_*.scss` — das gibt es nicht.
+Der Glob nimmt **alles** mit, auch die Partials in `qb/` und `palettes/`.
+Dass daraus keine `_scales.css` entsteht, liegt allein an der
+Unterstrich-Konvention von Sass. Wer eine neue Datei anlegt, die *kein*
+Entry Point sein soll, muss sie also mit `_` benennen — der Ordner schützt
+nicht.
+
+Sie enthalten fast keinen Code, nur Konfiguration und Imports. Derzeit 34
+Stück, nach dem Muster `<marke>[-dark][-base].scss`: **14 aus der
+QB-Familie** (`qb`, `odysys`, `invyflow`) und 20 Radzen-eigene, die
+`_qb-shared-tokens.scss` nicht importieren.
 
 ### Partials (mit führendem Unterstrich)
 

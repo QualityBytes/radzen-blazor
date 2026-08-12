@@ -7,18 +7,30 @@
 // Diese Datei ist nur noch Orchestrator. Der Inhalt liegt in qb/:
 //
 //   qb/_constants.scss   Schattierungen, Theme-Konstanten, Text/Border/Shadow
+//   qb/_scales.scss      Abstände, Radien, Ebenen, Bewegung, Schrift, Dichte
 //   qb/_colors-map.scss  Farb-Map – die Brücke zu Radzens Namensschema
 //   qb/_typography.scss  die $text-Map
 //   qb/_tokens.scss      Komponenten-Tokens, ein File je Komponente
+//   qb/_qb-vars.scss     schreibt die QB-Ebene als --qb-* nach :root
 //   qb/_patches.scss     CSS-Regeln, die sich nicht als Token ausdrücken lassen
 //
 // Die Reihenfolge ist bedeutsam:
+//   – qb/_scales.scss steht ZUERST: qb/_constants.scss liest daraus den
+//     Radius ($qb-radius-control) und den flachen Schatten. Die Skalen
+//     selbst haengen von nichts ab.
 //   – qb/_colors-map.scss liest die berechneten Schattierungen aus
 //     qb/_constants.scss
+//   – qb/_qb-vars.scss liest die Semantikebene der Palette und die
+//     Skalen, muss also nach qb/_scales.scss stehen
 //   – qb/_patches.scss steht zuletzt, damit alle Variablen aufgelöst sind
+//
+// $rz-* und --qb-* sind zwei getrennte Ebenen. Stand Phase 1 liest --rz-*
+// die QB-Ebene NICHT; das dreht Phase 2. Zuordnung: qb/TOKENS.md.
 
+@import 'qb/scales';
 @import 'qb/constants';
 @import 'qb/colors-map';
 @import 'qb/typography';
 @import 'qb/tokens';
+@import 'qb/qb-vars';
 @import 'qb/patches';

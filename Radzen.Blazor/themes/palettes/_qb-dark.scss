@@ -109,6 +109,41 @@ $grey-solid-825: #232A2D !default;               // Zwischenstufe für rz-base-1
 $grey-solid-800: #293133 !default;               // Overlay (Dropdowns, Menüs)
 $grey-solid-50:  #F5F6FA !default;               // Lightmode-Fläche, nur für $background-inverse
 
+// ── Neutral Scale ──────────────────────────────────────
+// Gegenstück zur Rampe in _qb.scss. Gleiche Namen, gegenläufige Farben:
+// der Index bleibt „Abstand von der Fläche zum Vordergrund", und die Fläche
+// ist hier dunkel. Rolle, Ebene und der offene Wertekonflikt stehen im
+// Kommentar der Light-Palette.
+//
+// ⚠ Zwei Ungereimtheiten, die aus der Zeit vor der Benennung stammen und
+//   hier absichtlich unverändert übernommen sind, damit sich das Aussehen
+//   nicht ändert:
+//
+//   – Stufe 600 (#88A9A9) ist die einzige, die in beiden Modi denselben Wert
+//     hat. Sie sitzt zwischen #5E696E (blaugrau) und #A6BFBF (teal) und
+//     bricht dort den Farbton.
+//   – dark/darker zeigen hier auf die Stufen 400/300, im Light dagegen auf
+//     700/900 — also in die Gegenrichtung. Sichtbar wird das an
+//     .rz-shade-dark/-darker auf Base-Buttons, etwa dem Themenschalter
+//     in D3.Web (ButtonStyle.Base + Shade.Dark).
+//
+//   Beides ist als Phase-3-Posten in themes/TODO.md notiert.
+$qb-neutral-50:      $grey-solid-900 !default;   // #12171A
+$qb-neutral-100:     $grey-solid-825 !default;   // #232A2D
+$qb-neutral-200:     $grey-solid-800 !default;   // #293133
+$qb-neutral-300:     #3A474D !default;           // Trennlinie
+$qb-neutral-400:     #545E61 !default;           // Feldrahmen
+$qb-neutral-500:     #5E696E !default;
+$qb-neutral-600:     #88A9A9 !default;           // siehe Hinweis oben
+$qb-neutral-700:     #A6BFBF !default;
+$qb-neutral-800:     #C4D4D4 !default;
+$qb-neutral-900:     #EBF0F0 !default;           // stärkster Kontrastton
+$qb-neutral:         $qb-neutral-300 !default;
+$qb-neutral-lighter: $grey-solid-850 !default;   // #1D2426 — nicht Stufe 100
+$qb-neutral-light:   $qb-neutral-200 !default;
+$qb-neutral-dark:    $qb-neutral-400 !default;   // siehe Hinweis oben
+$qb-neutral-darker:  $qb-neutral-300 !default;   // siehe Hinweis oben
+
 // ── Yellow Solid ───────────────────────────────────────
 $yellow-solid-1000: #FFEB00 !default;            // unverändert — Sterne, Badges
 
@@ -220,48 +255,65 @@ $background-inverse:   $grey-solid-50 !default;       // invertiert → helle Fl
 // "var(--rz-white) !default" definiert ist — themeunabhängig, weil bislang
 // jedes Radzen-Theme hell war. Ohne diesen Override bleiben im Dark Mode
 // praktisch alle Flächen weiss.
-$rz-base-background-color: $background-overlay !default;
 
 // Diese Konstanten setzen $rz-white bereits VOR _utilities.scss in den
 // QB-Tokens (mit !default) und werden vom obigen Override NICHT erreicht.
-$header-background-color: $background-raised !default;
-$input-background-color: $background-sunken !default;
-$input-hover-background-color: $background-sunken !default;
-$input-focus-background-color: $background-sunken !default;
-$profile-menu-background-color: $background-overlay !default;
-$profile-menu-top-item-background-color: $background-overlay !default;
-$dialog-title-background-color: $background-raised !default;
-$overlay-background-color: $background-overlay !default;
-$selectbar-background-color: $background-raised !default;
 
 // ── Component-Konstanten: Dark-Deltas ──────────────────
 // Werte, bei denen sich die Light-Logik im Dark umkehrt oder für die es
 // (noch) kein passendes Token gibt.
-$rz-border-focus: var(--rz-border-width) solid #{$stroke-focused} !default;
-$rz-link-color: $text-brand !default;
-$rz-link-hover-color: $stroke-brand-strong !default;      // 80 % statt "dunkler" — die Light-Logik kehrt sich um
-$tree-node-selected-color: $text-brand !default;
-$tree-node-hover-color: $text-brand !default;
-$tree-node-toggle-hover-color: $text-brand !default;
-$tabs-tab-selected-top-border-color: $stroke-selected !default;
-$tabs-tab-selected-bottom-border-color: $stroke-selected !default;
-$rating-focus-color: $stroke-brand-strong !default;
-$selectbar-selected-border: 1px solid #{$stroke-selected} !default;
-$slider-range-border: 1px solid #{$stroke-brand-strong} !default;
-$rz-toc-link-hover-color: $text-brand !default;
+$tabs-tab-selected-bottom-border-color: var(--qb-primary-accent) !default;
 
 // Sidebar-Icon-Leiste: Der Hover-Hintergrund war mit $fill-brand-weak
 // (5 % Deckkraft) verdrahtet — auf dem sehr dunklen Sidebar-Hintergrund
 // praktisch unsichtbar. Neutrale 45-%-Weiss-Stufe stattdessen.
-$sidebar-toggle-hover-background-color: $grey-dark-300 !default;
 
 // PanelMenu-Flyout: Menüzeilen auf dieselbe Elevation wie ihr Container
 // heben, sonst ist das Kind dunkler als das Eltern-Element und es entsteht
 // eine sichtbare Kante. Im Light-Theme unsichtbar, weil dort beide Werte
 // fast identisch weiss sind.
-$panel-menu-item-background-color: $background-overlay !default;
-$panel-menu-item-2nd-level-background-color: $background-overlay !default;
-$panel-menu-item-3rd-level-background-color: $background-overlay !default;
+
+
+// ═══════════════════════════════════════════════════════════
+//  §2b  QB-eigene Rollen
+// ═══════════════════════════════════════════════════════════
+// Gegenstück zu §2b in _qb.scss. Begründung der Rollen steht dort.
+
+// ── Interaktion ────────────────────────────────────────
+// Folgt der teal-accent-Rampe und hellt damit im Dark automatisch mit
+// auf (#1974A8 → #7EC0E6).
+$qb-interactive:            $teal-accent-1000 !default;   // #7EC0E6
+$qb-interactive-background: $teal-accent-50 !default;
+$qb-interactive-border:     $teal-accent-800 !default;
+
+// Im Dark ist „strong“ heller als der Grundton, nicht dunkler — die
+// Light-Logik kehrt sich um, weil der Ton gegen einen dunklen Grund
+// lesbar sein muss. Wert aus dem Prototyp (--accent-strong, dark).
+$qb-interactive-strong: #6FC0E8 !default;
+
+// ── Asymmetrische Flächen und Zustände ─────────────────
+// Gegenstück zu _qb.scss. Hier zeigen dieselben Rollen auf die
+// Dunkel-Elevationen; im Light steht dort Radzens rohes Weiss. Begründung
+// und der Phase-3-Posten stehen im Kommentar der Light-Palette.
+$qb-surface-overlay: $background-overlay !default;
+$qb-surface-header:  $background-raised !default;
+
+// Im Dark ist der Hover-Link der volle 80-%-Akzent, nicht der abgedunkelte
+// — die Light-Logik kehrt sich um, weil der Ton gegen dunklen Grund
+// lesbar sein muss.
+$qb-link-hover:      $stroke-brand-strong !default;
+$qb-toc-link-hover:  $text-brand !default;
+
+// Neutrale 45-%-Weiss-Stufe statt Marken-Hauch: auf dem sehr dunklen
+// Sidebar-Hintergrund wäre ein 5-%-Tint praktisch unsichtbar.
+$qb-sidebar-toggle-hover: $grey-dark-300 !default;
+
+// ── Signal ─────────────────────────────────────────────
+// Die Signalfläche bleibt auch im Dark Mode hell — sie soll auffallen.
+// Deshalb ändert sich nur die dezente Tint-Fläche, nicht der Grundton.
+$qb-signal:            #F79330 !default;
+$qb-signal-background: #2D3034 !default;
+$qb-on-signal:         $grey-solid-900 !default;
 
 
 // ═══════════════════════════════════════════════════════════
@@ -309,26 +361,33 @@ $rz-info:    $teal-accent-1000 !default;
 $rz-success: $green-accent-1000 !default;
 $rz-warning: $amber-accent-1000 !default;
 $rz-danger:  $red-accent-1000 !default;
-$rz-base:         #3A474D !default;
-$rz-base-50:      $grey-solid-900 !default;
-$rz-base-100:     $grey-solid-825 !default;
-$rz-base-200:     $grey-solid-800 !default;
-$rz-base-300:     #3A474D !default;
-$rz-base-400:     #545E61 !default;
-$rz-base-500:     #5E696E !default;
-$rz-base-600:     #88A9A9 !default;
-$rz-base-700:     #A6BFBF !default;
-$rz-base-800:     #C4D4D4 !default;
-$rz-base-900:     #EBF0F0 !default;
-$rz-base-light:   $grey-solid-800 !default;
-$rz-base-lighter: $grey-solid-850 !default;
-$rz-base-dark:    #545E61 !default;
-$rz-base-darker:  #3A474D !default;
-$rz-primary-lighter: $brand-accent-200 !default;
-$rz-info-lighter:    $teal-accent-200 !default;
-$rz-success-lighter: $green-accent-200 !default;
-$rz-warning-lighter: $amber-accent-200 !default;
-$rz-danger-lighter:  $red-accent-200 !default;
+$rz-base:         $qb-neutral !default;
+$rz-base-50:      $qb-neutral-50 !default;
+$rz-base-100:     $qb-neutral-100 !default;
+$rz-base-200:     $qb-neutral-200 !default;
+$rz-base-300:     $qb-neutral-300 !default;
+$rz-base-400:     $qb-neutral-400 !default;
+$rz-base-500:     $qb-neutral-500 !default;
+$rz-base-600:     $qb-neutral-600 !default;
+$rz-base-700:     $qb-neutral-700 !default;
+$rz-base-800:     $qb-neutral-800 !default;
+$rz-base-900:     $qb-neutral-900 !default;
+$rz-base-light:   $qb-neutral-light !default;
+$rz-base-lighter: $qb-neutral-lighter !default;
+$rz-base-dark:    $qb-neutral-dark !default;
+$rz-base-darker:  $qb-neutral-darker !default;
 $rz-yellow: $yellow-solid-1000 !default;
 $rz-background-sunken:  $background-sunken !default;
 $rz-background-overlay: $background-overlay !default;
+
+// ── Schattierungen des Sekundärtons ────────────────────
+// $rz-secondary ist bei QB der 80-%-Markenton und damit halbtransparent.
+// Dort weichen SCSS-mix() und CSS-color-mix() messbar voneinander ab (bis
+// 9.9/255 gemessen), weil color-mix() vormultipliziert interpoliert und
+// mix() nicht. Deshalb werden diese zwei Stufen weiter zur Compile-Zeit
+// gerechnet und nur als Rolle ausgegeben — die Bruecke bleibt, die
+// Rechnung bleibt exakt.
+//
+// Steht am Dateiende, weil $rz-secondary erst in §4 gesetzt wird.
+$qb-secondary-dark:   mix($rz-black, $rz-secondary, 8%) !default;
+$qb-secondary-darker: mix($rz-black, $rz-secondary, 25%) !default;

@@ -1,28 +1,28 @@
 // QualityBytes – Grid
 // Überschreibt die !default-Werte aus components/blazor/_grid.scss.
 
-$grid-border-radius: 14px !default;
+$grid-border-radius: $qb-radius-card !default;   // Phase 3: war 14px
 $grid-cell-padding: 0.75rem 1rem !default;
 $grid-shadow: var(--rz-shadow-1) !default;
 
 // Grid - Header
 $grid-header-cell-border: none !default;
-$grid-header-cell-border-bottom: 1px solid $stroke-weak !default;
-$grid-header-background-color: $background-overlay !default;
-$grid-header-color: $text-strong !default;
+$grid-header-cell-border-bottom: 1px solid var(--qb-surface-border) !default;
+$grid-header-background-color: var(--qb-surface-raised) !default;
+$grid-header-color: var(--qb-text) !default;
 
 // Grid - Row
 // TODO: Farbe fürs Hovern?
-$grid-cell-color: $text-strong !default;
-$grid-cell-border: 1px solid $stroke-weak !default;
-$grid-bottom-cell-border: 1px solid $stroke-weak !default; 
+$grid-cell-color: var(--qb-text) !default;
+$grid-cell-border: 1px solid var(--qb-surface-border) !default;
+$grid-bottom-cell-border: 1px solid var(--qb-surface-border) !default; 
 $grid-right-cell-border: none !default;
 $grid-stripe-background-color: transparent !default;
 
-$grid-hover-background-color: $background-raised !default;
-$grid-hover-color: $text-strong !default;
+$grid-hover-background-color: var(--qb-background) !default;
+$grid-hover-color: var(--qb-text) !default;
 
-$grid-selected-background-color: $fill-brand-weak !default;
-$grid-selected-color: $text-strong !default;
+$grid-selected-background-color: var(--qb-primary-background) !default;
+$grid-selected-color: var(--qb-text) !default;
 
-$grid-frozen-cell-border:  1px solid $stroke-weak !default;
+$grid-frozen-cell-border:  1px solid var(--qb-surface-border) !default;

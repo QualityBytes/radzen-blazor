@@ -1,5 +1,5 @@
 // QualityBytes – ColorPicker
 // Überschreibt die !default-Werte aus components/blazor/_colorpicker.scss.
 
-$colorpicker-panel-border: 1px solid $stroke-weak !default;
+$colorpicker-panel-border: 1px solid var(--qb-surface-border) !default;
 $colorpicker-panel-shadow: var(--rz-shadow-4) !default;

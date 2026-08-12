@@ -348,8 +348,11 @@ Radzen.Blazor.Api/Generated/
 *.md
 
 # Doku der QB-Theme-Familie gehoert ins Repo und muss versioniert werden:
-# TODO.md haelt die Arbeitsliste, README.md erklaert den Aufbau.
-!Radzen.Blazor/themes/*.md
+# TODO.md haelt die Arbeitsliste, README.md erklaert den Aufbau,
+# qb/TOKENS.md die Rollen-Landkarte der --qb-*-Ebene.
+# ** statt *, damit auch Unterordner erfasst sind: mit einem einzelnen
+# Stern fiel qb/TOKENS.md unbemerkt wieder unter das *.md oben.
+!Radzen.Blazor/themes/**/*.md
 
 /.gitignore
 /.gitignore

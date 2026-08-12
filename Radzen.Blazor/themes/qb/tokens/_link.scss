@@ -1,0 +1,14 @@
+// QualityBytes – Link
+// Überschreibt die !default-Werte aus components/blazor/_link.scss.
+//
+// Beide Werte lagen bisher nur in palettes/_qb-dark.scss und fehlten im
+// Light-Theme, wo Radzens Vorgabe griff. Jetzt stehen sie hier für beide
+// Modi; der modusabhängige Teil steckt in den QB-Rollen.
+//
+// $qb-link-hover ist bewusst asymmetrisch: im Light der abgedunkelte
+// 80-%-Markenton, im Dark der volle 80-%-Akzent. Die Light-Logik „dunkler
+// beim Hover" kehrt sich im Dark um, weil der Ton dort gegen einen dunklen
+// Grund lesbar bleiben muss. Begründung im Kopf von palettes/_qb.scss.
+
+$rz-link-color: var(--qb-primary-accent) !default;
+$rz-link-hover-color: var(--qb-link-hover) !default;

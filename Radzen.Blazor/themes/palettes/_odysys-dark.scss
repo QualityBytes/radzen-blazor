@@ -44,3 +44,40 @@ $amber-fill-200:  #87691D33;
 
 
 @import 'qb-dark';
+
+
+// ═══════════════════════════════════════════════════════════
+//  Deltas NACH der Basis — Token
+// ═══════════════════════════════════════════════════════════
+
+// ── Linien: Trennlinie und Feldrahmen ──────────────────
+// Gegenstück zu _odysys.scss — aber NICHT die Hex-Werte des Prototyps.
+//
+// Der Prototyp nennt im Dark --border: #28343f und --border-strong: #3a4a57.
+// Direkt übernommen waren die Linien praktisch unsichtbar, und die Messung
+// zeigt warum: der Prototyp legt sie auf eine Fläche von #101922, unsere
+// Dark-Elevationen sind heller.
+//
+//   Paarung                              Trennlinie   Feldrahmen
+//   Prototyp  #28343f/#3a4a57 auf #101922   1.40:1       1.94:1
+//   unsere    dieselben Werte auf #293133   1.05:1       1.45:1   ← unsichtbar
+//   unsere    dieselben Werte auf #1D2426   1.24:1       1.72:1
+//
+// #293133 ist die Fläche, auf der Grid, Dropdowns und Menüs sitzen — dort
+// fällt es am stärksten auf. Übernommen wird deshalb die KONTRAST-ABSICHT
+// des Prototyps, nicht sein Zahlenwert: die Töne unten erreichen auf #293133
+// genau 1.40:1 bzw. 1.94:1, bleiben in derselben Blaugrau-Familie und liegen
+// auf den dunkleren Flächen entsprechend darüber.
+//
+// Wer die Prototyp-Werte wortwörtlich will, muss zuerst die Elevationen
+// angleichen (unsere Karte ist dunkler als die Seite — siehe den Hinweis zur
+// verdrehten Benennung in qb/_qb-vars.scss). Das ist ein eigener Posten.
+$stroke-weak:   #3B4753;
+$stroke-strong: #4D5C6C;
+
+// ── Signal ─────────────────────────────────────────────
+// Odysys-Gelb, im Dark leicht aufgehellt und entsättigt, damit es neben
+// den dunklen Flächen nicht überstrahlt. Werte aus dem Prototyp.
+// Kontrast gegen $qb-on-signal (#12171A): 11.0:1.
+$qb-signal:            #FFC24B;
+$qb-signal-background: #3A2E12;

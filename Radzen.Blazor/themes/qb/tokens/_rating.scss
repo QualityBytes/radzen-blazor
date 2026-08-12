@@ -1,7 +1,7 @@
 // QualityBytes – Rating
 // Überschreibt die !default-Werte aus components/blazor/_rating.scss.
 
-$rating-ban-icon-color: $stroke-strong !default;
-$rating-color: $stroke-strong !default;
+$rating-ban-icon-color: var(--qb-border-strong) !default;
+$rating-color: var(--qb-border-strong) !default;
 $rating-disabled-opacity: 0.5 !default;
-$rating-focus-color: $stroke-brand-strong !default;
+$rating-focus-color: var(--qb-primary-border) !default;

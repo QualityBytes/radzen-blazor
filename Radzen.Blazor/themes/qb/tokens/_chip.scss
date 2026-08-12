@@ -1,6 +1,6 @@
 // QualityBytes – Chip
 // Überschreibt die !default-Werte aus components/blazor/_chip.scss.
 
-$chip-background-color: $background-raised !default;
+$chip-background-color: var(--qb-background) !default;
 $chip-padding-block: 0.25rem !default;
 $chip-padding-inline: 0.625rem 0.25rem !default;

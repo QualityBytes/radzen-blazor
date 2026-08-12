@@ -2,6 +2,6 @@
 // Überschreibt die !default-Werte aus components/blazor/_datalist.scss.
 
 $datalist-shadow: var(--rz-shadow-1) !default;
-$datalist-border: 1px solid $stroke-weak !default;
+$datalist-border: 1px solid var(--qb-surface-border) !default;
 $datalist-item-shadow: var(--rz-shadow-0) !default;
-$datalist-item-border: 1px solid $stroke-weak !default;
+$datalist-item-border: 1px solid var(--qb-surface-border) !default;

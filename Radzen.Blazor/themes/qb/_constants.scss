@@ -17,34 +17,34 @@
 
 // --- Shade Variants (computed from palette colors) ---
 $rz-primary-light: mix($rz-white, $rz-primary, 12%) !default;
-$rz-primary-lighter: rgba($rz-primary, .16) !default;
-$rz-primary-dark: mix($rz-black, $rz-primary, 8%) !default;
-$rz-primary-darker: mix($rz-black, $rz-primary, 25%) !default;
+$rz-primary-lighter: var(--qb-primary-tint) !default;
+$rz-primary-dark: color-mix(in srgb, black 8%, var(--qb-primary-accent)) !default;
+$rz-primary-darker: color-mix(in srgb, black 25%, var(--qb-primary-accent)) !default;
 
 $rz-secondary-light: mix($rz-white, $rz-secondary, 12%) !default;
-$rz-secondary-lighter: rgba($rz-secondary, .20) !default;
-$rz-secondary-dark: mix($rz-black, $rz-secondary, 8%) !default;
-$rz-secondary-darker: mix($rz-black, $rz-secondary, 25%) !default;
+$rz-secondary-lighter: var(--qb-primary-tint) !default;
+$rz-secondary-dark: var(--qb-secondary-dark) !default;
+$rz-secondary-darker: var(--qb-secondary-darker) !default;
 
 $rz-info-light: mix($rz-white, $rz-info, 16%) !default;
-$rz-info-lighter: rgba($rz-info, .20) !default;
-$rz-info-dark: mix($rz-black, $rz-info, 16%) !default;
-$rz-info-darker: mix($rz-black, $rz-info, 25%) !default;
+$rz-info-lighter: var(--qb-info-tint) !default;
+$rz-info-dark: color-mix(in srgb, black 16%, var(--qb-info-accent)) !default;
+$rz-info-darker: color-mix(in srgb, black 25%, var(--qb-info-accent)) !default;
 
 $rz-success-light: mix($rz-white, $rz-success, 16%) !default;
-$rz-success-lighter: rgba($rz-success, .16) !default;
-$rz-success-dark: mix($rz-black, $rz-success, 16%) !default;
-$rz-success-darker: mix($rz-black, $rz-success, 25%) !default;
+$rz-success-lighter: var(--qb-success-tint) !default;
+$rz-success-dark: color-mix(in srgb, black 16%, var(--qb-success-accent)) !default;
+$rz-success-darker: color-mix(in srgb, black 25%, var(--qb-success-accent)) !default;
 
 $rz-warning-light: mix($rz-white, $rz-warning, 16%) !default;
-$rz-warning-lighter: rgba($rz-warning, .20) !default;
-$rz-warning-dark: mix($rz-black, $rz-warning, 16%) !default;
-$rz-warning-darker: mix($rz-black, $rz-warning, 25%) !default;
+$rz-warning-lighter: var(--qb-warning-tint) !default;
+$rz-warning-dark: color-mix(in srgb, black 16%, var(--qb-warning-accent)) !default;
+$rz-warning-darker: color-mix(in srgb, black 25%, var(--qb-warning-accent)) !default;
 
 $rz-danger-light: mix($rz-white, $rz-danger, 16%) !default;
-$rz-danger-lighter: rgba($rz-danger, .20) !default;
-$rz-danger-dark: mix($rz-black, $rz-danger, 16%) !default;
-$rz-danger-darker: mix($rz-black, $rz-danger, 25%) !default;
+$rz-danger-lighter: var(--qb-error-tint) !default;
+$rz-danger-dark: color-mix(in srgb, black 16%, var(--qb-error-accent)) !default;
+$rz-danger-darker: color-mix(in srgb, black 25%, var(--qb-error-accent)) !default;
 
 // ═══════════════════════════════════════════════════════════
 //  Theme-Konstanten
@@ -54,40 +54,82 @@ $rz-danger-darker: mix($rz-black, $rz-danger, 25%) !default;
 
 // ── Theme Constants ───────────────────────────────────────────────
 $rz-border-width: 1px !default;
-$rz-border-radius: 8px !default;
+// PHASE 3 — Radien laut Grundlage Kapitel 6, am Prototyp v3 belegt: dort
+// kommen 2px 51x und 3px 21x vor, 6px kein einziges Mal. Das "r 6" in
+// Kapitel 9.1/9.2 ist Resttext aus v2 ("v2 war 9 / 6 / 5").
+//
+// Basis ist der Bedienelement-Radius, weil ihn die meisten Bauteile erben.
+// Container setzen $qb-radius-card ausdruecklich in ihrer Token-Datei.
+$rz-border-radius: $qb-radius-control !default;   // 0.125rem = 2px
 $rz-root-font-size: 16px !default;
-$rz-body-font-size: 0.875rem !default;
 $rz-body-line-height: 1.429 !default;
-$rz-body-background-color: $background-raised !default;
-$rz-text-font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont,
+$rz-body-background-color: var(--qb-background) !default;
+
+// Radzens Sammel-Rückfall für Komponenten-Oberflächen. Upstream steht dort
+// "var(--rz-white)" — themeunabhängig, weil bislang jedes Radzen-Theme hell
+// war. Ohne diesen Wert bleiben im Dark Mode praktisch alle Flächen weiss.
+// Lag bisher nur in palettes/_qb-dark.scss und damit nur im Dark-Theme.
+$rz-base-background-color: var(--qb-surface-overlay) !default;
+// 'Source Sans 3' MUSS in der Ausgabe quotiert bleiben: SCSS entfernt
+// Anführungszeichen beim Interpolieren in eine CSS-Variable, und ein
+// unquotiertes "Source Sans 3" ist ungültiges CSS — ein Bezeichner darf nicht
+// mit einer Ziffer beginnen, wodurch die ganze font-family-Deklaration
+// verworfen wird (gemessen: body fiel auf Times New Roman zurück).
+// Deshalb die doppelten Anführungszeichen per Interpolation erzwingen.
+$rz-text-font-family: #{'"Source Sans 3"'}, 'Source Sans Pro', -apple-system, BlinkMacSystemFont,
 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji',
 'Segoe UI Emoji', 'Segoe UI Symbol' !default;
+// PHASE 3 — Bewegung. Radzen setzt $rz-transition upstream auf 0.1s linear
+// (components/blazor/_utilities.scss), dort mit !default — und qb/ wird davor
+// importiert, also gewinnt dieser Wert ohne Eingriff in Fremdcode.
+// Die Grundlage nennt 0.2s ease; der Prototyp bewegt in .12-.22s.
+$rz-transition: $qb-transition-base !default;
+$rz-transition-all: all $qb-transition-base !default;
+
+// 2) Grundschriftgroesse aus der Dichte-Stufe statt fest.
+$rz-body-font-size: var(--qb-density-font-size) !default;
+
 $rz-outline-offset: 2px !default;
 $rz-outline-width: 2px !default;
-$rz-outline-color: $stroke-brand-strong !default;
+$rz-outline-color: var(--qb-primary-border) !default;
 
 // ═══════════════════════════════════════════════════════════
 //  Semantische Text-, Rahmen- und Schattenwerte
 // ═══════════════════════════════════════════════════════════
 // ── Semantic Text Colors ───────────────────────────────────────────────
-$rz-text-title-color: $text-brand !default;
-$rz-text-color: $text-strong !default;
-$rz-text-secondary-color: $text-weak !default;
-$rz-text-tertiary-color: $text-weak !default;
-$rz-text-disabled-color: $text-disabled !default;
-$rz-text-contrast-color: $text-weak !default;
+// Bewusst als var(--qb-*), nicht als SCSS-Farbe. Radzen setzt diese
+// Konstanten selbst auf var()-Strings (components/blazor/_utilities.scss:
+// $rz-text-color: var(--rz-base-800)) — ein SCSS-Farbwert an dieser Stelle
+// wird von Radzens Utility-Generatoren als Hex ins CSS eingebacken, statt
+// als Referenz stehen zu bleiben. Genau so entstand .rz-text-title-color
+// mit hartem #2b3556: der Wert konnte zur Laufzeit nicht mehr folgen.
+//
+// Auf keiner dieser Konstanten wird gerechnet (geprüft), die Indirektion
+// ist also gefahrlos. Die Palettenprimitive bleiben dagegen echte
+// SCSS-Farben — dort rechnen die Schattierungen weiter oben mit mix().
+$rz-text-title-color: var(--qb-primary-accent) !default;
+$rz-text-color: var(--qb-text) !default;
+$rz-text-secondary-color: var(--qb-text-muted) !default;
+$rz-text-tertiary-color: var(--qb-text-muted) !default;
+$rz-text-disabled-color: var(--qb-text-disabled) !default;
+$rz-text-contrast-color: var(--qb-text-muted) !default;
 
 // ── Borders ───────────────────────────────────────────────
 $rz-border-normal: var(--rz-border-width) solid var(--rz-base-400) !default;
 $rz-border-hover: var(--rz-border-width) solid var(--rz-base-900) !default;
-$rz-border-focus: var(--rz-border-width) solid var(--rz-primary) !default;
+$rz-border-focus: var(--rz-border-width) solid var(--qb-primary-accent) !default;
 $rz-border-disabled: var(--rz-border-width) solid var(--rz-base-300) !default;
 
 // ── Shadows ───────────────────────────────────────────────
 $rz-shadow-0: none !default;
-$rz-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.08) !default;
-$rz-shadow-2: 0 2px 6px rgba(0, 0, 0, 0.10) !default;
-$rz-shadow-3: 0 3px 8px rgba(0, 0, 0, 0.12) !default;
+// PHASE 3 — "durchgehend flach, Schatten nur bei Overlays" (Kapitel 6).
+// Stufe 1-3 tragen Karten, Panels und den Scheduler und sind deshalb aus.
+// Ab Stufe 4 bleiben sie: dort haengen Tooltip, Dropdown- und
+// Splitbutton-Menues, also echte Overlays. Der Prototyp kennt genau drei
+// Schatten, alle an Overlays.
+$rz-shadow-1: $qb-shadow-flat !default;
+$rz-shadow-2: $qb-shadow-flat !default;
+$rz-shadow-3: $qb-shadow-flat !default;
 $rz-shadow-4: 0 4px 12px rgba(0, 0, 0, 0.12) !default;
 $rz-shadow-5: 0 6px 16px rgba(0, 0, 0, 0.14) !default;
 $rz-shadow-6: 0 8px 20px rgba(0, 0, 0, 0.14) !default;

@@ -1,12 +1,12 @@
 // QualityBytes – Dialog
 // Überschreibt die !default-Werte aus components/blazor/_dialog.scss.
 
-$dialog-border-radius: 14px !default;
+$dialog-border-radius: $qb-radius-card !default;   // Phase 3: war 14px
 $dialog-content-padding: 1.5rem !default;
 $dialog-mask-background-color: rgba(0, 0, 0, 0.4) !default;
 $dialog-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.16) !default;
-$dialog-title-background-color: $rz-white !default;
-$dialog-title-border: 1px solid $stroke-weak !default;
+$dialog-title-background-color: var(--qb-surface-header) !default;
+$dialog-title-border: 1px solid var(--qb-surface-border) !default;
 $dialog-title-font-weight: 600 !default;
 $dialog-title-letter-spacing: 0 !default;
 $dialog-title-line-height: 1.75rem !default;

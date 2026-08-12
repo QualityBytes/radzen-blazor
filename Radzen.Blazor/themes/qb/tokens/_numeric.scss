@@ -1,4 +1,4 @@
 // QualityBytes – Numeric
 // Überschreibt die !default-Werte aus components/blazor/_numeric.scss.
 
-$numeric-button-disabled-background-color: $stroke-weak !default;
+$numeric-button-disabled-background-color: var(--qb-surface-border) !default;

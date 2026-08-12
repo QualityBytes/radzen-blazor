@@ -1,0 +1,17 @@
+﻿<Project>
+
+  <!--
+    QB-eigene Build-Erweiterungen für Radzen.Blazor.
+    ===============================================
+    Diese Datei wird von MSBuild automatisch nach dem Projektdatei-Inhalt
+    importiert. Sie existiert genau deshalb: Radzen.Blazor.csproj ist
+    Fremdcode (nur Upstream-Commits) und bleibt unangetastet, damit
+    Radzen-Updates weiter mergebar sind.
+
+    Wer hier etwas ergänzt: eigene .targets unter themes/tools/ anlegen und
+    von hier importieren, nicht direkt hineinschreiben.
+  -->
+
+  <Import Project="themes/tools/QbDarkOverlay.targets" />
+
+</Project>

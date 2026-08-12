@@ -9,6 +9,7 @@ $theme-dark: true;
 
 @import 'fonts';
 @import 'components';
+@import 'qb/patches-late';
 
 :root {
   color-scheme: dark;

@@ -1,4 +1,4 @@
 // QualityBytes – Toc
 // Überschreibt die !default-Werte aus components/blazor/_toc.scss.
 
-$rz-toc-link-hover-color: $brand-accent-800 !default;
+$rz-toc-link-hover-color: var(--qb-toc-link-hover) !default;

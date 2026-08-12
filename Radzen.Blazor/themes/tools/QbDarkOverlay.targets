@@ -1,0 +1,318 @@
+﻿<Project>
+
+  <!--
+    QB-Dark-Overlay
+    ===============
+    Erzeugt je QB-Theme-Paar eine kleine Overlay-Datei, die den Dark-Modus als
+    Attribut am Wurzelelement schaltet, statt ein zweites Stylesheet zu laden.
+
+    Warum ein Build-Schritt und keine SCSS-Lösung: eine SCSS-Kompilierung kennt
+    genau einen Satz Variablenwerte, und Radzens themes/_mixins.scss verzweigt
+    zusätzlich zur COMPILE-Zeit auf $theme-dark (variant-hover-bg und
+    outlined-shades). Beide Dateien sind fremder Code und dürfen nicht geändert
+    werden — also wird die Differenz nachträglich aus dem Kompilat gezogen.
+
+    Der Diff ist damit auch ein Frühwarnsystem: taucht upstream eine neue
+    $theme-dark-Verzweigung auf, wächst die Overlay-Datei sichtbar an.
+
+    Hintergrund und Messwerte: themes/qb/TOKENS.md, themes/TODO.md.
+  -->
+
+  <UsingTask TaskName="QbGenerateDarkOverlay"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <LightFile ParameterType="System.String" Required="true" />
+      <DarkFile ParameterType="System.String" Required="true" />
+      <OutputFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Class" Language="cs"><![CDATA[
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using Microsoft.Build.Framework;
+using Microsoft.Build.Utilities;
+
+public class QbGenerateDarkOverlay : Task
+{
+    public string LightFile { get; set; }
+    public string DarkFile { get; set; }
+    public string OutputFile { get; set; }
+
+    const string Attr = "[data-theme=\"dark\"]";
+
+    // Ein Block aus dem Kompilat: At-Rule-Kontext, Selektor, Rumpf.
+    class Block
+    {
+        public string Context = "";   // z.B. "@media (max-width:768px)", sonst leer
+        public string Selector = "";
+        public string Body = "";
+        public int Ordinal;           // n-tes Auftreten desselben Selektors im Kontext
+        public bool Opaque;           // At-Rule mit eigenem inneren Aufbau
+        public string Key { get { return Context + "|" + Selector + "#" + Ordinal; } }
+    }
+
+    // Diese At-Rules enthalten verschachtelte Regeln und werden eine Ebene tief betreten.
+    static bool IsNested(string prelude)
+    {
+        var p = prelude.TrimStart();
+        return p.StartsWith("@media") || p.StartsWith("@supports") || p.StartsWith("@container")
+            || p.StartsWith("@layer");
+    }
+
+    // Diese At-Rules haben einen eigenen inneren Aufbau (Keyframe-Selektoren,
+    // Deskriptoren) und sind KEINE Regeln. Sie werden als Ganzes verglichen und
+    // niemals betreten oder umgeschrieben.
+    //
+    // Ohne diese Unterscheidung liefen die inneren from/to-Blöcke in den
+    // Regelstrom, verschoben dort alle folgenden Ordinalzahlen und erzeugten
+    // Scheinunterschiede an völlig unbeteiligten Regeln — gemessen an
+    // .rz-border und .rz-frozen-cell.
+    static bool IsOpaque(string prelude)
+    {
+        var p = prelude.TrimStart();
+        return p.StartsWith("@keyframes") || p.StartsWith("@-webkit-keyframes")
+            || p.StartsWith("@font-face") || p.StartsWith("@page")
+            || p.StartsWith("@property") || p.StartsWith("@counter-style");
+    }
+
+    static List<Block> Parse(string css, string context, Dictionary<string, int> counter)
+    {
+        var blocks = new List<Block>();
+        int i = 0, n = css.Length;
+        while (i < n)
+        {
+            // Statements ohne Rumpf (@charset, @import) ueberspringen
+            int brace = css.IndexOf('{', i);
+            int semi = css.IndexOf(';', i);
+            if (brace < 0) break;
+            if (semi >= 0 && semi < brace) { i = semi + 1; continue; }
+
+            string prelude = css.Substring(i, brace - i).Trim();
+            int depth = 0, j = brace;
+            for (; j < n; j++)
+            {
+                if (css[j] == '{') depth++;
+                else if (css[j] == '}') { depth--; if (depth == 0) break; }
+            }
+            if (j >= n) break;
+            string body = css.Substring(brace + 1, j - brace - 1);
+
+            if (IsNested(prelude))
+            {
+                blocks.AddRange(Parse(body, context.Length == 0 ? prelude : context + " " + prelude, counter));
+            }
+            else
+            {
+                string key = context + "|" + prelude;
+                int c;
+                counter.TryGetValue(key, out c);
+                counter[key] = c + 1;
+                blocks.Add(new Block { Context = context, Selector = prelude, Body = body,
+                                       Ordinal = c, Opaque = IsOpaque(prelude) });
+            }
+            i = j + 1;
+        }
+        return blocks;
+    }
+
+    // Deklarationen eines Rumpfes, Reihenfolge erhalten. Trennt an ';' auf Klammer-Ebene 0.
+    static List<KeyValuePair<string, string>> Decls(string body)
+    {
+        var list = new List<KeyValuePair<string, string>>();
+        int depth = 0, start = 0;
+        for (int i = 0; i <= body.Length; i++)
+        {
+            if (i < body.Length)
+            {
+                char ch = body[i];
+                if (ch == '(') depth++;
+                else if (ch == ')') depth--;
+                if (ch != ';' || depth != 0) continue;
+            }
+            string part = body.Substring(start, i - start).Trim();
+            start = i + 1;
+            if (part.Length == 0) continue;
+            int colon = -1, d2 = 0;
+            for (int k = 0; k < part.Length; k++)
+            {
+                if (part[k] == '(') d2++;
+                else if (part[k] == ')') d2--;
+                else if (part[k] == ':' && d2 == 0) { colon = k; break; }
+            }
+            if (colon < 0) continue;
+            list.Add(new KeyValuePair<string, string>(
+                part.Substring(0, colon).Trim(), part.Substring(colon + 1).Trim()));
+        }
+        return list;
+    }
+
+    // Selektor so umschreiben, dass er nur bei gesetztem Attribut greift.
+    static string Scope(string selector)
+    {
+        var parts = new List<string>();
+        int depth = 0, start = 0;
+        for (int i = 0; i <= selector.Length; i++)
+        {
+            if (i < selector.Length)
+            {
+                char ch = selector[i];
+                if (ch == '(') depth++;
+                else if (ch == ')') depth--;
+                if (ch != ',' || depth != 0) continue;
+            }
+            string p = selector.Substring(start, i - start).Trim();
+            start = i + 1;
+            if (p.Length == 0) continue;
+            // :root und html tragen das Attribut selbst, alles andere wird Nachfahre.
+            if (p.StartsWith(":root")) parts.Add(":root" + Attr + p.Substring(5));
+            else if (p == "html") parts.Add("html" + Attr);
+            else if (p.StartsWith("html") && (p.Length == 4 || !char.IsLetter(p[4])))
+                parts.Add("html" + Attr + p.Substring(4));
+            else parts.Add(Attr + " " + p);
+        }
+        return string.Join(",", parts);
+    }
+
+    public override bool Execute()
+    {
+        if (!File.Exists(LightFile) || !File.Exists(DarkFile))
+        {
+            Log.LogMessage(MessageImportance.Low, "QbDarkOverlay: uebersprungen, Kompilat fehlt.");
+            return true;
+        }
+
+        string light = File.ReadAllText(LightFile).TrimStart('﻿');
+        string dark = File.ReadAllText(DarkFile).TrimStart('﻿');
+
+        var lb = Parse(light, "", new Dictionary<string, int>());
+        var db = Parse(dark, "", new Dictionary<string, int>());
+        var lmap = new Dictionary<string, Block>();
+        foreach (var b in lb) lmap[b.Key] = b;
+        var dkeys = new HashSet<string>(db.Select(b => b.Key));
+
+        var sb = new StringBuilder();
+        int changedRules = 0, changedDecls = 0, darkOnly = 0;
+
+        foreach (var d in db)
+        {
+            Block l;
+            string emitBody;
+
+            if (d.Opaque)
+            {
+                // Nicht umschreibbar: ein @keyframes kann nicht per Attribut umgeschaltet
+                // werden, ohne umbenannt zu werden. Abweichung deshalb melden, nicht raten.
+                if (lmap.TryGetValue(d.Key, out l) && Norm(l.Body) != Norm(d.Body))
+                    Log.LogWarning("QbDarkOverlay: {0} unterscheidet sich zwischen den Modi und "
+                        + "ist im Overlay nicht abbildbar.", d.Selector);
+                continue;
+            }
+
+            if (!lmap.TryGetValue(d.Key, out l))
+            {
+                emitBody = string.Join(";", Decls(d.Body).Select(kv => kv.Key + ":" + kv.Value));
+                darkOnly++;
+            }
+            else
+            {
+                // Gleiche Rümpfe: nichts zu tun. Muss VOR dem Deklarations-Diff
+                // stehen — sonst schlagen Regeln mit doppelten Eigenschaftsnamen
+                // (Vendor-Prefix-Fallbacks wie "position:-webkit-sticky;
+                // position:sticky") falsch an, weil eine Map nur den letzten Wert
+                // behält. Gemessen an .rz-frozen-cell und .rz-border.
+                if (Norm(l.Body) == Norm(d.Body)) continue;
+
+                var ld = Decls(l.Body);
+                var dd = Decls(d.Body);
+
+                // Nur wenn beide Seiten je Eigenschaft genau einen Wert haben, ist
+                // ein Diff je Deklaration eindeutig. Sonst den ganzen Rumpf setzen.
+                bool unique = ld.Select(kv => kv.Key).Distinct().Count() == ld.Count
+                           && dd.Select(kv => kv.Key).Distinct().Count() == dd.Count;
+
+                if (!unique)
+                {
+                    emitBody = string.Join(";", dd.Select(kv => kv.Key + ":" + kv.Value));
+                    changedDecls += dd.Count;
+                }
+                else
+                {
+                    var lv = new Dictionary<string, string>();
+                    foreach (var kv in ld) lv[kv.Key] = kv.Value;
+                    var diff = new List<string>();
+                    foreach (var kv in dd)
+                    {
+                        string prev;
+                        bool known = lv.TryGetValue(kv.Key, out prev);
+                        if (!known || Norm(prev) != Norm(kv.Value))
+                        {
+                            diff.Add(kv.Key + ":" + kv.Value);
+                            changedDecls++;
+                        }
+                    }
+                    if (diff.Count == 0) continue;
+                    emitBody = string.Join(";", diff);
+                }
+            }
+
+            if (emitBody.Length == 0) continue;
+            changedRules++;
+            string rule = Scope(d.Selector) + "{" + emitBody + "}";
+            sb.Append(d.Context.Length == 0 ? rule : d.Context + "{" + rule + "}");
+        }
+
+        // Regeln, die es nur im Light gibt, koennen wir nicht zurueckdrehen.
+        var lightOnly = lb.Where(b => !dkeys.Contains(b.Key)).ToList();
+        foreach (var b in lightOnly)
+            Log.LogWarning("QbDarkOverlay: Regel nur im Light-Theme, im Overlay nicht abbildbar: {0}", b.Selector);
+
+        string header = "/* Erzeugt von themes/tools/QbDarkOverlay.targets - nicht von Hand bearbeiten."
+            + " Quelle: " + Path.GetFileName(LightFile) + " gegen " + Path.GetFileName(DarkFile) + " */\n";
+        Directory.CreateDirectory(Path.GetDirectoryName(OutputFile));
+        File.WriteAllText(OutputFile, header + sb.ToString(), new UTF8Encoding(false));
+
+        Log.LogMessage(MessageImportance.High,
+            "QbDarkOverlay: {0} -> {1} Regeln, {2} Deklarationen, {3} nur im Dark, {4} Bytes",
+            Path.GetFileName(OutputFile), changedRules, changedDecls, darkOnly,
+            new FileInfo(OutputFile).Length);
+        return true;
+    }
+
+    static string Norm(string s)
+    {
+        var sb = new StringBuilder(s.Length);
+        foreach (char c in s) if (!char.IsWhiteSpace(c)) sb.Append(char.ToLowerInvariant(c));
+        return sb.ToString();
+    }
+}
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <!--
+    Laeuft zwischen CompileSass und MoveCss: das Kompilat liegt dann noch in
+    themes/, und MoveCss nimmt die erzeugte Datei gleich mit nach wwwroot/css/.
+  -->
+  <ItemGroup>
+    <QbThemeVariant Include="qb"            Dark="qb-dark" />
+    <QbThemeVariant Include="qb-base"       Dark="qb-dark-base" />
+    <QbThemeVariant Include="odysys"        Dark="odysys-dark" />
+    <QbThemeVariant Include="odysys-base"   Dark="odysys-dark-base" />
+    <QbThemeVariant Include="invyflow"      Dark="invyflow-dark" />
+    <QbThemeVariant Include="invyflow-base" Dark="invyflow-dark-base" />
+  </ItemGroup>
+
+  <Target Name="QbDarkOverlay"
+          AfterTargets="CompileSass" BeforeTargets="MoveCss"
+          Condition="'$(TargetFramework)' == 'net10.0'">
+    <QbGenerateDarkOverlay
+        LightFile="$(MSBuildProjectDirectory)/themes/%(QbThemeVariant.Identity).css"
+        DarkFile="$(MSBuildProjectDirectory)/themes/%(QbThemeVariant.Dark).css"
+        OutputFile="$(MSBuildProjectDirectory)/themes/%(QbThemeVariant.Identity)-dark-overlay.css" />
+  </Target>
+
+</Project>

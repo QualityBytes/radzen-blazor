@@ -1,4 +1,4 @@
 // QualityBytes – Splitter
 // Überschreibt die !default-Werte aus components/blazor/_splitter.scss.
 
-$splitter-bar-background-color: $background-raised !default;
+$splitter-bar-background-color: var(--qb-background) !default;

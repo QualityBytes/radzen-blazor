@@ -66,6 +66,36 @@ $icon-disabled:    $grey-light-300;
 $background-raised:    $grey-solid-50;
 $background-overlay:   $grey-solid-50;
 
+// ── Linien: Trennlinie und Feldrahmen ──────────────────
+// PHASE 3 — erste sichtbare Änderung. Werte aus der SKAI4 UI-UX-Grundlage,
+// Kapitel 6 („Trennlinie #d9e0e6", „Feldrahmen #bcc7d0").
+//
+// Warum das nötig war: der Feldrahmen lief über $stroke-strong und damit auf
+// rgba(74,84,84,.62), auf Weiss ≈ #7E8585 — 75/255 von der Vorgabe entfernt
+// und damit deutlich zu dunkel. Gemessen an --rz-input-border in der
+// laufenden App. Die Trennlinie war mit ≈ #EDEFEF um 20/255 zu hell.
+//
+// Bewusst deckend statt transparent: die vorherigen Werte waren
+// Grau-Overlays (10 % bzw. 62 %), die sich über jede Elevation legen. Der
+// Prototyp arbeitet mit deckenden Linien, und die Vorgabe nennt Hex-Werte.
+// Wer die Adaptivität zurückwill, braucht eine eigene Rolle für Linien auf
+// gehobenen Flächen — bisher gibt es dafür keinen Bedarf im Prototyp.
+//
+// Reichweite: $stroke-weak speist 36, $stroke-strong 14 Komponenten-Tokens.
+// Das ist Absicht — beide Rollen sind genau dafür da.
+$stroke-weak:   #D9E0E6;
+$stroke-strong: #BCC7D0;
+
+// ── Signal ─────────────────────────────────────────────
+// Odysys-Gelb statt QB-Orange. Neu in v3 des Prototyps und dort die
+// Farbe für „hier ist etwas zu tun“: linke Kante der Nächste-Aktion-Zone,
+// Änderungsmarke im Maskenmenü.
+//
+// Kontrast gegen $qb-on-signal (#12171A): 9.6:1 — weisser Text käme auf
+// 2.0:1 und ist deshalb keine Option. Siehe §2b in _qb.scss.
+$qb-signal:            #F7A600;
+$qb-signal-background: #FBEFD2;
+
 // ── Radzen-Mapping ─────────────────────────────────────
 // QB setzt diese Werte als rohe Hex-Literale; hier zeigen sie auf die
 // Primitive, damit eine Farbänderung oben automatisch durchschlägt.

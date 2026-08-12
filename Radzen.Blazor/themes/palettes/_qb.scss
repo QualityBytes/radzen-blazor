@@ -120,6 +120,50 @@ $grey-solid-800: #293133 !default;               // HSB 230, 20, 20  - Darkmode
 $grey-solid-50: #F5F6FA !default;                // HSB 0, 0, 98 - Lightmode
 $grey-solid-0:  #FFFFFF !default;                // HSB 0, 0, 100 - Lightmode
 
+// ── Neutral Scale ──────────────────────────────────────────────
+// Zehn Stufen plus vier Aliase, vom Flächenton bis zum stärksten
+// Kontrastton. Der Index bedeutet in BEIDEN Modi dasselbe — Abstand von der
+// Fläche zum Vordergrund. Die Farben laufen deshalb gegenläufig: 50 ist im
+// Light weiss und im Dark fast schwarz, 900 umgekehrt (siehe _qb-dark.scss).
+//
+// EBENE: PRIMITIV. Gelesen wird die Rampe ausschliesslich von der Farb-Map,
+// die daraus --rz-base-* speist. Anwendungen und Komponenten lesen die
+// semantischen Rollen aus §2 ($stroke-weak, $background-raised, …), nie
+// diese Stufen — Grundlage Kapitel 16: „Nur die semantische Ebene liest
+// sie." Eine nummerierte Farbskala ist dort das ausdrückliche Beispiel für
+// ein Primitiv ($qb-navy-700).
+//
+// Benannt nach dem Vokabular des QB-Designsystems (neutral), nicht nach
+// Radzens "base": der Name soll die Ebene überleben, wenn Radzen einmal
+// nicht mehr darunter liegt.
+//
+// ⚠ Offener Wertekonflikt, hier bewusst NICHT gelöst: dieselben Rollen
+//   tragen in §2 andere Werte. Die Trennlinie ist hier #D7E2E2, als
+//   $stroke-weak dagegen 4A54541A (auf Weiss ≈ #EDEFEF); der Feldrahmen
+//   #C4D4D4 gegen $stroke-strong (≈ #7E8585). Beide Systeme sind in Betrieb:
+//   §2 speist 50 Komponenten-Tokens in qb/tokens/, diese Rampe speist
+//   --rz-base-* und die daraus erzeugten Utility-Familien.
+//
+//   Bemerkenswert: die Werte der Grundlage (Kapitel 6 — Trennlinie #d9e0e6,
+//   Feldrahmen #bcc7d0) liegen bei DIESER Rampe (Abweichung 4 bzw. 13), nicht
+//   bei §2 (20 bzw. 75). Das Zusammenführen ändert das Aussehen und gehört
+//   nach Phase 3; die Messung steht in qb/TOKENS.md.
+$qb-neutral-50:      #FFFFFF !default;
+$qb-neutral-100:     #F7F9F9 !default;
+$qb-neutral-200:     #EBF0F0 !default;
+$qb-neutral-300:     #D7E2E2 !default;   // Trennlinie
+$qb-neutral-400:     #C4D4D4 !default;   // Feldrahmen (--rz-border-normal)
+$qb-neutral-500:     #A6BFBF !default;
+$qb-neutral-600:     #88A9A9 !default;
+$qb-neutral-700:     #7EA2A2 !default;
+$qb-neutral-800:     #618D8D !default;
+$qb-neutral-900:     #4C7E7E !default;   // stärkster Kontrastton, --rz-on-base
+$qb-neutral:         $qb-neutral-300 !default;
+$qb-neutral-lighter: $qb-neutral-100 !default;
+$qb-neutral-light:   $qb-neutral-200 !default;
+$qb-neutral-dark:    $qb-neutral-700 !default;
+$qb-neutral-darker:  $qb-neutral-900 !default;
+
 // ── Yellow Solid ───────────────────────────────────────────────
 $yellow-solid-1000: #FFEB00 !default;           // HSB(55, 100, 100) – Sterne, Badges
 
@@ -197,6 +241,82 @@ $background-inverse:   $grey-solid-900 !default;          // invertierter Hinter
 
 
 // ═══════════════════════════════════════════════════════════
+//  §2b  QB-eigene Rollen
+// ═══════════════════════════════════════════════════════════
+// Zwei Rollen, die es in §2 nicht gibt und die das Radzen-Mapping
+// bewusst NICHT speisen. Sie tragen deshalb das Präfix $qb-, wie die
+// strukturellen Skalen in qb/_scales.scss.
+//
+// Warum nicht in die $text-/$fill-/$stroke-Familien einsortiert: dort
+// stehen die Severities. Ein $text-signal würde die Signalfarbe zur
+// sechsten Severity machen — genau die Verwechslung, die die Grundlage
+// in Kapitel 20 Punkt 12 als Fehler benennt.
+
+// ── Interaktion ────────────────────────────────────────
+// „Alles Anklickbare“: aktive Menüeinträge, Links, Fokus, Kachelrahmen.
+// Der Prototyp führt diese Rolle als eigene Farbe ein; das Design System
+// kannte sie nicht. Grundlage Kapitel 6, Entscheidung 1 empfiehlt, sie
+// auf den Info-Ton zu legen, damit Knopf (Marke) und Link (Interaktion)
+// unterscheidbar bleiben — dem folgen wir hier.
+//
+// ⚠ Noch nicht bestätigt (Grundlage Kapitel 20, offene Frage 3). Ändert
+//   sich die Entscheidung, ist es genau diese Zeile.
+$qb-interactive:            $teal-accent-1000 !default;   // #1974A8
+$qb-interactive-background: $teal-accent-50 !default;
+$qb-interactive-border:     $teal-accent-800 !default;
+
+// Gedrückter Zustand und Textlinks. Eigenes Primitiv, weil sich der Ton
+// nicht aus der teal-Rampe ableiten lässt: Wert aus dem Prototyp
+// (--accent-strong), der dort dunkler als der Grundton ist.
+$qb-interactive-strong: #116588 !default;
+
+// ── Asymmetrische Flächen und Zustände ─────────────────
+// Fünf Rollen, deren Light- und Dark-Wert NICHT aus demselben §2-Token
+// kommen. Sie stehen hier, weil die Bruecke zu --rz-* genau einen Namen
+// braucht, dessen Wert sich je Modus neu belegt.
+//
+// ⚠ Diese Asymmetrie ist gewachsen, nicht entworfen: im Light-Theme
+//   verwenden diese Bauteile noch Radzens rohes Weiss, weil sie dort nie
+//   auf ein QB-Token gehoben wurden — der Dark-Modus hat das nachgeholt.
+//   Sie hier als Rolle zu benennen macht das sichtbar und ändert nichts.
+//   Das Geraderücken (Inputs und Menüs auf $background-sunken bzw.
+//   -raised) ändert das Aussehen und gehört nach Phase 3.
+
+// Fläche für Eingabefelder, Overlays, Dropdown-Panels und Menüeinträge.
+$qb-surface-overlay: $background-base !default;
+
+// Fläche für Kopfleiste, Dialogtitel und Selectbar.
+$qb-surface-header: $background-base !default;
+
+// Link im Hover: hier der abgedunkelte 80-%-Markenton.
+$qb-link-hover: mix($rz-black, $brand-accent-800, 8%) !default;
+
+// Inhaltsverzeichnis-Link im Hover: 80 % Markenton.
+$qb-toc-link-hover: $brand-accent-800 !default;
+
+// Sidebar-Umschalter im Hover: dezenter Marken-Hauch. Bewusst das Primitiv
+// und kein rgba(..., 0.05) — die 50er-Stufe ist 0D/255 = 0.0509…, ein
+// runder Wert wäre eine stille Wertänderung.
+$qb-sidebar-toggle-hover: $brand-accent-50 !default;
+
+// ── Signal ─────────────────────────────────────────────
+// „Hier ist etwas zu tun.“ Strikt getrennt von der Warnfarbe, die einen
+// Missstand meldet — im Chip nicht mischen (Grundlage Kapitel 20,
+// Punkt 12).
+//
+// QB-Basiswert ist das Orange des QB-Designsystems ($qb-secondary dort).
+// Odysys überschreibt mit seinem Markengelb.
+$qb-signal:            #F79330 !default;
+$qb-signal-background: #FEF3E7 !default;
+
+// Text AUF der Signalfläche. Bewusst dunkel: weisser Text erreicht auf
+// dem Gelb-/Orangeton nur rund 2:1 und fällt damit unter jede Schwelle,
+// während der dunkle Ton auf über 9:1 kommt. Gilt in beiden Modi — die
+// Signalfläche bleibt hell, auch im Dark Mode.
+$qb-on-signal: $grey-solid-900 !default;
+
+
+// ═══════════════════════════════════════════════════════════
 //  §3  CHART SERIES (Datenvisualisierung)
 // ═══════════════════════════════════════════════════════════
 // Keine semantische Bedeutung – optimiert für visuelle Unterscheidbarkeit.
@@ -236,26 +356,33 @@ $rz-info:    #1974A8 !default;
 $rz-success: #067A58 !default;                    
 $rz-warning: #8F701A !default;                    
 $rz-danger:  #C73A3A !default;                    
-$rz-base:         #D7E2E2 !default;               
-$rz-base-50:      #FFFFFF !default;               
-$rz-base-100:     #F7F9F9 !default;               
-$rz-base-200:     #EBF0F0 !default;               
-$rz-base-300:     #D7E2E2 !default;               
-$rz-base-400:     #C4D4D4 !default;               
-$rz-base-500:     #A6BFBF !default;               
-$rz-base-600:     #88A9A9 !default;               
-$rz-base-700:     #7EA2A2 !default;               
-$rz-base-800:     #618D8D !default;               
-$rz-base-900:     #4C7E7E !default;               
-$rz-base-light:   #EBF0F0 !default;              
-$rz-base-lighter: #F7F9F9 !default;              
-$rz-base-dark:    #7EA2A2 !default;               
-$rz-base-darker:  #4C7E7E !default;              
-$rz-primary-lighter: $brand-accent-200 !default;   
-$rz-info-lighter:    $teal-accent-200 !default;    
-$rz-success-lighter: $green-accent-200 !default;   
-$rz-warning-lighter: $amber-accent-200 !default;   
-$rz-danger-lighter:  $red-accent-200 !default;     
+$rz-base:         $qb-neutral !default;               
+$rz-base-50:      $qb-neutral-50 !default;               
+$rz-base-100:     $qb-neutral-100 !default;               
+$rz-base-200:     $qb-neutral-200 !default;               
+$rz-base-300:     $qb-neutral-300 !default;               
+$rz-base-400:     $qb-neutral-400 !default;               
+$rz-base-500:     $qb-neutral-500 !default;               
+$rz-base-600:     $qb-neutral-600 !default;               
+$rz-base-700:     $qb-neutral-700 !default;               
+$rz-base-800:     $qb-neutral-800 !default;               
+$rz-base-900:     $qb-neutral-900 !default;               
+$rz-base-light:   $qb-neutral-light !default;              
+$rz-base-lighter: $qb-neutral-lighter !default;              
+$rz-base-dark:    $qb-neutral-dark !default;               
+$rz-base-darker:  $qb-neutral-darker !default;              
 $rz-yellow: #FFEB00 !default;                   
 $rz-background-sunken:  #FAFAFB !default;        
-$rz-background-overlay: #292B33 !default;       
+$rz-background-overlay: #292B33 !default;
+
+// ── Schattierungen des Sekundärtons ────────────────────
+// $rz-secondary ist bei QB der 80-%-Markenton und damit halbtransparent.
+// Dort weichen SCSS-mix() und CSS-color-mix() messbar voneinander ab (bis
+// 9.9/255 gemessen), weil color-mix() vormultipliziert interpoliert und
+// mix() nicht. Deshalb werden diese zwei Stufen weiter zur Compile-Zeit
+// gerechnet und nur als Rolle ausgegeben — die Bruecke bleibt, die
+// Rechnung bleibt exakt.
+//
+// Steht am Dateiende, weil $rz-secondary erst in §4 gesetzt wird.
+$qb-secondary-dark:   mix($rz-black, $rz-secondary, 8%) !default;
+$qb-secondary-darker: mix($rz-black, $rz-secondary, 25%) !default;

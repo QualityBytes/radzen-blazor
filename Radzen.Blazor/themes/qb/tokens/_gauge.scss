@@ -1,6 +1,6 @@
 // QualityBytes – Gauge
 // Überschreibt die !default-Werte aus components/blazor/_gauge.scss.
 
-$gauge-arc-scale-color: $stroke-weak !default;
-$gauge-pointer-color: $text-strong !default;
-$gauge-scale-color: $stroke-weak !default;
+$gauge-arc-scale-color: var(--qb-surface-border) !default;
+$gauge-pointer-color: var(--qb-text) !default;
+$gauge-scale-color: var(--qb-surface-border) !default;

@@ -1,23 +1,23 @@
 // QualityBytes – Input
 // Überschreibt die !default-Werte aus components/blazor/_input.scss.
 
-$input-background-color: $rz-white !default;
-$input-border: 1px solid $stroke-strong !default;
-$input-border-block-end: 1px solid $stroke-strong !default;
-$input-value-color: $text-strong !default;
+$input-background-color: var(--qb-surface-overlay) !default;
+$input-border: 1px solid var(--qb-border-strong) !default;
+$input-border-block-end: 1px solid var(--qb-border-strong) !default;
+$input-value-color: var(--qb-text) !default;
 
-$input-hover-background-color: $rz-white !default;
-$input-hover-border: 1px solid $stroke-strong !default;
+$input-hover-background-color: var(--qb-surface-overlay) !default;
+$input-hover-border: 1px solid var(--qb-border-strong) !default;
 
-$input-focus-background-color: $rz-white !default;
-$input-focus-border: 1px solid $stroke-focused !default;
+$input-focus-background-color: var(--qb-surface-overlay) !default;
+$input-focus-border: 1px solid var(--qb-primary-accent) !default;
 
-$input-disabled-border: 1px solid $stroke-strong !default;
-$input-disabled-background-color: $fill-disabled !default;
-$input-disabled-color: $text-strong !default;
-$input-disabled-border-block-end: 1px solid $stroke-strong !default;
+$input-disabled-border: 1px solid var(--qb-border-strong) !default;
+$input-disabled-background-color: var(--qb-surface-border) !default;
+$input-disabled-color: var(--qb-text) !default;
+$input-disabled-border-block-end: 1px solid var(--qb-border-strong) !default;
 
-$input-placeholder-color: $text-weak !default;
+$input-placeholder-color: var(--qb-text-muted) !default;
 $input-shadow: none !default;
 $input-focus-shadow: none !default;
 $input-transition: all 0.2s ease, width 0, height 0 !default;

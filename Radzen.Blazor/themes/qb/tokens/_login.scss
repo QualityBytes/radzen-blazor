@@ -1,4 +1,4 @@
 // QualityBytes – Login
 // Überschreibt die !default-Werte aus components/blazor/_login.scss.
 
-$login-register-background-color: $background-raised !default;
+$login-register-background-color: var(--qb-background) !default;

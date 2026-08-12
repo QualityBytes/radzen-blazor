@@ -38,30 +38,30 @@ $rz-theme-colors-map: map-merge(
     "white": $rz-white,
     "black": $rz-black,
 
-    "base": $rz-base,
-    "base-50": $rz-base-50,
-    "base-100": $rz-base-100,
-    "base-200": $rz-base-200,
-    "base-300": $rz-base-300,
-    "base-400": $rz-base-400,
-    "base-500": $rz-base-500,
-    "base-600": $rz-base-600,
-    "base-700": $rz-base-700,
-    "base-800": $rz-base-800,
-    "base-900": $rz-base-900,
+    "base": var(--qb-neutral),
+    "base-50": var(--qb-neutral-50),
+    "base-100": var(--qb-neutral-100),
+    "base-200": var(--qb-neutral-200),
+    "base-300": var(--qb-neutral-300),
+    "base-400": var(--qb-neutral-400),
+    "base-500": var(--qb-neutral-500),
+    "base-600": var(--qb-neutral-600),
+    "base-700": var(--qb-neutral-700),
+    "base-800": var(--qb-neutral-800),
+    "base-900": var(--qb-neutral-900),
 
     // TODO: Design-Entscheidung
     /*
     * Aktuell gibt es keine "base"- Farbe (siehe Buttons)
     */
-    "base-light": $rz-base-light,
-    "base-lighter": $rz-base-lighter,
-    "base-dark": $rz-base-dark,
-    "base-darker": $rz-base-darker,
+    "base-light": var(--qb-neutral-light),
+    "base-lighter": var(--qb-neutral-lighter),
+    "base-dark": var(--qb-neutral-dark),
+    "base-darker": var(--qb-neutral-darker),
 
-    "on-base": $rz-base-900,
-    "on-base-light": $rz-base-900,
-    "on-base-lighter": $rz-base-900,
+    "on-base": var(--qb-neutral-900),
+    "on-base-light": var(--qb-neutral-900),
+    "on-base-lighter": var(--qb-neutral-900),
     "on-base-dark": $rz-white,
     "on-base-darker": $rz-white,
 
@@ -71,15 +71,15 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * primary-dark, primary-darker
     */
-    "primary": $fill-brand-strong,
+    "primary": var(--qb-primary),
     "primary-light": $brand-fill-800,
-    "primary-lighter": $brand-accent-200,
+    "primary-lighter": var(--qb-primary-tint),
     "primary-dark": $rz-primary-dark,
     "primary-darker": $rz-primary-darker, 
 
-    "on-primary": $rz-white,
+    "on-primary": var(--qb-on-primary),
     "on-primary-light": $rz-white,
-    "on-primary-lighter": $text-brand,
+    "on-primary-lighter": var(--qb-primary-accent),
     "on-primary-dark": $rz-white,
     "on-primary-darker": $rz-white,
 
@@ -92,15 +92,15 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * - secondary, secondary-light, secondary-lighter, secondary-dark, secondary-darker
     */
-    "secondary":  $fill-brand-strong,
+    "secondary":  var(--qb-primary),
     "secondary-light": $brand-fill-800,
-    "secondary-lighter": $brand-accent-200,
+    "secondary-lighter": var(--qb-primary-tint),
     "secondary-dark": $rz-secondary-dark,
     "secondary-darker": $rz-secondary-darker, 
 
-    "on-secondary": $rz-white,
+    "on-secondary": var(--qb-on-primary),
     "on-secondary-light": $rz-white,
-    "on-secondary-lighter": $text-brand,
+    "on-secondary-lighter": var(--qb-primary-accent),
     "on-secondary-dark": $rz-white,
     "on-secondary-darker": $rz-white,
 
@@ -109,15 +109,15 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * info-dark, info-darker
     */
-    "info": $fill-information-strong,
+    "info": var(--qb-info),
     "info-light": $teal-fill-800,
-    "info-lighter": $teal-accent-200,
+    "info-lighter": var(--qb-info-tint),
     "info-dark": $rz-info-dark,
     "info-darker": $rz-info-darker, 
 
-    "on-info": $rz-white,
+    "on-info": var(--qb-on-info),
     "on-info-light": $rz-white,
-    "on-info-lighter": $text-information,
+    "on-info-lighter": var(--qb-info-accent),
     "on-info-dark": $rz-white,
     "on-info-darker": $rz-white,
 
@@ -126,15 +126,15 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * success-dark, success-darker
     */
-    "success": $fill-success-strong,
+    "success": var(--qb-success),
     "success-light": $green-fill-800,
-    "success-lighter": $green-accent-200,
+    "success-lighter": var(--qb-success-tint),
     "success-dark": $rz-success-dark, 
     "success-darker": $rz-success-darker,
 
-    "on-success": $rz-white,
+    "on-success": var(--qb-on-success),
     "on-success-light": $rz-white,
-    "on-success-lighter": $text-success,
+    "on-success-lighter": var(--qb-success-accent),
     "on-success-dark": $rz-white,
     "on-success-darker": $rz-white,
 
@@ -143,15 +143,15 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * warning-dark, warning-darker
     */
-    "warning": $fill-warning-strong,
+    "warning": var(--qb-warning),
     "warning-light": $amber-fill-800,
-    "warning-lighter": $amber-accent-200,
+    "warning-lighter": var(--qb-warning-tint),
     "warning-dark": $rz-warning-dark, 
     "warning-darker": $rz-warning-darker,  
 
-    "on-warning": $rz-white,
+    "on-warning": var(--qb-on-warning),
     "on-warning-light": $rz-white,
-    "on-warning-lighter": $text-warning,
+    "on-warning-lighter": var(--qb-warning-accent),
     "on-warning-dark": $rz-white,
     "on-warning-darker": $rz-white,
 
@@ -161,55 +161,62 @@ $rz-theme-colors-map: map-merge(
     * Folgende Farben müssen angepasst werden:
     * danger-dark, danger-darker
     */
-    "danger": $fill-error-strong,
+    "danger": var(--qb-error),
     "danger-light": $red-fill-800,
-    "danger-lighter": $red-accent-200,
+    "danger-lighter": var(--qb-error-tint),
     "danger-dark": $rz-danger-dark,  
     "danger-darker": $rz-danger-darker, 
     
-    "on-danger": $rz-white,
+    "on-danger": var(--qb-on-error),
     "on-danger-light": $rz-white,
-    "on-danger-lighter": $text-error,
+    "on-danger-lighter": var(--qb-error-accent),
     "on-danger-dark": $rz-white,
     "on-danger-darker": $rz-white,
 
     // Radzen's built-in component classes (.rz-button.rz-error, .rz-badge-error,
     // .rz-shade-lighter etc.) reference the "error" token family rather than
     // "danger". Alias 1:1 onto the existing danger values so those classes render.
-    "error": $fill-error-strong,
+    "error": var(--qb-error),
     "error-light": $red-fill-800,
-    "error-lighter": $red-accent-200,
+    "error-lighter": var(--qb-error-tint),
     "error-dark": $rz-danger-dark,
+    // Ergaenzt: Radzen liest --rz-error-darker und --rz-on-error-darker in
+    // color-Deklarationen (.rz-error.rz-shade-darker), die Alias-Familie hatte
+    // sie aber nicht. Ein undefinierter var()-Verweis macht die ganze
+    // Deklaration ungueltig — dieselbe Fehlerklasse wie ein toter Token, nur
+    // ueber eine fehlende Definition. Gefunden per Referenz-Abgleich.
+    "error-darker": $rz-danger-darker,
 
-    "on-error": $rz-white,
+    "on-error": var(--qb-on-error),
     "on-error-light": $rz-white,
-    "on-error-lighter": $text-error,
+    "on-error-lighter": var(--qb-error-accent),
     "on-error-dark": $rz-white,
+    "on-error-darker": $rz-white,
 
-    "series-1": $rz-series-1,
-    "series-2": $rz-series-2,
-    "series-3": $rz-series-3,
-    "series-4": $rz-series-4,
-    "series-5": $rz-series-5,
-    "series-6": $rz-series-6,
-    "series-7": $rz-series-7,
-    "series-8": $rz-series-8,
-    "series-9": $rz-series-9,
-    "series-10": $rz-series-10,
-    "series-11": $rz-series-11,
-    "series-12": $rz-series-12,
-    "series-13": $rz-series-13,
-    "series-14": $rz-series-14,
-    "series-15": $rz-series-15,
-    "series-16": $rz-series-16,
-    "series-17": $rz-series-17,
-    "series-18": $rz-series-18,
-    "series-19": $rz-series-19,
-    "series-20": $rz-series-20,
-    "series-21": $rz-series-21,
-    "series-22": $rz-series-22,
-    "series-23": $rz-series-23,
-    "series-24": $rz-series-24,
+    "series-1": var(--qb-series-1),
+    "series-2": var(--qb-series-2),
+    "series-3": var(--qb-series-3),
+    "series-4": var(--qb-series-4),
+    "series-5": var(--qb-series-5),
+    "series-6": var(--qb-series-6),
+    "series-7": var(--qb-series-7),
+    "series-8": var(--qb-series-8),
+    "series-9": var(--qb-series-9),
+    "series-10": var(--qb-series-10),
+    "series-11": var(--qb-series-11),
+    "series-12": var(--qb-series-12),
+    "series-13": var(--qb-series-13),
+    "series-14": var(--qb-series-14),
+    "series-15": var(--qb-series-15),
+    "series-16": var(--qb-series-16),
+    "series-17": var(--qb-series-17),
+    "series-18": var(--qb-series-18),
+    "series-19": var(--qb-series-19),
+    "series-20": var(--qb-series-20),
+    "series-21": var(--qb-series-21),
+    "series-22": var(--qb-series-22),
+    "series-23": var(--qb-series-23),
+    "series-24": var(--qb-series-24),
   ),
   $rz-theme-colors-map
 );

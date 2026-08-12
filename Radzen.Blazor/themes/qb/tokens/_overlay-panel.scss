@@ -1,6 +1,6 @@
 // QualityBytes – OverlayPanel
 // Überschreibt die !default-Werte aus components/blazor/_overlay-panel.scss.
 
-$overlay-background-color: $rz-white !default;
-$overlay-border: 1px solid $stroke-weak !default;
+$overlay-background-color: var(--qb-surface-overlay) !default;
+$overlay-border: 1px solid var(--qb-surface-border) !default;
 $overlay-shadow: var(--rz-shadow-4) !default;

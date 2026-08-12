@@ -2,7 +2,7 @@
 // Überschreibt die !default-Werte aus components/blazor/_sidebar.scss.
 
 $sidebar-z: 1 !default;
-$sidebar-border-inline-end: $stroke-brand-weak !default;
+$sidebar-border-inline-end: var(--qb-primary-tint) !default;
 $sidebar-width: 280px !default;
-$sidebar-background-color: $background-base !default;
-$sidebar-color: $text-brand !default;
+$sidebar-background-color: var(--qb-neutral-50) !default;
+$sidebar-color: var(--qb-primary-accent) !default;

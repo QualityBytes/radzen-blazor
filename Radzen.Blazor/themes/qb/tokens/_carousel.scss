@@ -1,7 +1,7 @@
 // QualityBytes – Carousel
 // Überschreibt die !default-Werte aus components/blazor/_carousel.scss.
 
-$rz-carousel-border-radius: 14px !default;
+$rz-carousel-border-radius: $qb-radius-card !default;   // Phase 3: war 14px
 $rz-carousel-pager-button-active-border: 0.125rem solid $rz-white !default;
-$rz-carousel-pager-button-background-color: $stroke-strong !default;
-$rz-carousel-pager-button-border: 0.125rem solid $stroke-strong !default;
+$rz-carousel-pager-button-background-color: var(--qb-border-strong) !default;
+$rz-carousel-pager-button-border: 0.125rem solid var(--qb-border-strong) !default;

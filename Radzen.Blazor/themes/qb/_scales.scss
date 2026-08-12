@@ -1,0 +1,155 @@
+// QualityBytes – Strukturelle Skalen
+// ==================================
+// Abstände, Radien, Ebenen, Bewegung, Schrift und Dichte.
+//
+// Diese Datei ist QB-eigen und kennt Radzen nicht. Sie ist bewusst der
+// Keim der künftigen QB-UI-Bibliothek: sie enthält kein $rz-, kein
+// odysys und keinen Verweis auf components/blazor/. Wer sie später
+// heraushebt, muss nichts umschreiben.
+//
+// Herkunft der Werte:
+//   – Abstände, Bewegung, Schrift-Rollen: QB-Designsystem
+//     (QualityBytes.Core.Blazor/wwwroot/themes/default/_variables.scss)
+//   – Radien, Ebenen, Dichte: SKAI4 UI-UX-Grundlage, Kapitel 5–7
+//
+// Namensregel: alles hier trägt das Präfix $qb-. Das grenzt die neue
+// Ebene sichtbar von der gewachsenen Semantikebene der Paletten
+// ($text-strong, $fill-brand-strong) ab, die das Radzen-Mapping speist.
+// Rollen-Zuordnung und offene Punkte: TOKENS.md.
+//
+// Alles mit !default, damit Paletten und Projekte überschreiben können.
+
+// ═══════════════════════════════════════════════════════════
+//  Abstände
+// ═══════════════════════════════════════════════════════════
+// Der 4-px-Raster des QB-Designsystems, in rem statt px: Kapitel 7 der
+// Grundlage verlangt rem für alle Größen, damit die Schriftvergrößerung
+// des Browsers das ganze Layout skaliert und nicht nur den Text.
+// Bei Wurzel 16 px sind die Werte identisch mit dem px-Satz im
+// DocumentServer.
+
+$qb-space-xxs: 0.25rem !default;   //  4 px
+$qb-space-xs:  0.5rem !default;    //  8 px
+$qb-space-sm:  0.75rem !default;   // 12 px
+$qb-space-md:  1rem !default;      // 16 px
+$qb-space-lg:  1.5rem !default;    // 24 px
+$qb-space-xl:  2rem !default;      // 32 px
+$qb-space-xxl: 3rem !default;      // 48 px
+
+// ═══════════════════════════════════════════════════════════
+//  Radien
+// ═══════════════════════════════════════════════════════════
+// Grundlage Kapitel 6: eckig, nicht Pillenform. Karte 3 px, Bedienelement
+// 2 px. Der Fork kennt heute nur einen Radius für alles
+// ($rz-border-radius: 8px) — die Trennung in zwei Rollen ist neu.
+//
+// ⚠ Widerspruch in der Grundlage: Kapitel 6 nennt Karte 3 / Knopf 2 /
+//   Feld 2, Kapitel 9.1 und 9.2 nennen dagegen r 6 für Symbolknöpfe und
+//   Navigationseinträge. Hier gilt Kapitel 6, weil es das Token-Kapitel
+//   ist. Zu klären, bevor Phase 3 die Werte anzieht.
+
+$qb-radius-card:    0.1875rem !default;   // 3 px – Karten, Panels, Dialoge
+$qb-radius-control: 0.125rem !default;    // 2 px – Knöpfe, Felder, Chips
+
+// ═══════════════════════════════════════════════════════════
+//  Flächen und Schatten
+// ═══════════════════════════════════════════════════════════
+// Grundlage Kapitel 6: durchgehend flach, Schatten nur bei Overlays.
+// Die Kartenkante trägt allein der Flächenkontrast — siehe den offenen
+// Punkt dazu in TOKENS.md.
+
+$qb-shadow-flat:    none !default;
+$qb-shadow-overlay: 0 18px 50px rgba(8, 20, 30, 0.35) !default;
+
+// ═══════════════════════════════════════════════════════════
+//  Bewegung
+// ═══════════════════════════════════════════════════════════
+// Der Prototyp bewegt in .12–.22 s ease; die Grundlage fasst das als
+// einen Basiswert zusammen.
+//
+// Radzens eigener $rz-transition (0.1s linear) steht in
+// components/blazor/_utilities.scss. Die Datei ist Fremdcode, der Wert aber
+// mit !default gesetzt — und qb/ wird VOR components/ importiert (siehe
+// den Entry Point). Eine Zuweisung in qb/_constants.scss gewinnt also,
+// ohne dass Upstream angefasst wird.
+//
+// Heute wird das bewusst NICHT gemacht: es ändert jede Animation im System
+// sichtbar und gehört damit zu Phase 3, nicht zur Token-Arbeit.
+
+$qb-transition-fast: 0.12s ease !default;
+$qb-transition-base: 0.2s ease !default;
+
+// ═══════════════════════════════════════════════════════════
+//  Ebenenordnung
+// ═══════════════════════════════════════════════════════════
+// Grundlage Kapitel 5, verbindlich: ein neues Overlay bekommt eine Zahl
+// aus dieser Reihe, keine willkürliche. Alles über 100 blockiert die
+// Anwendung und schließt mit Esc.
+//
+// Ersetzt die vier gröberen Stufen des QB-Designsystems
+// ($qb-z-dropdown/-sticky/-overlay/-modal).
+
+$qb-z-sidebar:     20 !default;
+$qb-z-mask-header: 30 !default;   // Maskenkopf
+$qb-z-save-bar:    35 !default;   // Speicherleiste
+$qb-z-topbar:      60 !default;   // Kopfleiste
+$qb-z-sheet:       75 !default;   // Bottom Sheet
+$qb-z-drawer:      81 !default;
+$qb-z-assistant:   90 !default;   // Skaila
+$qb-z-spotlight:  130 !default;
+$qb-z-modal:      135 !default;
+$qb-z-keyboard:   140 !default;   // Tastaturhilfe
+
+// ═══════════════════════════════════════════════════════════
+//  Schrift
+// ═══════════════════════════════════════════════════════════
+// Grundlage Kapitel 7: Source Sans 3 als einzige Familie, Variable Font,
+// Gewichte 200–900. Überschrift und Fließtext teilen sie sich — anders
+// als im QB-Designsystem, das Roboto Slab für Überschriften nutzt.
+// Die Rolle bleibt trotzdem als eigener Token bestehen, damit ein
+// Produkt sie wieder trennen kann.
+//
+// Der Fork liefert die Datei bereits als Variable Font aus, nur unter dem
+// Aliasnamen 'Source Sans Pro' (themes/_fonts.scss). Beide Namen stehen
+// hier, damit der Umbau des @font-face-Blocks unabhängig davon laufen
+// kann — genau der Migrationszustand, den Kapitel 7 beschreibt.
+
+$qb-font-body: 'Source Sans 3', 'Source Sans Pro', -apple-system,
+BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+sans-serif !default;
+$qb-font-heading: $qb-font-body !default;
+$qb-font-mono: 'Consolas', 'Courier New', monospace !default;
+
+// ═══════════════════════════════════════════════════════════
+//  Dichte
+// ═══════════════════════════════════════════════════════════
+// Grundlage Kapitel 7, Leitsatz 7: „Dichte gehört dem Benutzer.“ Drei
+// Stufen, global wirksam. Eine Maske setzt KEINE eigenen Höhen und
+// senkrechten Abstände — sie liest diese fünf Token.
+//
+// Standard ist Kompakt. Die beiden anderen Stufen hängen an einem
+// Attribut am Wurzelelement (data-density), parallel zu data-theme.
+//
+// Ultra bleibt dem Desktop vorbehalten: 1,75 rem Zeilenhöhe ist auf dem
+// Touchgerät zu klein.
+
+// ── Kompakt (Standard) ─────────────────────────────────
+$qb-density-field-height: 1.875rem !default;   // 30 px
+$qb-density-gap-y:        0.75rem !default;    // 12 px
+$qb-density-group-gap:    1.5rem !default;     // 24 px
+$qb-density-row-height:   2rem !default;       // 32 px
+$qb-density-font-size:    0.875rem !default;   // 14 px
+
+// ── Komfort ────────────────────────────────────────────
+$qb-density-comfort-field-height: 2.125rem !default;
+$qb-density-comfort-gap-y:        1rem !default;
+$qb-density-comfort-group-gap:    2rem !default;
+$qb-density-comfort-row-height:   2.375rem !default;
+$qb-density-comfort-font-size:    0.875rem !default;
+
+// ── Ultra ──────────────────────────────────────────────
+$qb-density-ultra-field-height: 1.625rem !default;
+$qb-density-ultra-gap-y:        0.5rem !default;
+$qb-density-ultra-group-gap:    0.875rem !default;
+$qb-density-ultra-row-height:   1.75rem !default;
+$qb-density-ultra-font-size:    0.8125rem !default;

@@ -81,7 +81,7 @@
   a,
   a:hover,
   a:focus {
-    color: $text-strong;
+    color: var(--qb-text);
   }
 }
 
@@ -96,7 +96,7 @@
 // $accordion-content-color existiert nicht.
 // TODO: Upstream-Kandidat – $accordion-content-color.
 .rz-accordion-content {
-  color: $text-strong;
+  color: var(--qb-text);
 }
 
 
@@ -207,15 +207,6 @@
 // ═══════════════════════════════════════════════════════════
 //  Menu
 // ═══════════════════════════════════════════════════════════
-
-// [B] Patch 13 – .rz-navigation-item-link, .rz-menu-toggle
-// Radzen definiert .rz-navigation-item-link (_navigation.scss:1) ohne
-// Transition und ohne Variable dafür.
-// TODO: Upstream-Kandidat – $menu-transition analog zu $tabs-transition.
-.rz-navigation-item-link,
-.rz-menu-toggle {
-  transition: all 0.2s ease;
-}
 
 
 // ═══════════════════════════════════════════════════════════

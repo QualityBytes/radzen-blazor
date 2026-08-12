@@ -1,7 +1,7 @@
 // QualityBytes – Upload
 // Überschreibt die !default-Werte aus components/blazor/_upload.scss.
 
-$upload-button-bar-background-color: $background-raised !default;
-$upload-cancel-background-color: $background-raised !default;
+$upload-button-bar-background-color: var(--qb-background) !default;
+$upload-cancel-background-color: var(--qb-background) !default;
 $upload-choose-active-background-color: $brand-fill-800 !default;
-$upload-files-remove-background-color: $stroke-weak !default;
+$upload-files-remove-background-color: var(--qb-surface-border) !default;

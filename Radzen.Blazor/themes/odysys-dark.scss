@@ -8,6 +8,7 @@ $theme-dark: true;
 
 @import 'fonts';
 @import 'components';
+@import 'qb/patches-late';
 
 // Sagt dem Browser, dass native/ungestylte Elemente (<hr>, Formular-Chrome,
 // Scrollbar-Fallback, Textauswahl) den dunklen UA-Stylesatz nutzen sollen
@@ -22,43 +23,3 @@ $theme-dark: true;
 // entfallen: _qb-shared-tokens.scss setzt jetzt $panel-menu-item-active-
 // indicator auf $text-brand, was hier zu $brand-dark-1000 auflöst. Radzen
 // liest den Token direkt (components/blazor/_panel-menu.scss:127).
-
-// Outlined/Text-Varianten der Severity-Buttons (z. B. "Duplizieren" =
-// rz-variant-outlined.rz-primary.rz-shade-default) ziehen Rahmen/Text
-// direkt aus var(--rz-primary)/--rz-secondary/--rz-info/--rz-warning —
-// denselben Variablen, die gefüllte Buttons als (dunkle) Fläche mit
-// weissem Text brauchen. Deshalb hier NICHT die Variable selbst ändern
-// (würde gefüllte Buttons kaputt machen), sondern gezielt Rahmen/Text
-// dieser beiden Varianten auf die bereits geprüften Dark-Mode-Text-Token
-// umbiegen (bestätigt: --rz-primary kompiliert zu #2b3556, auf dunklem
-// Hintergrund < 1.5:1 und praktisch unsichtbar).
-.rz-button.rz-variant-outlined.rz-primary.rz-shade-default,
-.rz-button.rz-variant-outlined.rz-secondary.rz-shade-default {
-  box-shadow: inset 0 0 0 var(--rz-border-width) #{$text-brand};
-  color: #{$text-brand};
-}
-.rz-button.rz-variant-outlined.rz-info.rz-shade-default {
-  box-shadow: inset 0 0 0 var(--rz-border-width) #{$text-information};
-  color: #{$text-information};
-}
-.rz-button.rz-variant-outlined.rz-warning.rz-shade-default {
-  box-shadow: inset 0 0 0 var(--rz-border-width) #{$text-warning};
-  color: #{$text-warning};
-}
-.rz-button.rz-variant-outlined.rz-error.rz-shade-default {
-  box-shadow: inset 0 0 0 var(--rz-border-width) #{$text-error};
-  color: #{$text-error};
-}
-.rz-button.rz-variant-text.rz-primary.rz-shade-default,
-.rz-button.rz-variant-text.rz-secondary.rz-shade-default {
-  color: #{$text-brand};
-}
-.rz-button.rz-variant-text.rz-info.rz-shade-default {
-  color: #{$text-information};
-}
-.rz-button.rz-variant-text.rz-warning.rz-shade-default {
-  color: #{$text-warning};
-}
-.rz-button.rz-variant-text.rz-error.rz-shade-default {
-  color: #{$text-error};
-}

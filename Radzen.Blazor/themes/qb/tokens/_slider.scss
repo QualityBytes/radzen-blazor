@@ -1,10 +1,10 @@
 // QualityBytes – Slider
 // Überschreibt die !default-Werte aus components/blazor/_slider.scss.
 
-$slider-border: 1px solid $stroke-weak !default;
-$slider-disabled-border: 1px solid $stroke-weak !default;
-$slider-disabled-handle-background-color: $stroke-strong !default;
-$slider-disabled-range-background-color: $stroke-weak !default;
-$slider-disabled-range-border: 1px solid $stroke-weak !default;
+$slider-border: 1px solid var(--qb-surface-border) !default;
+$slider-disabled-border: 1px solid var(--qb-surface-border) !default;
+$slider-disabled-handle-background-color: var(--qb-border-strong) !default;
+$slider-disabled-range-background-color: var(--qb-surface-border) !default;
+$slider-disabled-range-border: 1px solid var(--qb-surface-border) !default;
 $slider-handle-hover-shadow: none !default;
-$slider-range-border: 1px solid $brand-accent-800 !default;
+$slider-range-border: 1px solid var(--qb-primary-border) !default;
