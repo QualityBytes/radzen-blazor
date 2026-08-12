@@ -137,3 +137,50 @@
   font-weight: 200 900;
   font-display: swap;
 }
+
+
+// ═══════════════════════════════════════════════════════════
+//  Dichte: Feld- und Zeilenhoehen
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 18 – Hoehen aus den Dichte-Token
+// Grundlage Leitsatz 7 ("Dichte gehoert dem Benutzer") und Kapitel 7: jede
+// Hoehe und jeder senkrechte Abstand in Formularen und Tabellen kommt aus den
+// drei Stufen. Eine Maske setzt keine eigenen Hoehen.
+//
+// Warum als Patch und nicht als Token: Radzen hat **keinen** Hoehen-Token
+// fuer Eingabefelder. Die Hoehe entsteht aus Padding und Line-Height, und
+// $form-field-filled-height existiert nur fuer die fuenf Groessenklassen der
+// Form-Field-Variante. Es gibt also nichts zu ueberschreiben.
+//
+// box-sizing ist noetig, weil die Felder einen 1px-Rahmen tragen — ohne das
+// waere die Aussenhoehe 2px groesser als die Stufe vorgibt.
+//
+// TODO: Upstream-Kandidat – $input-height / $grid-row-height.
+.rz-textbox,
+.rz-textarea:not([rows]),
+.rz-numeric .rz-inputtext,
+.rz-dropdown,
+.rz-datepicker .rz-inputtext,
+.rz-lookup .rz-inputtext,
+.rz-timespanpicker .rz-inputtext,
+.rz-mask,
+.rz-autocomplete .rz-inputtext {
+  height: var(--qb-density-field-height);
+  box-sizing: border-box;
+}
+
+// Tabellenzeilen. Der Prototyp setzt die Hoehe auf die Zelle, nicht auf die
+// Zeile: eine <tr> ignoriert height, wenn die Zellen groesser sind.
+.rz-data-grid .rz-data-row > td,
+.rz-datatable-data > tr > td,
+.rz-grid-table > tbody > tr > td {
+  height: var(--qb-density-row-height);
+  padding-block: 0;
+}
+
+// Senkrechter Rasterabstand im Formular.
+.rz-form-field,
+.rz-row > .rz-col > .rz-form-field {
+  margin-block-end: var(--qb-density-gap-y);
+}
