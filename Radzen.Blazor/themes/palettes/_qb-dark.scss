@@ -308,6 +308,12 @@ $qb-toc-link-hover:  $text-brand !default;
 // Sidebar-Hintergrund wäre ein 5-%-Tint praktisch unsichtbar.
 $qb-sidebar-toggle-hover: $grey-dark-300 !default;
 
+// ── Ampel ──────────────────────────────────────────────
+// QB-Basiswerte; Odysys ueberschreibt mit den Werten des Prototyps.
+$qb-ampel-green: #4FC584 !default;
+$qb-ampel-amber: #E5C04F !default;
+$qb-ampel-red:   #E57368 !default;
+
 // ── Signal ─────────────────────────────────────────────
 // Die Signalfläche bleibt auch im Dark Mode hell — sie soll auffallen.
 // Deshalb ändert sich nur die dezente Tint-Fläche, nicht der Grundton.

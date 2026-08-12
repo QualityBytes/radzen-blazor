@@ -174,6 +174,39 @@
     ), $i)};
   }
 
+  /* ── Ampel ────────────────────────────────────────────
+     Bewertet Wirtschaftlichkeit, NICHT identisch mit dem Signal (das meldet
+     Handlungsbedarf). Farben aus dem Prototyp, beide Modi.
+
+     ⚠ Die SCHWELLEN fehlen: belegt ist nur gruen bei Erloes >= DB5
+       (Grundlage Kapitel 20, offene Frage 1). Die Token stehen, die Regel
+       ist fachlich zu klaeren, bevor die Ampel in einer Maske erscheint. */
+  --qb-ampel-green: #{$qb-ampel-green};
+  --qb-ampel-amber: #{$qb-ampel-amber};
+  --qb-ampel-red: #{$qb-ampel-red};
+
+  /* ── Statuschips ──────────────────────────────────────
+     Der Prototyp faerbt Statuschips generisch aus drei Rollen: Akzent,
+     Bernstein und Navy (Grundlage Kapitel 6). Kapitel 18 nennt die Zuordnung
+     fuer die Auftragskette ausdruecklich: 61 Rechnungsfreigabe = Bernstein,
+     81 Rechnungsdruck = Akzent, 90 Faktura = Navy.
+
+     ⚠ Fuer die zwoelf POSITIONS-Status aus statuscolors.css steht keine
+       Zuordnung in den Referenzen — dort teilen sieben Klassen denselben Wert
+       (#881de3). Welche Zustaende unterscheidbar sein sollen, ist fachlich
+       offen; deshalb hier nur die drei Rollen und keine erfundene Abbildung. */
+  --qb-chip-accent: #{$qb-interactive};
+  --qb-chip-amber: #{$text-warning};
+  --qb-chip-navy: #{$text-brand};
+
+  /* ── Breakpoints ──────────────────────────────────────
+     Als Token nur zur Dokumentation — @media kann keine CSS-Variablen lesen.
+     Verbindlich sind die Werte in qb/_scales.scss. */
+  --qb-breakpoint-form: #{$qb-breakpoint-form};
+  --qb-breakpoint-wide: #{$qb-breakpoint-wide};
+  --qb-breakpoint-compact: #{$qb-breakpoint-compact};
+  --qb-breakpoint-mobile: #{$qb-breakpoint-mobile};
+
   /* ── Abstände ─────────────────────────────────────────── */
   --qb-space-xxs: #{$qb-space-xxs};
   --qb-space-xs: #{$qb-space-xs};

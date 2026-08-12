@@ -153,3 +153,15 @@ $qb-density-ultra-gap-y:        0.5rem !default;
 $qb-density-ultra-group-gap:    0.875rem !default;
 $qb-density-ultra-row-height:   1.75rem !default;
 $qb-density-ultra-font-size:    0.8125rem !default;
+
+// ═══════════════════════════════════════════════════════════
+//  Breakpoints
+// ═══════════════════════════════════════════════════════════
+// Der Satz der Grundlage, nicht der des QB-Designsystems (600/960/1280/1600).
+// Kapitel 19 prueft ausdruecklich bei 1150, 1100, 760 und 480 px, und die
+// Muster nennen dieselben Schwellen: Formularraster bricht bei 1150 auf zwei
+// Spalten (9.8), die Seitenleiste wird unter 760 zur Ueberlagerung (9.2).
+$qb-breakpoint-form:    1150px !default;   // Raster 4 -> 2 Spalten
+$qb-breakpoint-wide:    1100px !default;
+$qb-breakpoint-compact:  760px !default;   // Seitenleiste als Ueberlagerung
+$qb-breakpoint-mobile:   480px !default;

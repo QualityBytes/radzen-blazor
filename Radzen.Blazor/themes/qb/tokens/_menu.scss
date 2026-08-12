@@ -1,7 +1,12 @@
 // QualityBytes – Menu
 // Überschreibt die !default-Werte aus components/blazor/_menu.scss.
 
-$menu-background-color: $background-brand !default;
+// PHASE 3 — das aufklappende Panel sitzt auf der Flaeche, nicht auf dem
+// Markenton. Vorher $background-brand: gemessen #2B3455 in BEIDEN Modi, also
+// ein Navy-Panel auf hellem wie dunklem Grund. Rest aus der Zeit, als Navy
+// ueberall Flaeche war. Die Top-Level-Leiste unten bleibt auf der Marke —
+// das ist die Kopfleiste und im Prototyp ebenfalls markenfarben.
+$menu-background-color: var(--qb-surface) !default;
 $menu-border: var(--qb-primary-border) !default;
 $menu-border-radius: var(--rz-border-radius) !default;
 $menu-item-padding-block: 0.625rem !default;

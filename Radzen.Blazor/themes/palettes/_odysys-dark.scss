@@ -43,6 +43,42 @@ $amber-fill-800:  #87691DCC;
 $amber-fill-200:  #87691D33;
 
 
+// ── Neutral Scale (aus dem Prototyp) ───────────────────
+// Ersetzt die frueher teal-getoente QB-Rampe. Grund: Radzen speist aus
+// --rz-base-* praktisch jede Oberflaeche — Karte, Grid, Dropdowns, Menues,
+// Hover. Solange die Rampe einer anderen Graufamilie folgte als die
+// Flaechenrollen, standen zwei Grautoene im selben Bild und die App sah
+// nicht nach dem Konzept aus (gemessen: Karte #293133 statt #101922).
+//
+// Anker sind die Token des Prototyps, der Index bleibt "Abstand von der
+// Flaeche zum Vordergrund":
+//   50 --surface | 100 --surface-2 | 200 --surface-3 | 300 --border
+//   400 --border-strong | 600 --text-3 | 700 --text-2 | 900 --text
+// 500 und 800 sind in derselben Familie interpoliert.
+//
+// Nebeneffekt: die zwei dokumentierten Anomalien sind weg. Stufe 600 hat
+// jetzt je Modus einen eigenen Wert, und dark/darker zeigen in beiden Modi
+// auf 700/900 statt gegenlaeufig.
+//
+// MUSS vor dem Import stehen: §4 der Basis liest die Rampe, um daraus
+// $rz-base-* zu setzen. Danach gesetzt kaeme sie dort nicht mehr an.
+
+$qb-neutral-50:   #101922;   // Flaeche
+$qb-neutral-100:  #15202B;  // gehoben
+$qb-neutral-200:  #1C2A37;  // Hover
+$qb-neutral-300:  #28343F;  // Trennlinie
+$qb-neutral-400:  #3A4A57;  // Feldrahmen
+$qb-neutral-500:  #536370;
+$qb-neutral-600:  #6B7D89;  // Text gedaempft
+$qb-neutral-700:  #9CABB6;  // Text sekundaer
+$qb-neutral-800:  #BFCAD2;
+$qb-neutral-900:  #E2E9EE;  // Text stark
+$qb-neutral:         $qb-neutral-300;
+$qb-neutral-lighter: $qb-neutral-100;
+$qb-neutral-light:   $qb-neutral-200;
+$qb-neutral-dark:    $qb-neutral-700;
+$qb-neutral-darker:  $qb-neutral-900;
+
 @import 'qb-dark';
 
 
@@ -50,30 +86,6 @@ $amber-fill-200:  #87691D33;
 //  Deltas NACH der Basis — Token
 // ═══════════════════════════════════════════════════════════
 
-// ── Linien: Trennlinie und Feldrahmen ──────────────────
-// Gegenstück zu _odysys.scss — aber NICHT die Hex-Werte des Prototyps.
-//
-// Der Prototyp nennt im Dark --border: #28343f und --border-strong: #3a4a57.
-// Direkt übernommen waren die Linien praktisch unsichtbar, und die Messung
-// zeigt warum: der Prototyp legt sie auf eine Fläche von #101922, unsere
-// Dark-Elevationen sind heller.
-//
-//   Paarung                              Trennlinie   Feldrahmen
-//   Prototyp  #28343f/#3a4a57 auf #101922   1.40:1       1.94:1
-//   unsere    dieselben Werte auf #293133   1.05:1       1.45:1   ← unsichtbar
-//   unsere    dieselben Werte auf #1D2426   1.24:1       1.72:1
-//
-// #293133 ist die Fläche, auf der Grid, Dropdowns und Menüs sitzen — dort
-// fällt es am stärksten auf. Übernommen wird deshalb die KONTRAST-ABSICHT
-// des Prototyps, nicht sein Zahlenwert: die Töne unten erreichen auf #293133
-// genau 1.40:1 bzw. 1.94:1, bleiben in derselben Blaugrau-Familie und liegen
-// auf den dunkleren Flächen entsprechend darüber.
-//
-// Wer die Prototyp-Werte wortwörtlich will, muss zuerst die Elevationen
-// angleichen (unsere Karte ist dunkler als die Seite — siehe den Hinweis zur
-// verdrehten Benennung in qb/_qb-vars.scss). Das ist ein eigener Posten.
-$stroke-weak:   #3B4753;
-$stroke-strong: #4D5C6C;
 
 // ── Signal ─────────────────────────────────────────────
 // Odysys-Gelb, im Dark leicht aufgehellt und entsättigt, damit es neben
@@ -81,3 +93,80 @@ $stroke-strong: #4D5C6C;
 // Kontrast gegen $qb-on-signal (#12171A): 11.0:1.
 $qb-signal:            #FFC24B;
 $qb-signal-background: #3A2E12;
+
+
+// ═══════════════════════════════════════════════════════════
+//  Farbsatz des Prototyps — Dark
+// ═══════════════════════════════════════════════════════════
+// Gegenstück zu _odysys.scss, Werte aus :root[data-theme="dark"] des
+// Prototyps. Begründung und die Elevations-Messung stehen dort.
+//
+// Beachten: --navy-text ist im Dark DUNKEL (#04202b), nicht weiss. Der
+// Primaerknopf ist dort ein helles Blau (#1f83ad) und traegt dunklen Text.
+// Damit beantwortet der Prototyp die on-primary-Frage fuer Odysys selbst.
+
+
+
+
+// ── Marke ──────────────────────────────────────────────
+$fill-brand-strong:   #1F83AD;    // --navy-btn
+$text-brand:          #9FB4D8;    // --navy
+$stroke-brand-strong: #9FB4D8;
+$fill-brand-weak:     rgba(#9FB4D8, 0.05);
+
+// ── Interaktion ────────────────────────────────────────
+$qb-interactive:            #45A9D6;
+$qb-interactive-strong:     #6FC0E8;
+$qb-interactive-background: #14303F;
+$qb-interactive-border:     #45A9D6;
+
+// ── Severity ───────────────────────────────────────────
+$fill-warning-strong: #E0B45C;
+$text-warning:        #E0B45C;
+$fill-warning-weak:   #3A2F14;
+$fill-error-strong:   #E57368;
+$text-error:          #E57368;
+$fill-error-weak:     #3C1D1A;
+
+// ── Ampel ──────────────────────────────────────────────
+$qb-ampel-green: #4FC584;
+$qb-ampel-amber: #E5C04F;
+$qb-ampel-red:   #E57368;
+
+// ── Flaechen, Linien, Text: alle aus der Rampe ─────────
+// Bewusst Referenzen statt eigener Hex-Werte: sonst entstehen wieder zwei
+// Grautoene, die auseinanderlaufen koennen. Die Rampe ist die Quelle.
+$background-base:      $qb-neutral-50;    // Karte
+$background-overlay:   $qb-neutral-100;   // gehoben
+$background-sunken:    $qb-neutral-200;   // Hover, Inputs
+$fill-hover:           $qb-neutral-200;
+$stroke-weak:          $qb-neutral-300;   // Trennlinie
+$stroke-strong:        $qb-neutral-400;   // Feldrahmen
+$text-disabled:        $qb-neutral-600;
+$text-weak:            $qb-neutral-700;
+$text-strong:          $qb-neutral-900;
+
+// Seite: eigener Ton unter der Karte (--bg im Prototyp).
+$background-raised:    #0A1118;
+
+// ── Abgeleitete Flaechenrollen nachziehen ──────────────
+// $qb-surface-overlay und -header werden in der Basis AUS $background-overlay
+// bzw. -raised berechnet, und zwar beim Import. Die Rampe oben aendert diese
+// Ausgangswerte danach — bei den abgeleiteten Rollen kommt das nicht mehr an
+// (SCSS wertet sofort aus). Deshalb hier ausdruecklich nachgezogen.
+//
+// Gefunden ueber die Kette .rz-card -> --rz-card-background-color ->
+// --rz-base-background-color -> --qb-surface-overlay: die Karte blieb im Dark
+// auf #293133, obwohl Rampe und --qb-surface bereits #101922 zeigten.
+//
+// Beide zeigen auf die Flaeche: der Prototyp setzt Karte, Kopfleiste,
+// Dialogtitel und Dropdown-Panels auf --surface.
+$qb-surface-overlay: $qb-neutral-50;
+$qb-surface-header:  $qb-neutral-50;
+
+// ── Invertierte Flaeche ────────────────────────────────
+// Traegt den Tooltip. Zeigte auf die alten QB-Grautoene (#12171A bzw.
+// #F5F6FA) — beide kommen im Prototyp nicht mehr vor, und im Light war der
+// Tooltip dadurch hell auf hell. Stufe 900 ist per Definition der staerkste
+// Kontrastton der jeweiligen Modus-Rampe, also genau die invertierte Flaeche.
+$background-inverse: $qb-neutral-900;

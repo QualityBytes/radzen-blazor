@@ -299,6 +299,12 @@ $qb-toc-link-hover: $brand-accent-800 !default;
 // runder Wert wäre eine stille Wertänderung.
 $qb-sidebar-toggle-hover: $brand-accent-50 !default;
 
+// ── Ampel ──────────────────────────────────────────────
+// QB-Basiswerte; Odysys ueberschreibt mit den Werten des Prototyps.
+$qb-ampel-green: #27AE60 !default;
+$qb-ampel-amber: #F39C12 !default;
+$qb-ampel-red:   #E74C3C !default;
+
 // ── Signal ─────────────────────────────────────────────
 // „Hier ist etwas zu tun.“ Strikt getrennt von der Warnfarbe, die einen
 // Missstand meldet — im Chip nicht mischen (Grundlage Kapitel 20,
