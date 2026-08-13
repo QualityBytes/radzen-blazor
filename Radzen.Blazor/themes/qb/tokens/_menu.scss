@@ -8,7 +8,9 @@
 // das ist die Kopfleiste und im Prototyp ebenfalls markenfarben.
 $menu-background-color: var(--qb-surface) !default;
 $menu-border: var(--qb-primary-border) !default;
-$menu-border-radius: var(--rz-border-radius) !default;
+// Das aufklappende Panel ist ein Behaelter, also Kartenrolle (3 px). Die
+// Eintraege darin bleiben Bedienelemente und erben den Basisradius.
+$menu-border-radius: $qb-radius-card !default;
 $menu-item-padding-block: 0.625rem !default;
 $menu-item-padding-inline: 1rem !default;
 $menu-item-color: var(--qb-text) !default;

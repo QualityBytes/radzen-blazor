@@ -2,7 +2,8 @@
 // Überschreibt die !default-Werte aus components/blazor/_datepicker.scss.
 
 $datepicker-calendar-border: 1px solid var(--qb-surface-border) !default;
-$datepicker-calendar-border-radius: var(--rz-border-radius) !default;
+// Der Kalender ist ein Behaelter im Overlay, also Kartenrolle (3 px).
+$datepicker-calendar-border-radius: $qb-radius-card !default;
 $datepicker-calendar-selected-background-color: $fill-brand-strong !default;
 $datepicker-header-background-color: var(--qb-background) !default;
 $datepicker-header-color: var(--qb-text) !default;

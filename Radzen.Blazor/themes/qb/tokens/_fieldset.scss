@@ -2,5 +2,10 @@
 // Überschreibt die !default-Werte aus components/blazor/_fieldset.scss.
 
 $fieldset-border: 1px solid var(--qb-surface-border) !default;
-$fieldset-border-radius: var(--rz-border-radius) !default;
+
+// Ein Fieldset ist ein Behaelter, also die Kartenrolle (3 px), nicht die
+// Bedienelementrolle (2 px). Stand vorher auf var(--rz-border-radius) und
+// damit auf 2 px — gemessen auf /PersonalDetail/1, wo das Fieldset der
+// sichtbare Kasten der Maske ist. Der Prototyp gibt .card 3 px.
+$fieldset-border-radius: $qb-radius-card !default;
 $fieldset-toggle-background-color: transparent !default;

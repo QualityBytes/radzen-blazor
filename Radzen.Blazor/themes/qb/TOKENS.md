@@ -318,7 +318,38 @@ Vorrat. Bis dahin bleibt `statuscolors.css` unverändert in Betrieb.
 | `--qb-font-body` | Der Fork liefert bereits `SourceSans3VF` (Variable Font), nur unter dem Alias `'Source Sans Pro'` — genau der Migrationszustand, den Kapitel 7 beschreibt. Nur der Aliasname ist zu ergänzen. |
 | `--qb-breakpoint-*` | Im DocumentServer vorhanden (600/960/1280/1600), die Grundlage prüft bei 1150/1100/760/480. Zwei unabhängige Rasterentscheidungen — vor der Übernahme abgleichen. |
 | Ampelfarben | **Entschieden am 2026-08-13: nur Grün.** `--qb-ampel-green` wird angelegt (Erlös ≥ DB5, Grundlage Kapitel 20 Punkt 1), `-amber` und `-red` erst, wenn die Schwellen fachlich hinterlegt sind. Eine Ampel mit einer Farbe ist ehrlicher als drei Farben mit geratenen Grenzen. |
-| Lucide-Symbole | Kein Token-Thema. Radzen rendert seine eigenen Symbole als Icon-Font aus `components/blazor/` — für Radzen-Interna nicht ohne Upstream-Eingriff ersetzbar. |
+| Lucide-Symbole | Kein Token-Thema, aber ein **Ziel** — siehe unten. Radzen rendert seine eigenen Symbole als Icon-Font aus `components/blazor/`; für Radzen-Interna nicht ohne Upstream-Eingriff ersetzbar. |
+
+---
+
+## Ziel: Material Icons durch Lucide ersetzen
+
+Festgehalten am 2026-08-13, weil es vorher nur als „geht nicht" in der
+Tabelle oben stand und der eigentliche Grund fehlte.
+
+**Warum.** Lucide lässt sich um **eigene Symbole erweitern** — das ist der
+Ausschlag, nicht der Stil. Bei Material Icons hängt jedes fehlende Symbol
+an Google. Der Prototyp nutzt durchgehend Lucide, und Kapitel 9 der
+Grundlage beschreibt Symbole mit `stroke-width: 1.6` und
+`1,375 × 0,875rem` — also Strichsymbole, keine gefüllten.
+
+**Was daran schwierig ist.** Zwei Sorten Symbole sind zu unterscheiden:
+
+| | Herkunft | Ersetzbar |
+|---|---|---|
+| Symbole in **unserem** Markup (`Icon="add"`, `RadzenIcon`) | wir setzen den Namen | ja, ohne Upstream-Eingriff |
+| Symbole in **Radzens Interna** — Dropdown-Pfeil, Sortierpfeil, Kalender, Baum-Aufklapper, Pager | Icon-Font aus `components/blazor/`, im SCSS über `content:` gesetzt | nur über die Token-/Patch-Ebene, und nicht für alle |
+
+Die erste Gruppe ist der Nutzen, die zweite der Aufwand. Solange beide
+gemischt sind, stehen zwei Symbolsprachen nebeneinander — genau der
+Zustand, den die beiden Felddarstellungen bis heute auch hatten.
+
+**Noch nicht entschieden:** ob Lucide als Icon-Font, als SVG-Sprite oder
+als Blazor-Komponente je Symbol kommt. Das entscheidet, wie weit die
+zweite Gruppe erreichbar ist, und gehört vor den ersten Handgriff.
+
+Kein Token-Thema: es gibt keinen `--qb-icon-*`-Wert zu setzen. Was Tokens
+brauchen, sind Größe und Strichstärke, sobald die Quelle feststeht.
 
 ---
 

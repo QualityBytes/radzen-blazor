@@ -546,9 +546,38 @@ weil die Behebung das Aussehen ändert.
 
 ### Phase 3 — Signaturwerte
 
-- [ ] Radien 8 px → Karte 3 / Control 2. **Vorher klären:** Kapitel 6 der
-      Grundlage nennt 3/2/2, Kapitel 9.1 und 9.2 dagegen r 6 für
-      Symbolknöpfe und Navigationseinträge.
+- [x] **Radien angezogen: Karte 3 / Bedienelement 2.** `$rz-border-radius`
+      liest `$qb-radius-control`, Karte / Dialog / Panel / Grid / Accordion /
+      Carousel lesen `$qb-radius-card`. Gemessen im Browser: Knopf, Feld,
+      Dropdown je 2 px.
+
+      **Der dokumentierte Widerspruch ist aufgelöst, mit Beleg.** Hier stand
+      „Kapitel 6 nennt 3/2/2, Kapitel 9.1 und 9.2 dagegen r 6". Der Prototyp
+      v3 gibt `.iconbtn` und `.sb-item` — also genau Symbolknopf und
+      Navigationseintrag — **2 px**. Die „r 6" ist ein Überrest aus v2; die
+      Vergleichstabelle in Kapitel 6 sagt selbst „v2 war 9 / 6 / 5".
+      Kapitel 6 gewinnt.
+
+      Werteverteilung im Prototyp, nachgezählt: 51 × 2 px, 21 × 3 px,
+      13 × 50 %, 3 × 4 px, dazu `5px 5px 0 0` für das Bottom Sheet.
+
+- [x] **Drei Behälter lasen den falschen Radius.** `$fieldset-border-radius`,
+      `$menu-border-radius` und `$datepicker-calendar-border-radius` standen
+      auf `var(--rz-border-radius)`, also 2 px, obwohl sie Behälter sind.
+      Aufgefallen an `/PersonalDetail/1`: das `RadzenFieldset` ist dort der
+      sichtbare Kasten der Maske und rendete 2 statt 3 px. Jetzt
+      `$qb-radius-card`.
+
+- [ ] **Zwei Radien fehlen noch, weil ihre Bauteile fehlen.** Der Prototyp
+      nutzt **4 px** für blockierende Overlays (Spotlight-Panel,
+      Tastaturhilfe) und **`5px 5px 0 0`** für das Bottom Sheet. Beide
+      gehören zu Kapitel 9.13–9.20, das noch zu lesen ist — deshalb hier
+      noch kein Token. `--rz-border-radius-1` liegt zufällig schon bei 4 px.
+
+- [ ] **Der Radzen-Scheduler liest an zehn Stellen `var(--rz-border-radius)`**
+      (`qb/tokens/_scheduler.scss`). Nicht angefasst: das ist Radzens
+      Scheduler, nicht die Bryntum-Plantafel, aber ohne Maske zum Nachmessen
+      wäre die Rollenzuordnung geraten.
 - [ ] Flächen flach, Schatten nur bei Overlays.
 - [x] **Dichte-Token an Radzens Höhen gehängt — und im Browser gemessen.**
 
