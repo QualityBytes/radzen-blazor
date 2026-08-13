@@ -550,7 +550,50 @@ weil die Behebung das Aussehen ändert.
       Grundlage nennt 3/2/2, Kapitel 9.1 und 9.2 dagegen r 6 für
       Symbolknöpfe und Navigationseinträge.
 - [ ] Flächen flach, Schatten nur bei Overlays.
-- [ ] Dichte-Token an Radzens Höhen hängen.
+- [x] **Dichte-Token an Radzens Höhen gehängt — und im Browser gemessen.**
+
+      | | Soll (Kompakt) | gemessen | |
+      |---|---|---|---|
+      | `.rz-textbox` | 30 px | 30 | ✓ |
+      | `.rz-dropdown` | 30 px | 30 | ✓ |
+      | `.rz-numeric` | 30 px | **36 → 30** | behoben |
+      | Grid-Zeile / Zelle | 32 px | 32 | ✓ |
+      | Grid-Filterfeld | — | 30 | folgt mit |
+
+      **Der Befund, der das ausgelöst hat.** Belegt war die Höhe nur für
+      Textfelder. Nachgemessen war `.rz-numeric` 36 px: Patch 18 hatte
+      `.rz-numeric .rz-inputtext` (Spezifität 0,2,0), die Upstream-Regel
+      `.rz-numeric input[type="text"] { height: 100% }` aber (0,2,1). Der
+      Patch verlor also **durch Spezifität**, nicht durch Reihenfolge —
+      `_patches-late.scss` hilft dagegen nicht. Genau die Fehlerklasse
+      „Token gesetzt heißt nicht Token wirkt", nur mit einem dritten
+      Mechanismus.
+
+      **Radzen hat einen Höhen-Token.** Die Annahme im Kopf von Patch 18
+      und in den Notizen war falsch: `_css-variables.scss` schreibt
+      `--rz-input-height: var(--rz-input-size-md)`, und Upstream legt die
+      Höhe damit auf die *ganze* Feldfamilie — Textbox, Dropdown, Numeric,
+      Multiselect, Datepicker, Timespanpicker, Colorpicker, Lookup,
+      Autocomplete. `$input-size-md: var(--qb-density-field-height)` in
+      `qb/tokens/_input.scss` deckt alle ab; der Feldhöhen-Teil von
+      Patch 18 ist entfallen.
+
+      Zwei Werte mussten mitwandern, sonst rechnet Upstream die
+      Zeilenhöhe zu eng (30 − 2·7 − 2 = 14 px = Schriftgröße):
+      `$input-padding-block` und `$numeric-input-padding-block` auf
+      `0.25rem`. Ergebnis 4 + 20 + 4 = 28 px Innenbox, kein Überlauf
+      (`scrollHeight == clientHeight` an allen Feldern geprüft).
+
+- [ ] **Zwei bewusste Abweichungen vom Prototyp, 1 px je.** Der Prototyp
+      führt `--rowh: 33px` und `--gapy: 13px`, der Fork 32 px (`2rem`) und
+      12 px (`0.75rem`). 33 und 13 liegen nicht auf dem 4-px-Raster, das
+      Kapitel 6 der Grundlage verbindlich fordert. Hier gewinnt das Raster,
+      weil 1 px unsichtbar ist und ein gebrochenes Raster nicht. Falls das
+      anders entschieden wird, sind es zwei Werte in `qb/_scales.scss`.
+
+- [ ] **Nebenbefund:** Grid-Kopfzelle ist 37 px hoch, der Prototyp nennt
+      30 px (`table.lst thead th`). Nicht angefasst, weil es die
+      Sortier- und Filterzeile mitbetrifft.
 - [ ] Bewegung 0.1s linear → 0.2s ease. Liegt in
       `components/blazor/_utilities.scss`, also im Upstream, und ändert
       jede Animation im System.

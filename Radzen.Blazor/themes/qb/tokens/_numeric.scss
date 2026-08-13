@@ -1,4 +1,11 @@
 // QualityBytes – Numeric
 // Überschreibt die !default-Werte aus components/blazor/_numeric.scss.
 
+// Das Numeric hat sein eigenes Padding, unabhaengig von $input-padding-block.
+// Upstream sind es 0.5rem (8 px) — in der 30-px-Feldhoehe der Kompakt-Stufe
+// bleibt dem inneren Input dann eine 28-px-Box mit 8+20+8 = 36 px Inhalt.
+// Sichtbar bricht das nicht (Inputs zentrieren senkrecht), gerechnet ist es
+// aber falsch. Auf denselben Wert wie $input-padding-block gezogen.
+$numeric-input-padding-block: 0.25rem !default;
+
 $numeric-button-disabled-background-color: var(--qb-surface-border) !default;

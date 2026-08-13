@@ -1,6 +1,30 @@
 // QualityBytes – Input
 // Überschreibt die !default-Werte aus components/blazor/_input.scss.
 
+// ── Höhe: Dichte statt fester Größe ──────────────────────────────────
+// Radzen HAT einen Höhen-Token, anders als hier lange angenommen:
+// _css-variables.scss schreibt `--rz-input-height: var(--rz-input-size-md)`,
+// und components/blazor/_input.scss legt die Höhe damit auf die ganze
+// Feldfamilie (Textbox, Dropdown, Numeric, Multiselect, Datepicker,
+// Timespanpicker, Colorpicker, Lookup, Autocomplete). Eine Zuweisung hier
+// deckt also alle ab.
+//
+// Das ersetzt den Feldhöhen-Teil von Patch 18. Der hat pro Selektor
+// gearbeitet und ist bei `.rz-numeric` **still gescheitert**: die
+// Upstream-Regel `.rz-numeric input[type="text"] { height: 100% }` hat
+// Spezifität (0,2,1), der Patch-Selektor `.rz-numeric .rz-inputtext` nur
+// (0,2,0). Gemessen 34 px statt 30. Also nicht die Kaskaden-Reihenfolge,
+// sondern die Spezifität — deshalb reicht `_patches-late.scss` dagegen nicht.
+$input-size-md: var(--qb-density-field-height) !default;
+
+// $input-line-height wird upstream berechnet als
+//   Höhe − 2 × padding-block − 2 × Rahmen
+// Bei 30 px Höhe und den upstream 0.4375rem (7 px) käme 14 px heraus, also
+// genau die Schriftgröße — zu eng. 0.25rem (4 px) ergibt 20 px und
+// entspricht damit dem Prototyp (`font:14px/1.429` = 20.006 px).
+// Auf die sichtbare Höhe wirkt das nicht, die kommt aus dem Token oben.
+$input-padding-block: 0.25rem !default;
+
 $input-background-color: var(--qb-surface-overlay) !default;
 $input-border: 1px solid var(--qb-border-strong) !default;
 $input-border-block-end: 1px solid var(--qb-border-strong) !default;

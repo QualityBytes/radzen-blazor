@@ -148,27 +148,16 @@
 // Hoehe und jeder senkrechte Abstand in Formularen und Tabellen kommt aus den
 // drei Stufen. Eine Maske setzt keine eigenen Hoehen.
 //
-// Warum als Patch und nicht als Token: Radzen hat **keinen** Hoehen-Token
-// fuer Eingabefelder. Die Hoehe entsteht aus Padding und Line-Height, und
-// $form-field-filled-height existiert nur fuer die fuenf Groessenklassen der
-// Form-Field-Variante. Es gibt also nichts zu ueberschreiben.
+// Die **Feldhoehe** stand hier und ist nach qb/tokens/_input.scss gewandert.
+// Der Grund steht dort ausfuehrlich; kurz: Radzen hat entgegen der frueheren
+// Annahme einen Hoehen-Token (`--rz-input-height` aus `--rz-input-size-md`),
+// und die Selektorliste hier war bei `.rz-numeric` durch Spezifitaet
+// unwirksam — gemessen 34 px statt 30. Nicht wieder als Patch aufnehmen.
 //
-// box-sizing ist noetig, weil die Felder einen 1px-Rahmen tragen — ohne das
-// waere die Aussenhoehe 2px groesser als die Stufe vorgibt.
+// Was hier bleibt, hat wirklich keinen Token: Radzen kennt weder eine
+// Zeilenhoehe fuer Tabellen noch einen senkrechten Rasterabstand im Formular.
 //
-// TODO: Upstream-Kandidat – $input-height / $grid-row-height.
-.rz-textbox,
-.rz-textarea:not([rows]),
-.rz-numeric .rz-inputtext,
-.rz-dropdown,
-.rz-datepicker .rz-inputtext,
-.rz-lookup .rz-inputtext,
-.rz-timespanpicker .rz-inputtext,
-.rz-mask,
-.rz-autocomplete .rz-inputtext {
-  height: var(--qb-density-field-height);
-  box-sizing: border-box;
-}
+// TODO: Upstream-Kandidat – $grid-row-height, $form-field-margin-block-end.
 
 // Tabellenzeilen. Der Prototyp setzt die Hoehe auf die Zelle, nicht auf die
 // Zeile: eine <tr> ignoriert height, wenn die Zellen groesser sind.
