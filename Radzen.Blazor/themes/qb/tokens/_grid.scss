@@ -2,7 +2,19 @@
 // Überschreibt die !default-Werte aus components/blazor/_grid.scss.
 
 $grid-border-radius: $qb-radius-card !default;   // Phase 3: war 14px
-$grid-cell-padding: 0.75rem 1rem !default;
+
+// Kompakt-Konzept v3: `table.lst tbody td { padding: 0 10px }`.
+// Gemessen an einer einzeiligen Liste (/AnredeOverview) waren es `0 16px` —
+// senkrecht also schon richtig, waagerecht 6 px zu viel.
+//
+// Nur der waagerechte Wert ist angeglichen. Das senkrechte 0.75rem bleibt
+// bewusst stehen, weil denselben Token auch `tfoot td` und sämtliche
+// Pivot-Zellen lesen; für die sagt das Konzept nichts, und ihnen das Polster
+// zu nehmen wäre mehr als verlangt. Für die Datenzellen setzt Patch 18
+// `padding-block: 0` und die Höhe aus `--qb-density-row-height` — das ist die
+// Dichteregel und ein anderer Belang als das Grundpolster hier.
+$grid-cell-padding: 0.75rem 0.625rem !default;   // 10 px waagerecht
+
 $grid-shadow: var(--rz-shadow-1) !default;
 
 // Grid - Header
