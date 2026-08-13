@@ -232,10 +232,16 @@
 // Gemessen vor dem Patch: 37 px. Das ist genau
 // `0.625rem 0` Polster (10 + 10) + `1rem` Zeilenhoehe (16) + 1 px Rand.
 //
+// `:not(:has(> .rz-cell-filter))` grenzt die **Filterzeile** aus. Sie steht in
+// demselben <thead> und wurde von diesem Selektor mit getroffen -- mit 0,2,3
+// schlug er Patch 22 (0,2,2), und die Filterzeile blieb bei 30 statt 32 px.
+// Zwei Patches auf dasselbe Element sind ein Fehler fuer sich: Kopfzelle und
+// Filterzelle sind verschiedene Dinge und duerfen sich nicht ueberlappen.
+//
 // TODO: Upstream-Kandidat – $grid-header-cell-height, $grid-header-letter-spacing.
-.rz-data-grid .rz-grid-table > thead > tr > th,
-.rz-datatable .rz-datatable-thead > tr > th,
-.rz-grid-table > thead > tr > th {
+.rz-data-grid .rz-grid-table > thead > tr > th:not(:has(> .rz-cell-filter)),
+.rz-datatable .rz-datatable-thead > tr > th:not(:has(> .rz-cell-filter)),
+.rz-grid-table > thead > tr > th:not(:has(> .rz-cell-filter)) {
   height: 30px;
   letter-spacing: 0.5px;
 }
@@ -279,4 +285,65 @@
 .rz-datatable-data > tr > td:first-child,
 .rz-grid-table > tbody > tr > td:first-child {
   font-weight: 600;
+}
+
+
+// [B] Patch 22 – Filterzeile der Liste
+// Kompakt-Konzept v3:
+//   thead tr.filters th    { height: 32px; padding: 3px 6px;
+//                            background: var(--surface);
+//                            border-bottom: 1px solid var(--border) }
+//   thead tr.filters input { height: 24px; padding: 0 6px;
+//                            border: 1px solid var(--border);
+//                            border-radius: 2px; background: var(--surface-2);
+//                            font: 12px }
+//
+// Polster, Rand und Aussenabstand der Zelle stehen als Token in
+// qb/tokens/_grid.scss ($grid-filter-*). Zwei Dinge gehen dort nicht:
+//
+// * **Die Flaeche der Zeile.** Der Token faerbt das innere .rz-cell-filter,
+//   die Flaeche kommt aber vom <th>, und das traegt keine eigene Klasse --
+//   es ist nur daran zu erkennen, dass es ein .rz-cell-filter enthaelt.
+//   Deshalb :has(); das Theme benutzt es an anderer Stelle bereits.
+// * **Die Feldhoehe.** Sie kommt aus --rz-input-height, also aus der
+//   Dichteleiter (30/34/26 px). Der Prototyp will 24 px fest.
+//
+// Zur Feldhoehe, weil es ein echter Widerspruch ist: Leitsatz 7 sagt „Dichte
+// gehoert dem Benutzer", der Prototyp setzt hier aber einen Festwert. Bewusst
+// entschieden fuer den Prototyp -- die Filterzeile ist kein Formular, sondern
+// Teil des Tabellenkopfs, und der bleibt in allen drei Stufen gleich hoch
+// (Kopfzelle 30 px steht ebenfalls fest). Umgesetzt als Umbelegung von
+// --rz-input-height **innerhalb** der Filterzelle, nicht als Regel auf dem
+// Feld: so bleibt es ein Token und die uebrigen Eingabefelder der Maske
+// folgen weiter der Dichte.
+//
+// Bewusst NICHT uebernommen: `input:focus { outline: none }` aus dem
+// Prototyp. Kapitel 9.9 nennt den Fokusring zweimal als MUSS, „wird niemals
+// entfernt" -- das schlaegt das Prototyp-Detail.
+//
+// TODO: Upstream-Kandidat – $grid-filter-row-background-color,
+//       $grid-filter-input-height.
+// Die Hoehe steht ausdruecklich am <th>, wie im Prototyp. Aus dem Inhalt
+// ergaeben sich 31 px (24 Feld + 2 x 3 Polster + 1 Rand); der Prototyp nennt
+// 32, und die Kopfzelle darueber steht ebenfalls auf einem festen Wert.
+.rz-grid-table thead th:has(> .rz-cell-filter),
+.rz-datatable-thead th:has(> .rz-cell-filter) {
+  height: 32px;
+  background-color: var(--qb-surface);
+}
+
+// Umbelegt werden die **groessenbezogenen** Variablen, nicht die generischen:
+// das Feld traegt `.rz-input-md`, und diese Klasse deklariert
+// --rz-input-height, --rz-input-padding-* und --rz-input-font-size am Feld
+// selbst aus den -md-Varianten neu. Eine Umbelegung von --rz-input-height am
+// Vorfahren wird davon ueberschrieben -- gemessen: 30 px statt 24, Polster
+// 4/7 statt 0/6, Schrift 14 statt 12. Die -md-Variablen dagegen erbt das Feld
+// von hier und `.rz-input-md` liest sie.
+.rz-cell-filter {
+  --rz-input-size-md: 1.5rem;                             // 24 px
+  --rz-input-padding-block-md: 0;
+  --rz-input-padding-inline-md: 0.375rem;                 // 6 px
+  --rz-input-font-size-md: 0.75rem;                       // 12 px
+  --rz-input-background-color: var(--qb-surface-raised);
+  --rz-input-border: 1px solid var(--qb-surface-border);
 }
