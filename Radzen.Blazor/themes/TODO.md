@@ -594,6 +594,51 @@ weil die Behebung das Aussehen ändert.
 - [ ] **Nebenbefund:** Grid-Kopfzelle ist 37 px hoch, der Prototyp nennt
       30 px (`table.lst thead th`). Nicht angefasst, weil es die
       Sortier- und Filterzeile mitbetrifft.
+
+### Bauteile: erster Durchgang gemessen (2026-08-13)
+
+Die Bauteil-Arbeit liegt in `D3.Data`; hier steht nur, was am Theme hängt.
+Vollständige Einordnung: [UI-INVENTAR.md](../../../D3.Data/D3.Web/UI-INVENTAR.md).
+
+| Bauteil | Soll | gemessen |
+|---|---|---|
+| `Divider` | 1 px, `--qb-surface-border` | 1 px, `#D9E0E6` ✓ |
+| `DividerHorizontal` | Höhe 1 px | 1 px, `#D9E0E6` ✓ |
+| `DividerVertical` | Breite 1 px | 1 px, `#D9E0E6` ✓ |
+| Spalten-Picker: Auslöser | Feldhöhe, r 2 | 30 px, 2 px ✓ (vorher 38 px, Komfort-Wert fest verdrahtet) |
+| Spalten-Picker: Panel | über allem, r 3, Overlay-Schatten | z 71 über Backdrop 70, `elementFromPoint` liefert das Panel ✓ |
+| Grid-Toolbar | flex, ohne `!important` | `flex`, Lücke 8 px ✓ |
+
+`--qb-surface-border` ist heute `#D9E0E6` und damit **wertgleich mit
+`--rz-base-300`** — die Umstellung der Divider war also nachweislich ohne
+sichtbare Änderung. Das entkräftet zugleich einen Verdacht: die
+Messtabelle unter „Entschieden: die Grau-Rampe ist ein benanntes Primitiv"
+nennt für `$stroke-weak` noch `#EDEFEF` und eine Abweichung von 20 zur
+Grundlage. Der Prototyp-Farbsatz aus `d31a44a5` hat das behoben; die
+Tabelle dort beschreibt den Zustand davor.
+
+#### Ein Mechanismus, der die *Messung* täuscht — nicht den Token
+
+Bisher waren drei Mechanismen bekannt, die eine Wirkung verschlucken, und
+in diesem Durchgang kam die **Spezifität** als vierter dazu (siehe oben
+bei der Feldhöhe). Dieser hier ist anders gelagert: er lässt eine
+funktionierende Regel als kaputt erscheinen.
+
+Der offene Zustand des Spalten-Auslösers trägt
+`border-color: var(--qb-interactive)`. `getComputedStyle` meldete
+beharrlich den Ausgangswert `#BCC7D0` — auch nach Wartezeit, auch bei
+einer eingeschobenen Testregel, und selbst bei einem Inline-Stil. Ein
+Screenshot zeigte den Teal-Rahmen sofort und eindeutig.
+
+Der Unterschied zu den anderen Regeln: auf dieser Eigenschaft liegt ein
+`transition`. Bei einer Eigenschaft mit Übergang ist der berechnete Wert
+kein verlässlicher Beleg — eine Eigenschaft ohne Übergang (`outline`) war
+im selben Test sofort korrekt.
+
+**Folge für die Arbeitsweise:** `getComputedStyle` bleibt richtig für
+Maße, Farben ohne Übergang und Token-Auflösung. Für Zustände mit
+`transition` — Hover, Fokus, offen/zu — ist das Bild das Beweismittel.
+Sonst baut man eine funktionierende Regel wieder aus.
 - [ ] Bewegung 0.1s linear → 0.2s ease. Liegt in
       `components/blazor/_utilities.scss`, also im Upstream, und ändert
       jede Animation im System.
