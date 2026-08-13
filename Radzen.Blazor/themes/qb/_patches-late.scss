@@ -239,3 +239,44 @@
   height: 30px;
   letter-spacing: 0.5px;
 }
+
+
+// [B] Patch 21 – Zellen der Liste: Abschneiden und erste Spalte
+// Kompakt-Konzept v3, `table.lst`:
+//   tbody td            { white-space: nowrap; overflow: hidden;
+//                         text-overflow: ellipsis; max-width: 260px }
+//   tbody td:first-child { font-weight: 600 }
+//   th, td              { line-height: normal }
+//
+// Gemessen: text-overflow stand auf `clip` (der Text bricht hart ab statt mit
+// Auslassungspunkten), max-width auf `none`, die erste Spalte in 400, und die
+// Zeilenhoehe kam mit 20.006 px aus --rz-body-line-height statt aus der
+// Zellhoehe.
+//
+// Warum als Patch: Radzen hat fuer keinen dieser vier Werte einen Token.
+// $grid-cell-line-height gibt es zwar, aber die drei anderen nicht, und die
+// vier gehoeren zusammen -- sie beschreiben *eine* Regel („eine Zeile, sauber
+// abgeschnitten"). Sie hier zu trennen waere schlechter als sie zusammen zu
+// halten.
+//
+// Die 260 px sind eine Obergrenze fuer *eine* Spalte, keine Tabellenbreite.
+// Bei fester Spaltenbreite (Width am RadzenDataGridColumn) gewinnt die
+// Spaltenbreite, weil sie am <col> haengt.
+//
+// TODO: Upstream-Kandidat – $grid-cell-max-width, $grid-cell-text-overflow,
+//       $grid-first-cell-font-weight.
+.rz-data-grid .rz-data-row > td,
+.rz-datatable-data > tr > td,
+.rz-grid-table > tbody > tr > td {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: normal;
+}
+
+.rz-data-grid .rz-data-row > td:first-child,
+.rz-datatable-data > tr > td:first-child,
+.rz-grid-table > tbody > tr > td:first-child {
+  font-weight: 600;
+}

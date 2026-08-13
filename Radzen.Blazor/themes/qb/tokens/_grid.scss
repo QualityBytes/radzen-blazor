@@ -53,8 +53,20 @@ $grid-bottom-cell-border: 1px solid var(--qb-surface-border) !default;
 $grid-right-cell-border: none !default;
 $grid-stripe-background-color: transparent !default;
 
-$grid-hover-background-color: var(--qb-background) !default;
+// Konzept: `table.lst tbody tr:hover td { background: var(--surface-2) }`.
+// Das ist --qb-surface-raised; vorher stand hier --qb-background, also der
+// Seitenhintergrund statt der angehobenen Fläche.
+$grid-hover-background-color: var(--qb-surface-raised) !default;
 $grid-hover-color: var(--qb-text) !default;
+
+// ── Filterzeile ──────────────────────────────────────────────────────────
+// Konzept: `thead tr.filters th { height: 32px; padding: 3px 6px;
+//           background: var(--surface); border-bottom: 1px solid var(--border) }`
+// Gemessen: 48 px hoch auf --qb-surface-raised.
+$grid-filter-padding: 0.1875rem 0.375rem !default;   // 3 px 6 px
+$grid-filter-background-color: var(--qb-surface) !default;
+$grid-filter-border: none !default;
+$grid-filter-margin: 0 !default;
 
 $grid-selected-background-color: var(--qb-primary-background) !default;
 $grid-selected-color: var(--qb-text) !default;
