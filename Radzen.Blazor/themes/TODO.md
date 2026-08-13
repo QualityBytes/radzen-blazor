@@ -620,9 +620,22 @@ weil die Behebung das Aussehen ändert.
       weil 1 px unsichtbar ist und ein gebrochenes Raster nicht. Falls das
       anders entschieden wird, sind es zwei Werte in `qb/_scales.scss`.
 
-- [ ] **Nebenbefund:** Grid-Kopfzelle ist 37 px hoch, der Prototyp nennt
-      30 px (`table.lst thead th`). Nicht angefasst, weil es die
-      Sortier- und Filterzeile mitbetrifft.
+- [ ] **Grid-Kopfzelle 37 px, Prototyp nennt 30 — kein Token erreicht sie.**
+      Nachgemessen: die Zelle hat **schon** `padding: 0`, Rahmen 1 px, und
+      ihr Titel (`.rz-column-title`) ist nur 16 px hoch. Die 37 px entstehen
+      also im Innenaufbau der Zelle, nicht aus
+      `$grid-header-cell-padding` — das steht auf `0.625rem 0` und kommt
+      nirgends an.
+
+      Damit gibt es drei Wege, und keiner ist gut: ein Patch auf
+      Radzen-Interna (gegen Kapitel 16, für 7 px), ein Upstream-Beitrag
+      (`$grid-header-cell-height`), oder liegen lassen. Vorerst liegen
+      gelassen — bewusst, nicht vergessen.
+
+      Zum Vergleich mitgemessen: Filtereingaben im Kopf sind 30 px, der
+      Prototyp nennt dort 24 px (`table.lst thead tr.filters input`). Die
+      folgen der globalen Feldhöhe; sie zu trennen hieße, eine eigene
+      Dichtestufe für Filterfelder einzuführen.
 
 ### Bauteile: erster Durchgang gemessen (2026-08-13)
 
