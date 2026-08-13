@@ -108,14 +108,32 @@ unterscheidbar sind.
 | `--qb-primary-accent` | `--qb-color-brand` | `$text-brand` / `$brand-accent-1000` | `#2B3556` | **`#97ADFC`** |
 | `--qb-primary-background` | — | `$fill-brand-weak` | `#2B35560D` | `#97ADFC0D` |
 | `--qb-primary-border` | — | `$stroke-brand-strong` | `#2B3556CC` | `#97ADFCCC` |
-| `--qb-interactive` | `--qb-color-interactive` | `$teal-accent-1000` ² | `#1974A8` | `#7EC0E6` |
-| `--qb-interactive-strong` | `--qb-color-interactive-strong` | — | *fehlt* | *fehlt* |
-| `--qb-interactive-background` | `--qb-color-interactive-soft` | `$fill-information-weak` | `#1974A80D` | `#7EC0E60D` |
-| `--qb-signal` | `--qb-color-signal` | — | *fehlt* | *fehlt* |
-| `--qb-signal-background` | `--qb-color-signal-soft` | — | *fehlt* | *fehlt* |
+| `--qb-interactive` | `--qb-color-interactive` | `$qb-interactive` ² | `#1A86B0` | `#45A9D6` |
+| `--qb-interactive-strong` | `--qb-color-interactive-strong` | `$qb-interactive-strong` | `#116588` | `#6FC0E8` |
+| `--qb-interactive-background` | `--qb-color-interactive-soft` | `$qb-interactive-background` | `#E3F1F8` | `#14303F` |
+| `--qb-interactive-border` | — | `$qb-interactive-border` | `#1A86B0` | `#45A9D6` |
+| `--qb-signal` | `--qb-color-signal` | `$qb-signal` | `#F7A600` | `#FFC24B` |
+| `--qb-signal-background` | `--qb-color-signal-soft` | `$qb-signal-background` | `#FBEFD2` | `#3A2E12` |
 
-² Heute ist das die **Info-Severity**, nicht „das Anklickbare". Die Rolle
-existiert im Fork nicht.
+² **Entschieden am 2026-08-13: die Werte des Prototyps gelten.** Die Rolle
+gab es im Fork zunächst nicht — sie war auf die Info-Severity gelegt
+(`#1974A8` / `#7EC0E6`). Die Odysys-Palette trägt seit `d31a44a5` die
+`--accent`-Werte aus Kompakt-Konzept v3; diese Tabelle beschrieb bis heute
+noch den Zustand davor.
+
+Die Grundlage führt das in Kapitel 6 als **Entscheidung 1** und empfiehlt
+dort, `--qb-color-interactive` auf den Wert von `--rz-info` zu legen —
+Begründung: „Sonst kollidieren Knopf und Link." Das Ziel dieser Empfehlung
+ist erfüllt, der Weg weicht ab: Interaktion ist eine **eigene** Rolle mit
+eigenem Wert, nicht die Info-Severity unter zweitem Namen. Bei Widersprüchen
+gewinnt das Konzept (so steht es im Kopf von
+[UI-INVENTAR.md](../../../../D3.Data/D3.Web/UI-INVENTAR.md)).
+
+**Nebenbefund, nicht behoben:** `--qb-interactive` (`#1A86B0`) und
+`--qb-info` (`#1974A8`) liegen jetzt 13 Punkte auseinander — sichtbar
+verschieden sind sie damit nicht, formal getrennt schon. Wer die Trennung
+*sehen* will, muss einen der beiden Töne bewegen; das ist eine eigene
+Entscheidung und keine Folge dieser.
 
 ### Warum `primary` und `primary-accent` beide gebraucht werden
 
@@ -130,9 +148,7 @@ Periwinkle. Der DocumentServer braucht die Unterscheidung nicht, weil die
 QB-Marke `#93D5D9` hell ist und dort umgekehrt die *Fläche* das Problem
 ist — dieselbe Mechanik, andere Richtung.
 
-### Die drei neuen Werte
-
-Prototypwerte, noch nicht in der Palette:
+### Die drei neuen Werte ✅ in der Palette
 
 | | Light | Dark | Herkunft |
 |---|---|---|---|
@@ -140,9 +156,13 @@ Prototypwerte, noch nicht in der Palette:
 | `--qb-signal-background` | `#FBEFD2` | `#3A2E12` | Fläche dazu |
 | `--qb-interactive-strong` | `#116588` | `#6FC0E8` | Links, gedrückter Zustand |
 
-Der Prototyp führt `--accent: #1a86b0`, der Fork `#1974A8`. Praktisch
-identisch — der Token gewinnt, `#1974A8` bleibt. Ebenso `--navy: #2b3455`
-im Prototyp gegen `#2B3556` in der Palette.
+Zwei Werte weichen zwischen Prototyp und Fork geringfügig ab. Sie sind
+**verschieden entschieden**, und das ist kein Versehen:
+
+| | Prototyp | Fork | gilt | warum |
+|---|---|---|---|---|
+| Interaktion | `#1a86b0` | `#1974A8` | **Prototyp** | Eigene Rolle, siehe ² oben. |
+| Marke | `#2b3455` | `#2B3556` | **Fork** | Die Grundlage nennt das „praktisch identisch"; der Fork-Wert ist der Odysys-Markenwert und trägt weissen Text mit 12.03:1. |
 
 **`--qb-signal` gegen `--qb-warning` nicht vermengen.** Signal heißt „zu
 erledigen", Warnung heißt „Missstand". Grundlage Kapitel 20, Punkt 12 nennt
@@ -242,21 +262,51 @@ Eine Maske setzt **keine** eigenen Höhen.
 
 ## Statusfarben der Positionen
 
-Grundlage Kapitel 6, Entscheidung 3 empfiehlt, die sieben D3-Statusfarben zu
-übernehmen. Der Bestand hat aber
+**Entschieden am 2026-08-13: auf vier Phasen bündeln.** Vier Farben für die
+Phase, der genaue Status steht als Text daneben.
+
+Grundlage Kapitel 6, Entscheidung 3 empfiehlt, „die sieben D3-Statusfarben"
+zu übernehmen. Diese Annahme trifft nicht zu — der Bestand in
 [statuscolors.css](../../../../D3.Data/D3.Web/wwwroot/css/statuscolors.css)
-mit **zwölf** Klassen, harten Hex-Werten und `!important` — und sieben
-davon teilen `#881de3`, sind also nicht unterscheidbar:
+hat **13 Statusklassen** plus `.status-default`, harte Hex-Werte und
+durchgehend `!important`. Fünf haben eine eigene Farbe, **acht** teilen
+`#881de3` und sind damit nicht unterscheidbar:
 
 | sichtbar eigen | teilen `#881de3` |
 |---|---|
-| unvollständig `#276dce`, vollständig `#d91884`, eingeplant `#2b81be`, Einsatzbeginn `#08a155`, Rechnung frei `#25644f` | Rapportdruck, Einsatzende, Rechnungsdruck, Faktura, Klärung, Einsatz erhalten, Freimeldung, nicht abrechenbar |
+| 1 unvollständig `#276dce`, 2 vollständig `#d91884`, 3 eingeplant `#2b81be`, 5 Einsatzbeginn `#08a155`, 6 Rechnung frei `#25644f` | 4 Rapportdruck, 7 Einsatzende, 8 Rechnungsdruck, 9 Faktura, 31 Klärung, 41 Einsatz erhalten, 51 Freimeldung, 71 nicht abrechenbar |
 
-Das ist keine Designfrage, sondern eine fachliche: welche Zustände sollen
-überhaupt unterscheidbar sein? Bis das geklärt ist, werden die fünf
-belegten Werte als `--qb-status-*` übernommen und die übrigen bleiben, wo
-sie sind. Grundlage Kapitel 20 Punkt 5 ist damit offener als dort
-beschrieben.
+Hier stand vorher „zwölf Klassen" und „sieben davon" — nachgezählt sind es
+13 und acht.
+
+Der Grund gegen die naheliegende Variante „jedem Status eine eigene Farbe":
+13 Flächenfarben, die auch im Dunkelmodus tragen, kann niemand
+auseinanderhalten. Vier lassen sich unterscheiden, und die Information geht
+nicht verloren, weil der Status als Text daneben steht.
+
+### Vorgeschlagene Zuordnung
+
+**Noch nicht bestätigt** — die Bündelung ist entschieden, die Einsortierung
+der 13 Zustände ist mein Vorschlag:
+
+| Phase | Rolle | Zustände |
+|---|---|---|
+| Erfassung | `--qb-status-erfassung` | 1 unvollständig, 2 vollständig |
+| Disposition | `--qb-status-disposition` | 3 eingeplant, 41 Einsatz erhalten |
+| Einsatz | `--qb-status-einsatz` | 5 Einsatzbeginn, 7 Einsatzende, 4 Rapportdruck, 51 Freimeldung |
+| Abrechnung | `--qb-status-abrechnung` | 6 Rechnung frei, 8 Rechnungsdruck, 9 Faktura, 71 nicht abrechenbar |
+
+Zwei Zustände sind dabei unsicher und vor der Umsetzung zu klären:
+
+- **31 Klärung** ist keine Phase, sondern eine Ausnahme — er kann in jeder
+  Phase auftreten. Vorschlag: nicht als fünfte Phasenfarbe, sondern als
+  Signal (`--qb-signal`) über der Phasenfarbe. Das ist genau die Bedeutung
+  „hier ist etwas zu tun".
+- **4 Rapportdruck** und **71 nicht abrechenbar** stehen an der Grenze
+  zwischen Einsatz und Abrechnung.
+
+Die Werte werden erst angelegt, wenn ein Bauteil sie liest — nicht auf
+Vorrat. Bis dahin bleibt `statuscolors.css` unverändert in Betrieb.
 
 ---
 
@@ -267,7 +317,7 @@ beschrieben.
 | `--qb-font-heading` | Der DocumentServer nutzt Roboto Slab für Überschriften. Die Grundlage fordert **eine** Familie. Token anlegen, auf dieselbe Familie zeigen lassen. |
 | `--qb-font-body` | Der Fork liefert bereits `SourceSans3VF` (Variable Font), nur unter dem Alias `'Source Sans Pro'` — genau der Migrationszustand, den Kapitel 7 beschreibt. Nur der Aliasname ist zu ergänzen. |
 | `--qb-breakpoint-*` | Im DocumentServer vorhanden (600/960/1280/1600), die Grundlage prüft bei 1150/1100/760/480. Zwei unabhängige Rasterentscheidungen — vor der Übernahme abgleichen. |
-| Ampelfarben | `--qb-ampel-green/-amber/-red`. Nur Grün ist fachlich definiert (Erlös ≥ DB5). Grundlage Kapitel 20 Punkt 1. |
+| Ampelfarben | **Entschieden am 2026-08-13: nur Grün.** `--qb-ampel-green` wird angelegt (Erlös ≥ DB5, Grundlage Kapitel 20 Punkt 1), `-amber` und `-red` erst, wenn die Schwellen fachlich hinterlegt sind. Eine Ampel mit einer Farbe ist ehrlicher als drei Farben mit geratenen Grenzen. |
 | Lucide-Symbole | Kein Token-Thema. Radzen rendert seine eigenen Symbole als Icon-Font aus `components/blazor/` — für Radzen-Interna nicht ohne Upstream-Eingriff ersetzbar. |
 
 ---
@@ -477,8 +527,8 @@ Regel, die Byte-Anzahl bleibt gleich.
 
 | | Grund |
 |---|---|
-| `--qb-ampel-*` | Nur Grün ist fachlich definiert. Tokens ohne Schwellen wären eine Behauptung — Grundlage Kapitel 20, Punkt 1. |
-| `--qb-status-*` | Erst muss geklärt sein, welche der zwölf Zustände unterscheidbar sein sollen. Siehe oben. |
+| `--qb-ampel-amber`, `-red` | Entschieden: kommen erst mit den Schwellen. `-green` wird angelegt, sobald ein Bauteil es liest. |
+| `--qb-status-*` | Vier Phasenrollen sind entschieden, die Einsortierung der 13 Zustände ist ein Vorschlag. Werden angelegt, sobald ein Bauteil sie liest. Siehe oben. |
 | `--qb-breakpoint-*` | Zwei unabhängige Rastersätze (600/960/1280/1600 gegen 1150/1100/760/480), noch nicht abgeglichen. |
 | `--qb-radius-*` in Radzen | Die Token existieren, aber `$rz-border-radius` liest sie nicht. Das ist Phase 3. |
 

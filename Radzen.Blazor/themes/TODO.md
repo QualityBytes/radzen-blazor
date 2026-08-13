@@ -557,18 +557,54 @@ weil die Behebung das Aussehen ändert.
 - [ ] Schrift-Alias `'Source Sans 3'` in `_fonts.scss` ergänzen — die
       Variable-Font-Datei liegt schon dort, nur unter dem alten Namen.
 
-### Fachlich offen, blockiert Tokens
+### Fachlich entschieden am 2026-08-13
 
-- [ ] **Ampelschwellen.** Nur Grün ist definiert (Erlös ≥ DB5).
-- [ ] **Positionsstatus.** `D3.Web/wwwroot/css/statuscolors.css` hat zwölf
-      Klassen mit harten Hex-Werten und `!important`; sieben teilen
-      `#881de3` und sind damit nicht unterscheidbar. Die Grundlage nimmt
-      sieben saubere Farben an — das trifft nicht zu.
+Vier der fünf Punkte sind beantwortet. Sie blockieren keine Tokens mehr;
+was jetzt noch fehlt, ist Umsetzung an der Stelle, die den Wert liest.
+
+- [x] **Interaktionsfarbe.** Die Werte des **Prototyps** gelten:
+      `#1A86B0` / dark `#45A9D6`, dazu `-strong` `#116588` / `#6FC0E8` und
+      `-background` `#E3F1F8` / `#14303F`. **War schon umgesetzt** —
+      `palettes/_odysys.scss` trägt sie seit `d31a44a5`; nur
+      [qb/TOKENS.md](qb/TOKENS.md) beschrieb noch den Zustand davor
+      (Info-Ton `#1974A8`) und ist korrigiert.
+
+      Die Grundlage führt das als Kapitel-6-Entscheidung 1 und empfiehlt
+      dort, den Wert von `--rz-info` zu übernehmen. Ihr Ziel — Knopf und
+      Link unterscheidbar — ist erfüllt; ihr Weg nicht: Interaktion ist
+      eine eigene Rolle mit eigenem Wert. Bei Widersprüchen gewinnt das
+      Konzept. Nebenbefund in TOKENS.md: `--qb-interactive` und
+      `--qb-info` liegen jetzt 13 Punkte auseinander, also formal
+      getrennt, sichtbar nicht.
+
+- [x] **Ampelschwellen: nur Grün.** `--qb-ampel-green` wird angelegt
+      (Erlös ≥ DB5), `-amber` und `-red` erst, wenn die Schwellen fachlich
+      hinterlegt sind. Damit bleibt 9.7 (Nächste-Aktion-Zone) darstellbar,
+      ohne geratene Grenzen zu behaupten.
+
+- [x] **Positionsstatus: auf vier Phasen bündeln.** Erfassung /
+      Disposition / Einsatz / Abrechnung, der genaue Status als Text
+      daneben. Zuordnungsvorschlag und die zwei unsicheren Fälle
+      (31 Klärung, 4 Rapportdruck) stehen in [qb/TOKENS.md](qb/TOKENS.md).
+
+      Dabei zwei Zählfehler korrigiert, die durch beide Dokumente liefen:
+      `statuscolors.css` hat **13** Statusklassen (nicht zwölf), und
+      **acht** teilen `#881de3` (nicht sieben).
+
+- [x] **Statusleitern: zwei unabhängige Leitern, keine Abbildung.**
+      Achtstufige Auftragskette in der Auftragsmaske, vierschrittige
+      Portalkette im Rechnungsportal — sie beschreiben verschiedene
+      Vorgänge. Folge für 9.7: die Nächste-Aktion-Zone braucht **je
+      Maskentyp eine eigene Regel**, es gibt keine gemeinsame Ableitung.
+      Grundlage Kapitel 20 Punkt 2 nimmt eine Zuordnung an; die ist damit
+      verworfen.
+
+### Fachlich weiter offen
+
 - [ ] **Breakpoints.** 600/960/1280/1600 im QB-Designsystem gegen
       1150/1100/760/480 in der Grundlage. Zwei unabhängige Entscheidungen.
-- [ ] **Interaktionsfarbe bestätigen** (Grundlage Kapitel 20, Frage 3).
-      Aktuell auf den Info-Ton gelegt, damit Knopf und Link
-      unterscheidbar bleiben.
+      Nicht Teil der vier Punkte des Inventars — blockiert erst das
+      Bottom-Sheet-Verhalten unter 760 px (9.4).
 
 ---
 
