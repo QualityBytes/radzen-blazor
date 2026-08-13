@@ -6,10 +6,32 @@ $grid-cell-padding: 0.75rem 1rem !default;
 $grid-shadow: var(--rz-shadow-1) !default;
 
 // Grid - Header
+// Werte aus dem Kompakt-Konzept v3, `table.lst thead th`:
+//   font-size: 11px; font-weight: 700; letter-spacing: .5px;
+//   text-transform: uppercase; color: var(--text-2);
+//   padding: 0 10px; height: 30px;
+//   border-bottom: 1px solid var(--border-strong);
+//   background: var(--surface-2)
+//
+// Gemessen war die Kopfzelle 37 px statt 30. Die Rechnung geht genau auf:
+// $grid-header-cell-padding war `0.625rem 0` (10 + 10) plus
+// $grid-header-line-height `1rem` (16) plus 1 px Rand = 37.
+//
+// text-transform steht upstream schon auf uppercase, font-size auf 0.75rem
+// (12 px) und font-weight auf 600 -- das Konzept will 11 px und 700.
+//
+// Höhe und Sperrung haben keinen Token; sie stehen als Patch 20 in
+// _patches-late.scss.
 $grid-header-cell-border: none !default;
-$grid-header-cell-border-bottom: 1px solid var(--qb-surface-border) !default;
+$grid-header-cell-border-bottom: 1px solid var(--qb-border-strong) !default;
 $grid-header-background-color: var(--qb-surface-raised) !default;
-$grid-header-color: var(--qb-text) !default;
+$grid-header-color: var(--qb-text-muted) !default;
+$grid-header-font-size: 0.6875rem !default;   // 11 px
+$grid-header-font-weight: 700 !default;
+$grid-header-cell-padding: 0 0.625rem !default;   // 0 10 px
+// Ohne das würde sich der Titel-Innenabstand auf das Zellpolster addieren;
+// der Prototyp hat nur die 10 px an der Zelle.
+$grid-header-title-padding-inline: 0 !default;
 
 // Grid - Row
 // TODO: Farbe fürs Hovern?

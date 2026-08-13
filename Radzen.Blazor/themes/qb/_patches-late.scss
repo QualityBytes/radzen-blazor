@@ -208,3 +208,34 @@
   background-color: var(--qb-surface-raised);
   color: var(--qb-text-muted);
 }
+
+
+// ═══════════════════════════════════════════════════════════
+//  Kopfzeile der Liste
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 20 – Hoehe und Sperrung der Grid-Kopfzelle
+// Grundlage Kapitel 9.11 und Kompakt-Konzept v3, `table.lst thead th`:
+//   height: 30px; letter-spacing: .5px
+//
+// Alles andere an der Kopfzelle laesst sich als Token ausdruecken und steht
+// deshalb in qb/tokens/_grid.scss -- Schriftgroesse, Gewicht, Farbe,
+// Innenabstand, Rand und Flaeche. Nur diese zwei nicht:
+//
+// * **Hoehe.** Radzen kennt fuer die Kopfzelle keinen Hoehen-Token; die Hoehe
+//   entsteht wie bei den Datenzeilen aus Innenabstand und Zeilenhoehe. Patch
+//   18 loest dasselbe Problem fuer `tbody td` und ist das Vorbild: Hoehe an
+//   die Zelle, nicht an die Zeile -- ein `<tr>` ignoriert `height`, wenn die
+//   Zellen groesser sind.
+// * **Sperrung.** `$grid-header-*` hat keine letter-spacing-Variable.
+//
+// Gemessen vor dem Patch: 37 px. Das ist genau
+// `0.625rem 0` Polster (10 + 10) + `1rem` Zeilenhoehe (16) + 1 px Rand.
+//
+// TODO: Upstream-Kandidat – $grid-header-cell-height, $grid-header-letter-spacing.
+.rz-data-grid .rz-grid-table > thead > tr > th,
+.rz-datatable .rz-datatable-thead > tr > th,
+.rz-grid-table > thead > tr > th {
+  height: 30px;
+  letter-spacing: 0.5px;
+}

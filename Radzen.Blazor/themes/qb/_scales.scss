@@ -52,6 +52,21 @@ $qb-radius-card:    0.1875rem !default;   // 3 px – Karten, Panels, Dialoge
 $qb-radius-control: 0.125rem !default;    // 2 px – Knöpfe, Felder, Chips
 
 // ═══════════════════════════════════════════════════════════
+//  Rahmenmaße der Anwendung
+// ═══════════════════════════════════════════════════════════
+// Grundlage Kapitel 9.1 („Höhe 46") und Kompakt-Konzept v3:
+//   .topbar  { height: 46px }
+//   .sidebar { top: 46px; height: calc(100vh - 46px) }
+//
+// Die Kopfleistenhöhe ist kein reiner Radzen-Wert: die Seitenleiste und ihr
+// Flyout hängen daran, sonst laufen sie auseinander. Deshalb steht sie hier
+// als eine Quelle und nicht in der Anwendung.
+//
+// 46 px liegt nicht auf dem 4-px-Raster, das die Dichteleiter benutzt. Das
+// ist die ausdrückliche Vorgabe des Konzepts und keine Nachlässigkeit.
+$qb-header-height: 46px !default;
+
+// ═══════════════════════════════════════════════════════════
 //  Flächen und Schatten
 // ═══════════════════════════════════════════════════════════
 // Grundlage Kapitel 6: durchgehend flach, Schatten nur bei Overlays.

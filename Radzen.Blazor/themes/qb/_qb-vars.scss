@@ -216,6 +216,11 @@
   --qb-space-xl: #{$qb-space-xl};
   --qb-space-xxl: #{$qb-space-xxl};
 
+  /* ── Rahmenmaße ───────────────────────────────────────
+     Kopfleistenhöhe aus Kapitel 9.1. Die Seitenleiste und ihr Flyout lesen
+     sie mit, damit sie nicht auseinanderlaufen. */
+  --qb-header-height: #{$qb-header-height};
+
   /* ── Radien, Flächen, Bewegung ────────────────────────── */
   --qb-radius-card: #{$qb-radius-card};
   --qb-radius-control: #{$qb-radius-control};

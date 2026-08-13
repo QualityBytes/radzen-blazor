@@ -2,7 +2,15 @@
 // Überschreibt die !default-Werte aus components/blazor/_header.scss.
 
 $header-background-color: var(--qb-surface-header) !default;
-$header-border: none !default;
+// Kompakt-Konzept v3: `.topbar { border-bottom: 1px solid var(--border) }`.
+// Radzen setzt den Token als `border-bottom`, nicht rundum.
+$header-border: 1px solid var(--qb-surface-border) !default;
 $header-color: var(--qb-text) !default;
 $header-shadow: $rz-shadow-2 !default; // TODO: rz-variable
+
+// Kapitel 9.1 nennt 46; upstream stand 3.125rem = 50 px. Gemessen kamen in
+// der Anwendung 50 px heraus, obwohl dort eine eigene `height: 46px` stand --
+// die Mindesthöhe hat sie überstimmt. Genau der Fall aus der README: den
+// Token belegen, nicht den Selektor übersteuern.
+$header-min-height: var(--qb-header-height) !default;
 // CSS-Regel .rz-header a → _qb-patches.scss (Patch 4)
