@@ -185,9 +185,62 @@ Dark-Palette braucht beide Rollen gleichzeitig.
 Die Token-Dateien heißen **wie in `components/blazor/`**. „Tabs sieht falsch
 aus" → `qb/tokens/_tabs.scss`, ohne Nachdenken.
 
-Bevor du einen Patch schreibst: Prüfe, ob Radzen eine Variable anbietet.
-`qb/_patches.scss` dokumentiert für jede Regel, warum es keine gibt — mehrere
-Einträge dort waren ursprünglich vermeidbar.
+---
+
+## Wie ändere ich etwas? Die Reihenfolge
+
+Die Tabelle oben sagt, in *welche* Datei. Das hier sagt, *wie* — und zwar
+immer in dieser Reihenfolge, nie in einer Variante davon:
+
+1. **Bietet Radzen einen Token?** Dann den Token **belegen** — nie den
+   Selektor übersteuern. Kopfleistenhöhe: `$rz-header-min-height` setzen,
+   nicht `.rz-header` mit höherer Spezifität schlagen.
+2. **Gibt es einen Parameter am Bauteil?** Dann den. `Wrap="FlexWrap.Wrap"`
+   statt `flex-wrap` im CSS, `RadzenAlert` statt handgebautem Warnkasten.
+3. **Tragen mehrere Stellen dieselbe Rolle?** Dann ein eigenes Bauteil.
+4. **Sonst** ein Anker auf einem einfachen Element plus `::deep` — und der
+   Eintrag gehört nach `qb/_patches.scss` bzw. `qb/_patches-late.scss`, mit
+   Begründung und Upstream-Kandidat.
+
+Dazu, ohne Ausnahme: kein `!important` (einzige Ausnahme ist das Abschalten
+von Bewegung), keine Rückfallwerte in `var()` — fehlt ein Token, wird er
+angelegt —, z-Werte aus der Ebenenordnung statt frei gewählt, und Farben,
+Radien und Abstände nur aus `--qb-*`.
+
+### Warum „belegen" und nicht „übersteuern"
+
+Das ist keine Stilfrage, sondern die Vorbereitung darauf, Radzen später zu
+ersetzen.
+
+**Ein Token ist eine Fassung, keine Quelle.** `$rz-header-min-height:
+var(--qb-...)` heißt: die Entscheidung liegt in `--qb-*`, Radzen ist nur die
+Leitung. Beim Austausch löschst du eine Zeile, der Wert bleibt.
+
+**Ein Selektor-Override koppelt an Radzens DOM und Klassennamen** — das
+Brüchigste, was es gibt, und genau das, was beim Austausch verschwindet.
+`.rz-header { min-height: 46px }` zeigt danach auf eine Klasse, die es nicht
+mehr gibt; die Absicht muss neu hergeleitet werden.
+
+**Und es ist greifbar.** `grep -r -- "--rz-" qb/` liefert die vollständige
+Liste der Berührungspunkte mit Radzen — benannt und zählbar. Mit verstreuten
+Selektor-Overrides gibt es diese Liste nicht.
+
+**Ein Token kann die Kaskade nicht verlieren, ein Selektor schon.** Bei
+gleicher Spezifität gewinnt Radzens spätere Regel. Genau daran ist der
+Duplizieren-Button gescheitert: im Kompilat stand alles richtig, gerendert
+kam 1.75:1 und unlesbarer Text heraus. Deshalb gibt es
+`qb/_patches-late.scss`, das in den Entry Points **nach** `components`
+importiert wird.
+
+**Die Grenze der Regel:** man erbt Radzens Granularität. Für Feldhöhen gibt
+es keinen Token — die Höhe entsteht aus Padding und Line-Height. Dafür ist
+Schritt 4 da, und Patch 18 ist genau dieser Fall.
+
+**Dieselbe Sache immer auf demselben Weg.** Wenn `min-height` an drei
+Bauteilen auf drei Wegen gelöst ist, ist das ein Mangel für sich — auch wenn
+jede Einzellösung funktioniert. Und: eine halb umgestellte Datei ist
+schlimmer als eine nicht umgestellte, weil der nächste Leser nicht weiß,
+welche Konvention gilt.
 
 ---
 
@@ -220,9 +273,36 @@ Vorbilder: `_odysys.scss` (echte Deltas), `_invyflow.scss` (noch ohne).
 
 ---
 
-## Warum `components/blazor/` tabu ist
+## Was tabu ist — und es ist mehr als `components/blazor/`
 
-85 Dateien, **null eigene Commits**. Das ist Absicht: So bleiben
+Hier stand lange nur `components/blazor/`. Tatsächlich haben **fünf
+Wurzel-Partials** ebenfalls ausschliesslich Upstream-Commits:
+
+| Datei | |
+|---|---|
+| `components/blazor/` | 85 Dateien, die Komponenten selbst |
+| `_mixins.scss` | verzweigt zur Compile-Zeit auf `$theme-dark` |
+| `_css-variables.scss` | schreibt alle `--rz-*` nach `:root` |
+| `_components.scss` | Sammel-Import der Komponenten |
+| `_variables.scss` | Theme-Flags (`$base`, `$theme-dark`, …) |
+| `_fonts.scss` | die `@font-face`-Blöcke |
+
+Dazu `Radzen.Blazor.csproj`. Deshalb hängt der Build über eine eigene
+`Directory.Build.targets` an, nicht über die Projektdatei.
+
+Prüfen lässt sich das jederzeit:
+
+```bash
+git log --format='%an' -- <datei> | sort -u
+```
+
+Stehen dort nur Radzen-Autoren, ist die Datei tabu. Das kostet zweimal
+Umweg, den man kennen muss: `_fonts.scss` darf keinen zweiten
+`@font-face`-Block bekommen (deshalb liegt der Alias `'Source Sans 3'` in
+`qb/_patches-late.scss`), und `_mixins.scss` lässt sich nicht entzweigen
+(deshalb erzeugt ein Build-Schritt das Dark-Overlay).
+
+**Null eigene Commits ist Absicht:** So bleiben
 Radzen-Updates mergebar. Der Preis ist die Override-Ebene in `qb/tokens/` —
 413 der dortigen 424 Variablen existieren auch im Upstream. Das ist kein
 Duplikat, sondern der Zweck.
