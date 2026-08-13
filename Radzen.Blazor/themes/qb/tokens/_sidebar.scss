@@ -1,8 +1,21 @@
 // QualityBytes – Sidebar
 // Überschreibt die !default-Werte aus components/blazor/_sidebar.scss.
 
+// Kompakt-Konzept v3, `.sidebar` im ausgeklappten Zustand:
+//   width: 210px; background: var(--surface);
+//   border-right: 1px solid var(--border); padding: 8px 6px
+//
+// Gemessen am laufenden Server: 280 px breit und **ohne** rechten Rand.
 $sidebar-z: 1 !default;
-$sidebar-border-inline-end: var(--qb-primary-tint) !default;
-$sidebar-width: 280px !default;
-$sidebar-background-color: var(--qb-neutral-50) !default;
-$sidebar-color: var(--qb-primary-accent) !default;
+
+// Der Rand fehlte, und zwar aus einem Fehler: Radzen benutzt den Token als
+// vollständige Kurzschreibweise (`border-inline-end: var(--rz-sidebar-border-inline-end)`,
+// components/blazor/_sidebar.scss:22). Hier stand nur eine **Farbe**
+// (var(--qb-primary-tint)) — damit ist die Kurzschreibweise ungültig und der
+// Rand entfällt ersatzlos. Gemessen: 0px. Jetzt vollständig und auf dem
+// Konzeptton.
+$sidebar-border-inline-end: 1px solid var(--qb-surface-border) !default;
+
+$sidebar-width: 210px !default;
+$sidebar-background-color: var(--qb-surface) !default;
+$sidebar-color: var(--qb-text-muted) !default;

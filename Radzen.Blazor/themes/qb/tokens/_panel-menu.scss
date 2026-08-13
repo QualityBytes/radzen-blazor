@@ -1,43 +1,61 @@
 // QualityBytes – PanelMenu
 // Überschreibt die !default-Werte aus components/blazor/_panel-menu.scss.
 
-$panel-menu-font-size: 0.875rem !default;
+// Kompakt-Konzept v3, `.sb-item` — dieselben Werte, die auch die Rail benutzt
+// (NavigationSidebar.razor.css). Der ausgeklappte Baum lief bisher auf
+// Radzens Vorgaben und wich damit vom Prototyp ab; gemessen 14 px Schrift in
+// --qb-text, Eintrag 32 px, kein Radius, Symbol 24 px:
+//   height: 30px; padding: 0 10px; gap: 9px; border-radius: 2px;
+//   color: var(--text-2); font: 13px
+//   :hover  { background: var(--surface-3); color: var(--text) }
+//   .active { background: var(--accent-soft); color: var(--accent-strong);
+//             font-weight: 600 }
+//   svg { width: 16px; height: 16px }
+$panel-menu-font-size: 0.8125rem !default;        // 13 px
 $panel-menu-font-weight: 400 !default;
-$panel-menu-item-line-height: 1.5rem !default;
-$panel-menu-item-padding-block: 0.75rem !default;
-$panel-menu-item-padding-inline: 1rem !default;
+$panel-menu-item-line-height: 1.5rem !default;    // 24 px
+$panel-menu-item-padding-block: 0.1875rem !default;  // 3 px -> 24 + 6 = 30
+$panel-menu-item-padding-inline: 0.625rem !default;  // 10 px
 $panel-menu-item-border: 0 !default;
-$panel-menu-item-color: var(--qb-text) !default;
+$panel-menu-item-border-radius: var(--qb-radius-control) !default;
+$panel-menu-item-color: var(--qb-text-muted) !default;
 $panel-menu-item-background-color: var(--qb-surface-overlay) !default;
 $panel-menu-item-hover-color: var(--qb-text) !default;
-$panel-menu-item-hover-background-color: var(--qb-surface-hover) !default;
-$panel-menu-item-active-color: var(--qb-text) !default;
-$panel-menu-item-active-background-color: var(--qb-primary-tint) !default;
+$panel-menu-item-hover-background-color: var(--qb-surface-sunken) !default;
+// Der aktive Eintrag markiert „hier bin ich", also die Interaktionsfarbe --
+// vorher der Markenton (--qb-primary-tint / --qb-text).
+$panel-menu-item-active-color: var(--qb-interactive-strong) !default;
+$panel-menu-item-active-background-color: var(--qb-interactive-background) !default;
 $panel-menu-item-offset: 0 !default;
 $panel-menu-2nd-level-vertical-offset: 0.5rem !default;
 $panel-menu-item-2nd-level-padding-block: 0.5rem !default;
 $panel-menu-item-2nd-level-padding-inline: 1rem 0.5rem !default;
 $panel-menu-item-2nd-level-margin-block: 0 !default;
 $panel-menu-item-2nd-level-margin-inline: 0.5rem !default;
-$panel-menu-item-2nd-level-border-radius: var(--rz-border-radius) !default;
+$panel-menu-item-2nd-level-border-radius: var(--qb-radius-control) !default;
 $panel-menu-item-2nd-level-offset: 2.5rem !default;
-$panel-menu-item-2nd-level-color: var(--qb-text) !default;
+$panel-menu-item-2nd-level-color: var(--qb-text-muted) !default;
 $panel-menu-item-2nd-level-background-color: var(--qb-surface-overlay) !default;
-$panel-menu-item-2nd-level-font-size: 0.875rem !default;
+$panel-menu-item-2nd-level-font-size: 0.8125rem !default;
 $panel-menu-item-2nd-level-font-weight: 400 !default;
 $panel-menu-item-2nd-level-hover-color: var(--qb-text) !default;
-$panel-menu-item-2nd-level-hover-background-color:  var(--qb-surface-hover) !default;
-$panel-menu-item-2nd-level-active-color: var(--qb-text) !default;
-$panel-menu-item-2nd-level-active-background-color: var(--qb-primary-tint) !default;
+$panel-menu-item-2nd-level-hover-background-color: var(--qb-surface-sunken) !default;
+$panel-menu-item-2nd-level-active-color: var(--qb-interactive-strong) !default;
+$panel-menu-item-2nd-level-active-background-color: var(--qb-interactive-background) !default;
 $panel-menu-item-2nd-level-active-font-weight: 600 !default;
-$panel-menu-item-3rd-level-color: var(--qb-text) !default;
+$panel-menu-item-3rd-level-color: var(--qb-text-muted) !default;
 $panel-menu-item-3rd-level-background-color: var(--qb-surface-overlay) !default;
 $panel-menu-item-3rd-level-hover-color: var(--qb-text) !default;
-$panel-menu-item-3rd-level-hover-background-color:  var(--qb-surface-hover) !default;
-$panel-menu-item-3rd-level-active-color: var(--qb-text) !default;
-$panel-menu-item-3rd-level-active-background-color: var(--qb-primary-tint) !default;
-$panel-menu-icon-color: var(--qb-surface-inverse) !default;
-$panel-menu-icon-margin-inline: 0 0.75rem !default;
+$panel-menu-item-3rd-level-hover-background-color: var(--qb-surface-sunken) !default;
+$panel-menu-item-3rd-level-active-color: var(--qb-interactive-strong) !default;
+$panel-menu-item-3rd-level-active-background-color: var(--qb-interactive-background) !default;
+// Symbol 16 px und 9 px Abstand zum Text, wie `.sb-item svg` und der
+// `gap: 9px` des Prototyps. Vorher 24 px und 12 px.
+$panel-menu-icon-width: 1rem !default;
+$panel-menu-icon-height: 1rem !default;
+$panel-menu-icon-font-size: 1rem !default;
+$panel-menu-icon-color: var(--qb-text-muted) !default;
+$panel-menu-icon-margin-inline: 0 0.5625rem !default;   // 9 px
 $panel-menu-icon-2nd-level-margin-inline: -2rem 0.75rem !default;
 
 // Aktiv-Indikator (der 4px-Balken links am aktiven Eintrag).
