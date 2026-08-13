@@ -173,3 +173,38 @@
 .rz-row > .rz-col > .rz-form-field {
   margin-block-end: var(--qb-density-gap-y);
 }
+
+
+// ═══════════════════════════════════════════════════════════
+//  Schreibgeschuetzte Felder
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 19 – gedaempfte Flaeche bei Schreibschutz
+// Grundlage Kapitel 9.9, MUSS: "Schreibgeschuetzte Felder erkennt man an der
+// gedaempften Flaeche, nicht an fehlendem Rahmen."
+//
+// Warum als Patch: Radzen hat fuer ReadOnly **gar keine** Darstellung --
+// components/blazor/_input.scss enthaelt das Wort nicht ein einziges Mal, es
+// gibt also weder Token noch Regel. Ein schreibgeschuetztes Feld sah bisher
+// aus wie ein bedienbares. Das ist keine Geschmacksfrage: der Anwender klickt
+// hinein und wundert sich.
+//
+// Der Prototyp setzt genau diese zwei Werte:
+//   .field input[readonly] { background: var(--surface-2); color: var(--text-2) }
+//
+// Der Rahmen bleibt ausdruecklich stehen -- das ist der zweite Teil der
+// Regel. Deshalb wird hier nur die Flaeche und die Schriftfarbe gedaempft.
+//
+// Bewusst NICHT ueber :read-only: das trifft in Browsern auch Felder ohne
+// das Attribut (z. B. type=checkbox) und waere zu breit.
+//
+// TODO: Upstream-Kandidat – $input-readonly-background-color / -color.
+.rz-textbox[readonly],
+.rz-textarea[readonly],
+.rz-numeric .rz-inputtext[readonly],
+.rz-datepicker .rz-inputtext[readonly],
+.rz-mask[readonly],
+.rz-autocomplete .rz-inputtext[readonly] {
+  background-color: var(--qb-surface-raised);
+  color: var(--qb-text-muted);
+}

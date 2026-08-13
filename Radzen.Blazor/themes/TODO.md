@@ -741,10 +741,19 @@ was jetzt noch fehlt, ist Umsetzung an der Stelle, die den Wert liest.
       hinterlegt sind. Damit bleibt 9.7 (Nächste-Aktion-Zone) darstellbar,
       ohne geratene Grenzen zu behaupten.
 
-- [x] **Positionsstatus: auf vier Phasen bündeln.** Erfassung /
-      Disposition / Einsatz / Abrechnung, der genaue Status als Text
-      daneben. Zuordnungsvorschlag und die zwei unsicheren Fälle
-      (31 Klärung, 4 Rapportdruck) stehen in [qb/TOKENS.md](qb/TOKENS.md).
+- [x] **Positionsstatus: die fünf Chipsorten aus Kapitel 9.15.** laufend /
+      zu erledigen / abgeschlossen / ruhend / Problem — **semantisch statt
+      nach Phase**. Details in [qb/TOKENS.md](qb/TOKENS.md).
+
+      Am selben Tag zuerst anders entschieden („auf vier Phasen bündeln",
+      auf meinen Vorschlag) und nach dem Lesen von Kapitel 9.15 korrigiert.
+      Die Lehre gehört hierher, nicht nur die Korrektur: **ich habe eine
+      fachliche Frage zur Entscheidung gestellt, bevor ich das Kapitel
+      gelesen hatte, das sie beantwortet.** Das Inventar wies ausdrücklich
+      darauf hin, dass 9.13–9.20 ungelesen sind.
+
+      Offen bleibt die Zuordnung der 13 Zustände zu den fünf Sorten —
+      fachlich, nicht gestalterisch.
 
       Dabei zwei Zählfehler korrigiert, die durch beide Dokumente liefen:
       `statuscolors.css` hat **13** Statusklassen (nicht zwölf), und
@@ -781,6 +790,21 @@ Posten. Details und Begründung stehen in der Datei.
 - [ ] Patch 11 `.rz-pager-pages` — Upstream: `$pager-pages-max-height`
 - [ ] Patch 12 `.rz-pager-element` — `@extend %button` ohne Opt-out
 - [ ] Patch 13 `.rz-navigation-item-link` — Upstream: `$menu-transition`
+- [ ] Patch 19 `[readonly]` — Upstream: `$input-readonly-background-color` /
+      `-color`. Grundlage Kapitel 9.9 verlangt „gedämpfte Fläche, nicht
+      fehlender Rahmen"; Radzen hat für ReadOnly **gar keine** Darstellung —
+      `components/blazor/_input.scss` enthält das Wort kein einziges Mal. Ein
+      schreibgeschütztes Feld sah aus wie ein bedienbares.
+
+      Gemessen an einem rein schreibgeschützten Feld: Fläche `#F6F8FA`,
+      Text `#51636F`, Rahmen 1 px `#BCC7D0` bleibt stehen. Gegen ein normales
+      Feld (weiß, dunkler Text) klar unterscheidbar.
+
+      Greift bewusst **nicht** bei Feldern, die zugleich `disabled` sind: dort
+      gewinnt Radzens Sperr-Regel mit Spezifität (0,4,0) gegen (0,3,0). Das
+      ist richtig — ein gesperrtes Feld soll gesperrt aussehen. Beim Messen
+      zunächst für einen Fehler gehalten; die betroffene Maske hatte kein rein
+      schreibgeschütztes Feld.
 
 - [ ] **Patch-Import verschieben** hinter `@import 'components'` in
       `_components.scss`. Dann entfallen die `!important` in Patch 2, 3 und 12.

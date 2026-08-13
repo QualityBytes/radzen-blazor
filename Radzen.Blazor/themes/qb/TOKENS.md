@@ -262,8 +262,47 @@ Eine Maske setzt **keine** eigenen Höhen.
 
 ## Statusfarben der Positionen
 
-**Entschieden am 2026-08-13: auf vier Phasen bündeln.** Vier Farben für die
-Phase, der genaue Status steht als Text daneben.
+**Entschieden am 2026-08-13, und am selben Tag korrigiert: die fünf
+Chipsorten aus Kapitel 9.15 gelten.**
+
+Zuerst war „auf vier Phasen bündeln" entschieden — auf meinen Vorschlag,
+und bevor Kapitel 9.15 gelesen war. Das Kapitel gibt fünf Sorten vor, und
+zwar **semantisch statt nach Phase**:
+
+| Sorte | Rolle | Farbe |
+|---|---|---|
+| laufend | `--qb-status-laufend` | Akzent (`--qb-interactive`) |
+| zu erledigen | `--qb-status-zu-erledigen` | Bernstein (`--qb-signal`) |
+| abgeschlossen | `--qb-status-abgeschlossen` | Navy (`--qb-primary`) |
+| ruhend | `--qb-status-ruhend` | neutral |
+| Problem | `--qb-status-problem` | Gefahr (`--qb-error`) |
+
+Der Unterschied ist nicht kosmetisch: Phasen sagen *wo im Ablauf*, die fünf
+Sorten sagen *was zu tun ist*. Die Bündelung auf wenige Farben ist in beiden
+Modellen richtig — die Achse ist verschieden.
+
+Drei MUSS-Regeln aus 9.15 gehören dazu, weil sie die Tokenfrage entschärfen:
+
+- **„Ein Chip trägt immer Text. Farbe allein ist keine Aussage."**
+- **„Wo ein Statuscode fachlich benutzt wird, steht er im Chip:
+  ‚61 · Rechnungsfreigabe'. Der Code verschwindet nicht, er wird erklärt."**
+- „Der Punkt entfällt beim ruhenden Zustand — das unterscheidet ‚passiert
+  nichts' von ‚läuft'."
+
+Damit ist die alte Frage „welche zwölf Zustände sollen unterscheidbar sein"
+gegenstandslos: unterscheidbar sind sie über den **Text**, die Farbe trägt
+nur die Handlungsaussage.
+
+Werte: Chip `0,6875rem / 600`, Radius `0,125rem` (eckig — v3 hat die Pille
+abgeschafft, im Fork über `$badge-pill-border-radius` schon umgesetzt),
+Polster `1 8`, Punkt 6 px. Bestand: `RadzenBadge` deckt den Chip ab, **der
+Punkt fehlt**. Empfohlen ist ein `StatusChip`, der Sorte, Text und Punkt aus
+dem Statuswert selbst bestimmt — dann kann ein Status nie zweimal
+unterschiedlich eingefärbt werden.
+
+**Offen bleibt die Zuordnung der 13 Zustände zu den fünf Sorten.** Die ist
+fachlich, nicht gestalterisch, und wird gesondert festgelegt. Bis dahin
+werden keine `--qb-status-*` angelegt.
 
 Grundlage Kapitel 6, Entscheidung 3 empfiehlt, „die sieben D3-Statusfarben"
 zu übernehmen. Diese Annahme trifft nicht zu — der Bestand in
@@ -284,29 +323,21 @@ Der Grund gegen die naheliegende Variante „jedem Status eine eigene Farbe":
 auseinanderhalten. Vier lassen sich unterscheiden, und die Information geht
 nicht verloren, weil der Status als Text daneben steht.
 
-### Vorgeschlagene Zuordnung
+### Was von der verworfenen Phasen-Variante bleibt
 
-**Noch nicht bestätigt** — die Bündelung ist entschieden, die Einsortierung
-der 13 Zustände ist mein Vorschlag:
+Die Zuordnungstabelle, die hier stand, ist entfallen — sie ordnete die 13
+Zustände vier *Phasen* zu und war ohnehin als „nicht bestätigt" markiert.
+Zwei Beobachtungen daraus gelten weiter und helfen bei der Zuordnung zu den
+fünf Sorten:
 
-| Phase | Rolle | Zustände |
-|---|---|---|
-| Erfassung | `--qb-status-erfassung` | 1 unvollständig, 2 vollständig |
-| Disposition | `--qb-status-disposition` | 3 eingeplant, 41 Einsatz erhalten |
-| Einsatz | `--qb-status-einsatz` | 5 Einsatzbeginn, 7 Einsatzende, 4 Rapportdruck, 51 Freimeldung |
-| Abrechnung | `--qb-status-abrechnung` | 6 Rechnung frei, 8 Rechnungsdruck, 9 Faktura, 71 nicht abrechenbar |
+- **31 Klärung** ist keine Phase und keine Stufe, sondern eine Ausnahme, die
+  in jedem Zustand auftreten kann. In den fünf Sorten ist das genau
+  **Problem**. Das Modell hat dafür also einen Platz, das Phasenmodell hatte
+  keinen — ein Grund, warum die fünf Sorten besser passen.
+- **71 nicht abrechenbar** ist kein Fortschritt, sondern ein Endzustand ohne
+  Handlung: das ist **ruhend**, der Zustand ohne Punkt.
 
-Zwei Zustände sind dabei unsicher und vor der Umsetzung zu klären:
-
-- **31 Klärung** ist keine Phase, sondern eine Ausnahme — er kann in jeder
-  Phase auftreten. Vorschlag: nicht als fünfte Phasenfarbe, sondern als
-  Signal (`--qb-signal`) über der Phasenfarbe. Das ist genau die Bedeutung
-  „hier ist etwas zu tun".
-- **4 Rapportdruck** und **71 nicht abrechenbar** stehen an der Grenze
-  zwischen Einsatz und Abrechnung.
-
-Die Werte werden erst angelegt, wenn ein Bauteil sie liest — nicht auf
-Vorrat. Bis dahin bleibt `statuscolors.css` unverändert in Betrieb.
+`statuscolors.css` bleibt bis zur Zuordnung unverändert in Betrieb.
 
 ---
 
