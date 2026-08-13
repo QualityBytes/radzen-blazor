@@ -5,7 +5,11 @@
 $profile-menu-background-color: var(--qb-surface-overlay) !default;
 $profile-menu-top-item-background-color: var(--qb-surface-overlay) !default;
 $profile-menu-border: var(--rz-border-base-300) !default;
-$profile-menu-padding-block: 0.5rem !default;
+// Der Eintrag im Profilmenü ist 32 px hoch, also genauso hoch wie die
+// `.iconbtn` des Prototyps daneben. Mit 2 × 8 px Polster wurde die Leiste
+// 48 px und damit höher als die 46 aus Kapitel 9.1 (gemessen). Ohne
+// senkrechtes Polster sitzt das Menü bündig zu den anderen Bedienelementen.
+$profile-menu-padding-block: 0 !default;
 $profile-menu-padding-inline: 1rem !default;
 $profile-menu-toggle-button-color: var(--qb-text) !default;
 $profile-menu-item-hover-background-color: var(--rz-base-100) !default;

@@ -1,6 +1,17 @@
 // QualityBytes – SidebarToggle
 // Überschreibt die !default-Werte aus components/blazor/_sidebar-toggle.scss.
 
+// Kompakt-Konzept v3: die Bedienelemente der Topbar sind `.iconbtn`,
+//   width: 32px; height: 32px; border-radius: 2px; color: var(--text-2)
+//   svg { width: 18px; height: 18px }
+// Upstream ergab 24 px Symbol + 2 × 13 px Polster = 50 px, und damit war der
+// Umschalter das höchste Element der Kopfleiste — er hat sie auf 51 px
+// aufgedrückt, obwohl Kapitel 9.1 46 verlangt (gemessen).
+// 18 + 2 × 7 = 32.
+$sidebar-toggle-icon-width: 1.125rem !default;    // 18 px
+$sidebar-toggle-icon-height: 1.125rem !default;   // 18 px
+$sidebar-toggle-padding: 0.4375rem !default;      // 7 px
+
 $sidebar-toggle-border: none !default;
 $sidebar-toggle-color: var(--qb-text) !default;
 $sidebar-toggle-background-color: transparent !default;
