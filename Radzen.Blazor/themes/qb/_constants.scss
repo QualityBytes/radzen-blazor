@@ -89,9 +89,21 @@ $rz-transition-all: all $qb-transition-base !default;
 // 2) Grundschriftgroesse aus der Dichte-Stufe statt fest.
 $rz-body-font-size: var(--qb-density-font-size) !default;
 
-$rz-outline-offset: 2px !default;
+// 3) Fokusring. Die Grundlage nennt ihn zweimal als MUSS (Kapitel 9.9 und
+// die Tastatur-Regeln): "Der Fokus ist ein 2 px Rahmen in Interaktionsfarbe.
+// Er wird niemals entfernt." und "2 px in Interaktionsfarbe, 1 px Abstand."
+// Der Prototyp setzt dasselbe: :focus-visible { outline: 2px solid
+// var(--accent); outline-offset: 1px }.
+//
+// Die Breite stimmte schon. Zwei Werte nicht:
+//   – Der Abstand lag bei 2 px, gefordert ist 1 px.
+//   – Die Farbe zeigte auf die Markenrolle (Navy). Der Fokusring gehoert
+//     aber zur Interaktion, nicht zur Marke — sonst sieht ein fokussiertes
+//     Feld aus wie ein Markenelement. Gemessen war --rz-outline-focus
+//     "2px solid #2B3455".
+$rz-outline-offset: 1px !default;
 $rz-outline-width: 2px !default;
-$rz-outline-color: var(--qb-primary-border) !default;
+$rz-outline-color: var(--qb-interactive) !default;
 
 // ═══════════════════════════════════════════════════════════
 //  Semantische Text-, Rahmen- und Schattenwerte

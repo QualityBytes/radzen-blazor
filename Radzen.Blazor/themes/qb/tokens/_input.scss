@@ -33,8 +33,30 @@ $input-value-color: var(--qb-text) !default;
 $input-hover-background-color: var(--qb-surface-overlay) !default;
 $input-hover-border: 1px solid var(--qb-border-strong) !default;
 
+// ── Fokus ────────────────────────────────────────────────────────────
+// Gemessen im Browser: ein fokussiertes Eingabefeld hatte **keinen**
+// Fokusring. Upstream setzt `$input-focus-outline: var(--rz-outline-normal)`,
+// und dieser Wert ist `none` — die einzige Rueckmeldung war der
+// Rahmenwechsel auf Navy. Das verstoesst gegen ein MUSS der Grundlage
+// ("Er wird niemals entfernt", "Der Fokusrahmen ist ueberall sichtbar").
+//
+// `--rz-outline-focus` gab es schon und ist mit qb/_constants.scss jetzt
+// 2 px in Interaktionsfarbe. Hier wird er fuer Felder eingeschaltet.
+$input-focus-outline: var(--rz-outline-focus) !default;
+
+// Abstand −1 px statt der globalen +1 px: der Ring liegt damit innen auf der
+// Feldkante und vergroessert das Feld nicht, sonst rutscht bei jedem Fokus
+// das Formularraster. Genau so macht es der Prototyp
+// (.field input:focus { outline-offset: -1px }), waehrend er fuer alles
+// andere +1 px nutzt.
+$input-focus-outline-offset: -1px !default;
+
 $input-focus-background-color: var(--qb-surface-overlay) !default;
-$input-focus-border: 1px solid var(--qb-primary-accent) !default;
+
+// Der Rahmen wechselt mit auf die Interaktionsfarbe, wie im Prototyp
+// (.field input:focus { border-color: var(--accent) }). Vorher zeigte er auf
+// --qb-primary-accent, also auf die Marke.
+$input-focus-border: 1px solid var(--qb-interactive) !default;
 
 $input-disabled-border: 1px solid var(--qb-border-strong) !default;
 $input-disabled-background-color: var(--qb-surface-border) !default;

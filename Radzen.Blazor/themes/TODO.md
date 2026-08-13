@@ -639,6 +639,35 @@ im selben Test sofort korrekt.
 Maße, Farben ohne Übergang und Token-Auflösung. Für Zustände mit
 `transition` — Hover, Fokus, offen/zu — ist das Bild das Beweismittel.
 Sonst baut man eine funktionierende Regel wieder aus.
+- [x] **Fokusring — war ein verletztes MUSS, jetzt erfüllt.** Die Grundlage
+      nennt ihn zweimal: „2 px in Interaktionsfarbe, 1 px Abstand", „Er wird
+      niemals entfernt." Gemessen war der Zustand schlechter als die Doku
+      vermuten ließ:
+
+      | | vorher | jetzt |
+      |---|---|---|
+      | Ring am Eingabefeld | **keiner** — `$input-focus-outline` liest `--rz-outline-normal`, und das ist `none` | 2 px `#1A86B0` |
+      | Farbe (alle Ringe) | `#2B3455`, also die Marke | `var(--qb-interactive)` |
+      | Abstand | 2 px | 1 px |
+      | Feldrahmen bei Fokus | `--qb-primary-accent` (Marke) | `var(--qb-interactive)` |
+
+      Am Feld liegt der Ring mit **−1 px** innen auf der Kante statt mit den
+      globalen +1 px außen — sonst wüchse das Feld beim Fokus und das
+      Formularraster würde springen. Genau so macht es der Prototyp:
+      `.field input:focus { outline-offset: -1px }` gegen
+      `:focus-visible { outline-offset: 1px }` für alles andere.
+
+      Die Farbänderung wirkt auf **jeden** Fokusring im System, nicht nur auf
+      Felder — Knöpfe, Akkordeon, Reiter, Baum. Das ist gewollt: „Der
+      Fokusrahmen ist überall sichtbar."
+
+      **Belegt per Bild, nicht per Messung.** `getComputedStyle` meldete am
+      fokussierten Feld weiter `outline-style: none`. Ursache ist dieselbe wie
+      beim Spalten-Auslöser: auf Feldern liegt `transition: all`. Zusätzlich
+      ist der Kaskaden-Scan hier blind, weil `outline: var(…)` als
+      Shorthand mit Variable über `getPropertyValue` einen **leeren String**
+      liefert — die Regel sieht dann aus, als existiere sie nicht.
+
 - [ ] Bewegung 0.1s linear → 0.2s ease. Liegt in
       `components/blazor/_utilities.scss`, also im Upstream, und ändert
       jede Animation im System.
