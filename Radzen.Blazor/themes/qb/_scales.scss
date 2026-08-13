@@ -93,12 +93,28 @@ $qb-z-sidebar:     20 !default;
 $qb-z-mask-header: 30 !default;   // Maskenkopf
 $qb-z-save-bar:    35 !default;   // Speicherleiste
 $qb-z-topbar:      60 !default;   // Kopfleiste
+$qb-z-popover:     70 !default;   // siehe unten
 $qb-z-sheet:       75 !default;   // Bottom Sheet
 $qb-z-drawer:      81 !default;
 $qb-z-assistant:   90 !default;   // Skaila
 $qb-z-spotlight:  130 !default;
 $qb-z-modal:      135 !default;
 $qb-z-keyboard:   140 !default;   // Tastaturhilfe
+
+// $qb-z-popover ist eine Ergaenzung, keine Uebernahme: die Reihe aus
+// Kapitel 5 hat keine Stufe fuer ein an ein Bedienelement gehaengtes
+// Panel — Auswahllisten, Spalten-Picker, Datumswaehler. Aufgefallen beim
+// Aufraeumen von StammdatenGrid, das dafuer frei 1900 und 2000 gewaehlt
+// hatte.
+//
+// 70 liegt ueber der Kopfleiste (60), damit ein Panel nicht hinter ihr
+// verschwindet, und unter dem Bottom Sheet (75), damit ein Panel ein
+// Sheet nicht ueberdeckt. Unter 100, also nicht blockierend — richtig,
+// denn ein Popover schliesst bei Klick daneben und haelt die Anwendung
+// nicht an.
+//
+// Wer eine Hintergrundflaeche und das Panel selbst braucht, nimmt
+// var(--qb-z-popover) fuer die Flaeche und calc(... + 1) fuer das Panel.
 
 // ═══════════════════════════════════════════════════════════
 //  Schrift
