@@ -19,7 +19,12 @@ $panel-menu-item-padding-inline: 0.625rem !default;  // 10 px
 $panel-menu-item-border: 0 !default;
 $panel-menu-item-border-radius: var(--qb-radius-control) !default;
 $panel-menu-item-color: var(--qb-text-muted) !default;
-$panel-menu-item-background-color: var(--qb-surface-overlay) !default;
+// Transparent, damit die Flaeche der Seitenleiste durchscheint (Konzept:
+// `.sidebar { background: var(--surface) }`, die Eintraege haben keine eigene).
+// Die Anwendung hat das bisher mit zwei Regeln in components.css erzwungen,
+// eine davon mit !important, die andere als Variablen-Umdefinition auf
+// `.rz-sidebar`. Beide entfallen.
+$panel-menu-item-background-color: transparent !default;
 $panel-menu-item-hover-color: var(--qb-text) !default;
 $panel-menu-item-hover-background-color: var(--qb-surface-sunken) !default;
 // Der aktive Eintrag markiert „hier bin ich", also die Interaktionsfarbe --
@@ -35,7 +40,7 @@ $panel-menu-item-2nd-level-margin-inline: 0.5rem !default;
 $panel-menu-item-2nd-level-border-radius: var(--qb-radius-control) !default;
 $panel-menu-item-2nd-level-offset: 2.5rem !default;
 $panel-menu-item-2nd-level-color: var(--qb-text-muted) !default;
-$panel-menu-item-2nd-level-background-color: var(--qb-surface-overlay) !default;
+$panel-menu-item-2nd-level-background-color: transparent !default;
 $panel-menu-item-2nd-level-font-size: 0.8125rem !default;
 $panel-menu-item-2nd-level-font-weight: 400 !default;
 $panel-menu-item-2nd-level-hover-color: var(--qb-text) !default;
@@ -44,7 +49,7 @@ $panel-menu-item-2nd-level-active-color: var(--qb-interactive-strong) !default;
 $panel-menu-item-2nd-level-active-background-color: var(--qb-interactive-background) !default;
 $panel-menu-item-2nd-level-active-font-weight: 600 !default;
 $panel-menu-item-3rd-level-color: var(--qb-text-muted) !default;
-$panel-menu-item-3rd-level-background-color: var(--qb-surface-overlay) !default;
+$panel-menu-item-3rd-level-background-color: transparent !default;
 $panel-menu-item-3rd-level-hover-color: var(--qb-text) !default;
 $panel-menu-item-3rd-level-hover-background-color: var(--qb-surface-sunken) !default;
 $panel-menu-item-3rd-level-active-color: var(--qb-interactive-strong) !default;

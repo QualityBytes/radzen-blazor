@@ -16,5 +16,9 @@ $sidebar-toggle-border: none !default;
 $sidebar-toggle-color: var(--qb-text) !default;
 $sidebar-toggle-background-color: transparent !default;
 $sidebar-toggle-hover-color: var(--qb-text) !default;
-$sidebar-toggle-hover-background-color: var(--qb-sidebar-toggle-hover) !default;
-$sidebar-toggle-hover-border-radius: var(--rz-border-radius) !default;
+// Konzept: `.iconbtn:hover { background: var(--surface-3); color: var(--text) }`.
+// Vorher --qb-sidebar-toggle-hover; die Anwendung hat den Wert zusaetzlich mit
+// einem !important in components.css ueberschrieben, weil er nicht zum Hover
+// der Rail-Symbole passte. Beides faellt damit weg.
+$sidebar-toggle-hover-background-color: var(--qb-surface-sunken) !default;
+$sidebar-toggle-hover-border-radius: var(--qb-radius-control) !default;

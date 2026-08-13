@@ -3,7 +3,10 @@
 
 // TODO: Farben achten!
 $profile-menu-background-color: var(--qb-surface-overlay) !default;
-$profile-menu-top-item-background-color: var(--qb-surface-overlay) !default;
+// Transparent, damit die Kopfleistenflaeche durchscheint. Die Anwendung hat
+// das bisher mit `.rz-header .rz-profile-menu { ... !important }` in
+// components.css erzwungen -- der Token kann es selbst.
+$profile-menu-top-item-background-color: transparent !default;
 $profile-menu-border: var(--rz-border-base-300) !default;
 // Der Eintrag im Profilmenü ist 32 px hoch, also genauso hoch wie die
 // `.iconbtn` des Prototyps daneben. Mit 2 × 8 px Polster wurde die Leiste
