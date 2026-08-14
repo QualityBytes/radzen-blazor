@@ -14,6 +14,51 @@
 // im Browser zeigt es.
 
 // ═══════════════════════════════════════════════════════════
+//  Fokusring
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 23 – globale :focus-visible-Regel
+// Grundlage Kapitel 9.9, zweimal als MUSS: "Der Fokus ist ein 2 px Rahmen in
+// Interaktionsfarbe. Er wird niemals entfernt." Der Prototyp führt dieselbe
+// Regel global:
+//   :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px;
+//                    border-radius: 2px }
+//
+// Warum als Patch: Radzen hat **keine** globale Fokusregel. Seine
+// Fokusregeln hängen sämtlich an einer Komponentenklasse, und jede liest
+// brav ihren Token — deshalb war der Ring an Radzens Feldern und Knöpfen
+// schon vorher richtig (gemessen mit echten Tab-Anschlägen: Textfeld
+// 2 px #1A86B0 bei Abstand −1, Knopf dasselbe bei +1). Es fehlt kein Wert,
+// es fehlt die Regel für alles, was Radzen nicht selbst stylt.
+//
+// Ohne sie fielen genau diese Elemente auf den Browser-Ring zurück
+// (gemessen "auto 1px rgb(229,151,0)", also weder 2 px noch Markenfarbe):
+// unsere eigene Dichte-Pille, unsere eigenen <a>, und der fokussierbare
+// Karussell-Rahmen. Sie sind der Grund für diesen Patch.
+//
+// Die Regel steht bewusst ganz oben und mit der kleinstmöglichen
+// Spezifität (0,1,0): jede Komponentenregel schlägt sie und behält ihren
+// eigenen Abstand — die Feldregel etwa ihren Abstand −1 px, damit der Ring
+// innen auf der Feldkante liegt und das Formularraster nicht springt
+// (qb/tokens/_input.scss). Diese Regel füllt nur die Lücken.
+//
+// **border-radius bewusst nicht übernommen.** Der Prototyp setzt in
+// derselben Regel `border-radius: 2px`; dort ist das folgenlos, weil bei ihm
+// nichts Rundes fokussierbar ist. Bei uns schlüge es die Radien der Bauteile:
+// der Profilknopf hat gemessen 40 px und würde beim Fokussieren eckig. Der
+// Ring folgt ohne die Zeile dem Radius, den das Bauteil ohnehin aus
+// --qb-radius-* hat — das ist die Absicht der Prototyp-Zeile, ohne ihren
+// Nebeneffekt. Entschieden mit Raúl am 2026-08-14.
+//
+// TODO: Upstream-Kandidat – eine globale :focus-visible-Regel im Theme,
+//       damit App-eigenes Markup denselben Ring bekommt wie die Bauteile.
+:focus-visible {
+  outline: var(--rz-outline-focus);
+  outline-offset: var(--rz-outline-offset);
+}
+
+
+// ═══════════════════════════════════════════════════════════
 //  Severity-Varianten: Rahmen und Text aus der accent-Rampe
 // ═══════════════════════════════════════════════════════════
 
@@ -318,8 +363,19 @@
 // folgen weiter der Dichte.
 //
 // Bewusst NICHT uebernommen: `input:focus { outline: none }` aus dem
-// Prototyp. Kapitel 9.9 nennt den Fokusring zweimal als MUSS, „wird niemals
-// entfernt" -- das schlaegt das Prototyp-Detail.
+// Prototyp. **Die früher hier stehende Begründung war falsch** — sie lautete,
+// die Grundlage schlage das Prototyp-Detail. Das ist kein Konflikt zweier
+// Vorgaben: der Prototyp führt dieselbe Fokusregel selbst global
+// (`:focus-visible`, siehe Patch 23), diese drei `outline: none` sind seine
+// eigenen lokalen Ausnahmen davon.
+//
+// Die Abweichung bleibt, aber mit einer benennbaren Regel statt eines
+// erfundenen Vorgabenkonflikts: **WCAG 2.4.7 Focus Visible**. Der Prototyp
+// ersetzt den Ring durch einen Wechsel der 1-px-Rahmenfarbe; das ist bei
+// Tastaturbedienung keine gleichwertige Rückmeldung. Hier ist der Prototyp
+// fehlerhaft. Entschieden mit Raúl am 2026-08-14, zusammen mit den beiden
+// anderen Stellen (Maskenmenü-Suche, Zelleneingabe), die es bei uns noch
+// nicht gibt.
 //
 // TODO: Upstream-Kandidat – $grid-filter-row-background-color,
 //       $grid-filter-input-height.
