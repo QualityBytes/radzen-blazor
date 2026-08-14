@@ -264,6 +264,7 @@
   --qb-density-group-gap: #{$qb-density-group-gap};
   --qb-density-row-height: #{$qb-density-row-height};
   --qb-density-font-size: #{$qb-density-font-size};
+  --qb-density-grid-font-size: #{$qb-density-grid-font-size};
 }
 
 /* ── Dichte · die beiden anderen Stufen ─────────────────
@@ -279,6 +280,7 @@
   --qb-density-group-gap: #{$qb-density-comfort-group-gap};
   --qb-density-row-height: #{$qb-density-comfort-row-height};
   --qb-density-font-size: #{$qb-density-comfort-font-size};
+  --qb-density-grid-font-size: #{$qb-density-comfort-grid-font-size};
 }
 
 :root[data-density='ultra'] {
@@ -287,4 +289,5 @@
   --qb-density-group-gap: #{$qb-density-ultra-group-gap};
   --qb-density-row-height: #{$qb-density-ultra-row-height};
   --qb-density-font-size: #{$qb-density-ultra-font-size};
+  --qb-density-grid-font-size: #{$qb-density-ultra-grid-font-size};
 }

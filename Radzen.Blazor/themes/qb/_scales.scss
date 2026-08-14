@@ -256,12 +256,30 @@ $qb-font-mono: 'Consolas', 'Courier New', monospace !default;
 //   müssen — es sagt aber nichts über halbe Pixel. Ohne Entscheidung bleibt
 //   der Wert, wie er ist.
 
+// ── Die Zellschrift der Listen ist eine eigene Stufe ───
+// Der Prototyp gibt der Liste dieselbe Schrift wie dem Formular
+// (`table.lst { font-size: 14px }`, die Zelle erbt). Entschieden mit Raúl am
+// 2026-08-14: eine Liste ist dichter zu lesen als ein Formular und bekommt
+// deshalb eine eigene Leiter, eine Stufe unter der Formularschrift.
+//
+// Die Kopfzelle bleibt davon unberührt: sie steht fest auf 11 px
+// (`$grid-header-font-size`), wie im Prototyp, und folgt der Dichte nicht.
+// Kompakt bleibt deshalb bei 13 und nicht bei 12 px — sonst lägen Inhalt und
+// Beschriftung nur 1 px auseinander, und „Practical UI" Kapitel 4 verlangt,
+// dass das Wichtigere prominenter aussieht. Der Inhalt der Zelle ist
+// wichtiger als ihre Überschrift.
+//
+// Bewusst als eigener Token und nicht als Festwert: sonst würde der
+// Dichteschalter die Tabellenschrift nicht mehr ändern, und Leitsatz 7 sagt
+// „Dichte gehört dem Benutzer".
+
 // ── Kompakt (Standard) ─────────────────────────────────
 $qb-density-field-height: 1.875rem !default;    // 30 px
 $qb-density-gap-y:        0.75rem !default;     // 12 px  (Prototyp 13 → Raster)
 $qb-density-group-gap:    1.5rem !default;      // 24 px
 $qb-density-row-height:   2rem !default;        // 32 px  (Prototyp 33 → Raster)
 $qb-density-font-size:    0.875rem !default;    // 14 px
+$qb-density-grid-font-size: 0.8125rem !default; // 13 px
 
 // ── Komfort ────────────────────────────────────────────
 $qb-density-comfort-field-height: 2.125rem !default;   // 34 px
@@ -269,6 +287,7 @@ $qb-density-comfort-gap-y:        1rem !default;       // 16 px  (Prototyp 17 �
 $qb-density-comfort-group-gap:    2rem !default;       // 32 px
 $qb-density-comfort-row-height:   2.25rem !default;    // 36 px  (Prototyp 38 → Raster)
 $qb-density-comfort-font-size:    0.875rem !default;   // 14 px
+$qb-density-comfort-grid-font-size: 0.875rem !default; // 14 px
 
 // ── Ultra ──────────────────────────────────────────────
 $qb-density-ultra-field-height: 1.625rem !default;     // 26 px
@@ -276,6 +295,7 @@ $qb-density-ultra-gap-y:        0.5rem !default;       //  8 px  (Prototyp 7 →
 $qb-density-ultra-group-gap:    1rem !default;         // 16 px  (Prototyp 14 → Raster)
 $qb-density-ultra-row-height:   1.75rem !default;      // 28 px  (Prototyp 27 → Raster)
 $qb-density-ultra-font-size:    0.8125rem !default;    // 13 px  (Prototyp 12,5 — offen)
+$qb-density-ultra-grid-font-size: 0.75rem !default;    // 12 px
 
 // ═══════════════════════════════════════════════════════════
 //  Breakpoints

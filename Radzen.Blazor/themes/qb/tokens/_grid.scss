@@ -48,6 +48,19 @@ $grid-header-title-padding-inline: 0 !default;
 // Grid - Row
 // TODO: Farbe fürs Hovern?
 $grid-cell-color: var(--qb-text) !default;
+
+// Schriftgröße der Datenzelle. Upstream steht sie auf var(--rz-body-font-size),
+// also auf der Formularschrift — der Prototyp macht es genauso
+// (`table.lst { font-size: 14px }`, die Zelle erbt).
+//
+// Entschieden mit Raúl am 2026-08-14: eine Liste wird dichter gelesen als ein
+// Formular und bekommt eine eigene Stufe der Dichteleiter, 13/14/12 px. Kein
+// Festwert, damit der Dichteschalter sie weiter mitnimmt (Leitsatz 7).
+// Herleitung und der Grund für die 13 statt 12 im Kompakt stehen in
+// qb/_scales.scss.
+//
+// Die Kopfzelle bleibt bei ihren festen 11 px, siehe $grid-header-font-size.
+$grid-cell-font-size: var(--qb-density-grid-font-size) !default;
 $grid-cell-border: 1px solid var(--qb-surface-border) !default;
 $grid-bottom-cell-border: 1px solid var(--qb-surface-border) !default; 
 $grid-right-cell-border: none !default;
