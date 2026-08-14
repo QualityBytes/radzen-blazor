@@ -128,6 +128,32 @@
 
 
 // ═══════════════════════════════════════════════════════════
+//  Symbolknopf der Kopfleiste
+// ═══════════════════════════════════════════════════════════
+
+// [B] Patch 24 – Ruheradius des Seitenleisten-Umschalters
+// Kompakt-Konzept v3: `.iconbtn { border-radius: 2px }` — und der Burger ist
+// im Prototyp ein `.iconbtn` wie die übrigen Werkzeuge der Kopfleiste.
+//
+// Warum als Patch: Radzen hat für diese Komponente **nur** einen Hover-Radius
+// (`$sidebar-toggle-hover-border-radius`, components/blazor/_sidebar-toggle.scss
+// Zeile 10) und keinen für den Ruhezustand. qb/tokens/_sidebar-toggle.scss
+// belegt den Hover-Token korrekt mit --qb-radius-control; gemessen war der
+// Ruhezustand trotzdem 0, weil ihn niemand setzt. Der Knopf wurde also erst
+// beim Überfahren eckig-gerundet — ein sichtbarer Sprung.
+//
+// Die übrigen Symbolknöpfe der Kopfleiste sind kein Radzen-Bauteil mehr,
+// sondern das eigene IconButton (D3.Web); dort steht derselbe Radius als
+// --qb-radius-control.
+//
+// TODO: Upstream-Kandidat – $sidebar-toggle-border-radius analog zum
+//       vorhandenen $sidebar-toggle-hover-border-radius.
+.rz-sidebar-toggle {
+  border-radius: var(--qb-radius-control);
+}
+
+
+// ═══════════════════════════════════════════════════════════
 //  Karte
 // ═══════════════════════════════════════════════════════════
 
