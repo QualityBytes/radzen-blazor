@@ -161,29 +161,69 @@ $qb-font-mono: 'Consolas', 'Courier New', monospace !default;
 // Standard ist Kompakt. Die beiden anderen Stufen hängen an einem
 // Attribut am Wurzelelement (data-density), parallel zu data-theme.
 //
-// Ultra bleibt dem Desktop vorbehalten: 1,75 rem Zeilenhöhe ist auf dem
+// Ultra bleibt dem Desktop vorbehalten: 1,6875 rem Zeilenhöhe ist auf dem
 // Touchgerät zu klein.
+//
+// ── Verhältnis zum Prototyp ────────────────────────────
+// Die Leiter stammt aus dem Kompakt-Konzept v3 (`--fh`, `--gapy`, `--fgtop`,
+// `--rowh` in `:root`, `body.comfort`, `body.ultra`). Die geltende Regel,
+// entschieden mit Raúl am 2026-08-14:
+//
+//   **Senkrechte Abstände liegen auf dem 4-px-Raster, Höhen kommen
+//   unverändert aus dem Prototyp.**
+//
+// Sie deckt sich mit „Practical UI" Kapitel 4: die Abstandsskala regelt
+// Abstände; Höhen entstehen aus Inhalt und Innenabstand und gehören nicht
+// auf das Raster.
+//
+// Welche Rolle was ist, steht im Prototyp selbst: `--gapy` ist der `gap` des
+// Formularrasters, `--fgtop` der `margin` über einer Gruppenüberschrift —
+// beides Abstände. `--fh` und `--rowh` sind `height`.
+//
+// Danach weichen vier Werte vom Prototyp ab, alle in derselben Richtung und
+// alle mit derselben Begründung:
+//
+//   `--gapy`   13 → 12 px, 17 → 16 px, 7 → 8 px
+//   `--fgtop`  14 → 16 px  (nur Ultra; 24 und 32 liegen schon auf dem Raster)
+//
+// Alle Höhen stehen unverändert so im Prototyp. `--fh` (30/34/26) und
+// `--rowh` (33/38/27) liegen neben dem 4-px-Raster; das ist die Vorgabe und
+// keine Nachlässigkeit — dieselbe Lage wie bei der Kopfleiste (46 px, siehe
+// oben).
+//
+// **Vorher war der Bestand anders, und die Begründung beschrieb ihn nicht.**
+// Gerundet war zusätzlich `--rowh` (33 → 32 und 27 → 28), während 38 stehen
+// blieb; `--fgtop` im Ultra stand prototypgetreu auf 14 und damit neben dem
+// Raster. Von den sechs Abweichungen waren zwei vermerkt, vier nicht, und
+// „auf das 4-px-Raster gerundet" erklärte nur die Hälfte — es war keine
+// Regel, sondern eine Reihe von Einzelfällen. Die Zeilenhöhen sind auf die
+// Prototypwerte zurückgesetzt, `--fgtop` im Ultra auf das Raster gebracht.
+//
+// ⚠ Offen, weil die Regel ihn nicht abdeckt: die **Schriftgröße** der Stufe
+//   Ultra. Der Prototyp nennt 12,5 px, hier stehen 13 px. Schriftgröße ist
+//   weder Abstand noch Höhe — die Regel oben sagt dazu nichts, und ohne
+//   Entscheidung wird der Wert nicht angefasst.
 
 // ── Kompakt (Standard) ─────────────────────────────────
-$qb-density-field-height: 1.875rem !default;   // 30 px
-$qb-density-gap-y:        0.75rem !default;    // 12 px
-$qb-density-group-gap:    1.5rem !default;     // 24 px
-$qb-density-row-height:   2rem !default;       // 32 px
-$qb-density-font-size:    0.875rem !default;   // 14 px
+$qb-density-field-height: 1.875rem !default;    // 30 px
+$qb-density-gap-y:        0.75rem !default;     // 12 px  (Prototyp 13 → Raster)
+$qb-density-group-gap:    1.5rem !default;      // 24 px
+$qb-density-row-height:   2.0625rem !default;   // 33 px
+$qb-density-font-size:    0.875rem !default;    // 14 px
 
 // ── Komfort ────────────────────────────────────────────
-$qb-density-comfort-field-height: 2.125rem !default;
-$qb-density-comfort-gap-y:        1rem !default;
-$qb-density-comfort-group-gap:    2rem !default;
-$qb-density-comfort-row-height:   2.375rem !default;
-$qb-density-comfort-font-size:    0.875rem !default;
+$qb-density-comfort-field-height: 2.125rem !default;   // 34 px
+$qb-density-comfort-gap-y:        1rem !default;       // 16 px  (Prototyp 17 → Raster)
+$qb-density-comfort-group-gap:    2rem !default;       // 32 px
+$qb-density-comfort-row-height:   2.375rem !default;   // 38 px
+$qb-density-comfort-font-size:    0.875rem !default;   // 14 px
 
 // ── Ultra ──────────────────────────────────────────────
-$qb-density-ultra-field-height: 1.625rem !default;
-$qb-density-ultra-gap-y:        0.5rem !default;
-$qb-density-ultra-group-gap:    0.875rem !default;
-$qb-density-ultra-row-height:   1.75rem !default;
-$qb-density-ultra-font-size:    0.8125rem !default;
+$qb-density-ultra-field-height: 1.625rem !default;     // 26 px
+$qb-density-ultra-gap-y:        0.5rem !default;       //  8 px  (Prototyp 7 → Raster)
+$qb-density-ultra-group-gap:    1rem !default;         // 16 px  (Prototyp 14 → Raster)
+$qb-density-ultra-row-height:   1.6875rem !default;    // 27 px
+$qb-density-ultra-font-size:    0.8125rem !default;    // 13 px  (Prototyp 12,5 — offen)
 
 // ═══════════════════════════════════════════════════════════
 //  Breakpoints
