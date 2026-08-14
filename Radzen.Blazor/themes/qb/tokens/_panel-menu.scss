@@ -56,9 +56,11 @@ $panel-menu-item-3rd-level-active-color: var(--qb-interactive-strong) !default;
 $panel-menu-item-3rd-level-active-background-color: var(--qb-interactive-background) !default;
 // Symbol 16 px und 9 px Abstand zum Text, wie `.sb-item svg` und der
 // `gap: 9px` des Prototyps. Vorher 24 px und 12 px.
-$panel-menu-icon-width: 1rem !default;
-$panel-menu-icon-height: 1rem !default;
-$panel-menu-icon-font-size: 1rem !default;
+// Die 16 px standen hier als 1rem; seit die Symbolskala existiert, sind sie
+// deren Stufe md — wertgleich, aber aus einer Quelle (qb/_scales.scss).
+$panel-menu-icon-width: var(--qb-icon-md) !default;
+$panel-menu-icon-height: var(--qb-icon-md) !default;
+$panel-menu-icon-font-size: var(--qb-icon-md) !default;
 $panel-menu-icon-color: var(--qb-text-muted) !default;
 $panel-menu-icon-margin-inline: 0 0.5625rem !default;   // 9 px
 $panel-menu-icon-2nd-level-margin-inline: -2rem 0.75rem !default;

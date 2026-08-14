@@ -1,5 +1,20 @@
 // QualityBytes – Icon
 // Überschreibt die !default-Werte aus components/blazor/_icons.scss.
 
-$rz-icon-size: 1.5rem !default;
+// Radzens Vorgabe ist 1.5rem (24 px). Dieser Wert kommt im Kompakt-Konzept v3
+// an keiner Stelle vor — der Prototyp bewegt sich zwischen 10 und 18 px und
+// wählt den Grad nach der Schrift daneben („Practical UI" Kapitel 8:
+// „scale the icon to roughly the text's size").
+//
+// Hier steht deshalb die mittlere Stufe der Symbolskala als Vorgabewert; wo
+// der Prototyp eine andere Stufe nennt, belegt der Kontext --rz-icon-size
+// selbst um (Symbolknopf der Kopfleiste lg, Listenzeile sm). Die Skala und
+// die Zuordnung stehen in qb/_scales.scss.
+//
+// Gemessen vor der Umstellung: Rail und Umschalter waren mit 16 bzw. 18 px
+// schon richtig, aber je einzeln von Hand gesetzt; Knopfsymbole, Zeilensymbol
+// der Liste und die Maskenkopfzeile standen auf Radzens 24 px. In der Stufe
+// Ultra hielt die Datenzeile dadurch ihre Höhe nicht: das 24-px-Symbol der
+// Aktionsspalte drückte sie auf 29,56 px statt der 27 px aus dem Token.
+$rz-icon-size: $qb-icon-md !default;
 $rz-icon-optical-size: 40 !default;

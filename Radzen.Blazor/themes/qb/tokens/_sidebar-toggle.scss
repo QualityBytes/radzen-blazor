@@ -8,8 +8,10 @@
 // Umschalter das höchste Element der Kopfleiste — er hat sie auf 51 px
 // aufgedrückt, obwohl Kapitel 9.1 46 verlangt (gemessen).
 // 18 + 2 × 7 = 32.
-$sidebar-toggle-icon-width: 1.125rem !default;    // 18 px
-$sidebar-toggle-icon-height: 1.125rem !default;   // 18 px
+// Der Wert stand hier als 1.125rem; seit die Symbolskala existiert, ist er
+// deren Stufe lg — wertgleich, aber aus einer Quelle (qb/_scales.scss).
+$sidebar-toggle-icon-width: var(--qb-icon-lg) !default;
+$sidebar-toggle-icon-height: var(--qb-icon-lg) !default;
 $sidebar-toggle-padding: 0.4375rem !default;      // 7 px
 
 $sidebar-toggle-border: none !default;

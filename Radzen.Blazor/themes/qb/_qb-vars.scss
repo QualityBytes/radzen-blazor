@@ -221,6 +221,15 @@
      sie mit, damit sie nicht auseinanderlaufen. */
   --qb-header-height: #{$qb-header-height};
 
+  /* ── Symbolgrade ──────────────────────────────────────
+     Drei Stufen, nach Kontext gewählt — nicht nach Dichte, der Prototyp
+     staffelt Symbole ebenfalls nicht nach Dichte. Begründung und Herkunft
+     der Werte in qb/_scales.scss. Die Trefferfläche ist davon unabhängig:
+     die Glyphe darf klein sein, der Knopf um sie herum nicht. */
+  --qb-icon-sm: #{$qb-icon-sm};
+  --qb-icon-md: #{$qb-icon-md};
+  --qb-icon-lg: #{$qb-icon-lg};
+
   /* ── Radien, Flächen, Bewegung ────────────────────────── */
   --qb-radius-card: #{$qb-radius-card};
   --qb-radius-control: #{$qb-radius-control};

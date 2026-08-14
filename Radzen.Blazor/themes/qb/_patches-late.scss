@@ -206,11 +206,25 @@
 
 // Tabellenzeilen. Der Prototyp setzt die Hoehe auf die Zelle, nicht auf die
 // Zeile: eine <tr> ignoriert height, wenn die Zellen groesser sind.
+//
+// Der Symbolgrad gehoert mit in dieselbe Regel, weil er dieselbe Frage
+// beantwortet: `height` am `<td>` ist eine **Mindesthoehe**, kein Deckel.
+// Radzens Vorgabe von 24 px hat die Stufe Ultra deshalb aufgedrueckt --
+// gemessen 29,56 px statt 28, verursacht vom Symbol der Aktionsspalte. Der
+// Prototyp benutzt in der Liste die kleinsten Symbole der Anwendung
+// (`.rowopen` 15 px, `.listbar .search svg` 15 px), auf der Symbolskala die
+// Stufe sm. Umbelegt wird der Token, nicht das Symbol -- so folgen Glyphe,
+// Kasten und Zeilenhoehe weiter einer Quelle.
+//
+// Die Trefferflaeche bleibt unberuehrt: sie gehoert dem Knopf um das Symbol,
+// nicht der Glyphe ("Practical UI" Kapitel 8; WCAG 2.2 verlangt 24 x 24 px
+// fuer das Ziel).
 .rz-data-grid .rz-data-row > td,
 .rz-datatable-data > tr > td,
 .rz-grid-table > tbody > tr > td {
   height: var(--qb-density-row-height);
   padding-block: 0;
+  --rz-icon-size: var(--qb-icon-sm);
 }
 
 // Senkrechter Rasterabstand im Formular.
