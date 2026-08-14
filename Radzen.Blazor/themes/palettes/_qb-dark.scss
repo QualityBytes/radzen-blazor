@@ -183,6 +183,9 @@ $teal-fill-200:   #1974A833 !default;
 $text-strong:      $grey-dark-1000 !default;
 $text-weak:        $grey-dark-700 !default;
 $text-brand:       $brand-accent-1000 !default;
+// Siehe palettes/_qb.scss: zwei Rollen, ein Wert. Der Prototyp nennt beide
+// --text-3 (dunkel #6B7D89).
+$text-subtle:      $grey-dark-300 !default;
 $text-disabled:    $grey-dark-300 !default;
 $text-error:       $red-accent-1000 !default;
 $text-warning:     $amber-accent-1000 !default;

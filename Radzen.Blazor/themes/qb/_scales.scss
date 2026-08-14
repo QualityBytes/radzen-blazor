@@ -250,11 +250,12 @@ $qb-font-mono: 'Consolas', 'Courier New', monospace !default;
 // Schnitts. Beide Male war der Fehler derselbe: eine Regel notiert, bevor
 // sie gegen alle Werte derselben Art geprüft war.
 //
-// ⚠ Offen, weil keine der beiden Regeln ihn abdeckt: die **Schriftgröße** der
-//   Stufe Ultra. Der Prototyp nennt 12,5 px, hier stehen 13 px. Kapitel 5
-//   sagt ausdrücklich, dass Schriftgrößen *nicht* durch 4 teilbar sein
-//   müssen — es sagt aber nichts über halbe Pixel. Ohne Entscheidung bleibt
-//   der Wert, wie er ist.
+// **Die Schriftgröße der Stufe Ultra** (Prototyp 12,5 px, hier 13) ist damit
+// ebenfalls geklärt, und zwar durch dieselbe Fertigkeit, nur eine Zeile
+// weiter: „Round resulting font sizes to whole numbers (messy decimals are
+// expected from the ratio math)." Ein halber Pixel ist genau der Rest, den
+// die Skalenrechnung übrig lässt, und den rundet man weg. **13 px bleibt**,
+// hier ist der Prototyp falsch. Entschieden mit Raúl am 2026-08-14.
 
 // ── Die Zellschrift der Listen ist eine eigene Stufe ───
 // Der Prototyp gibt der Liste dieselbe Schrift wie dem Formular

@@ -178,7 +178,8 @@ $background-sunken:    $qb-neutral-200;   // Hover, Inputs
 $fill-hover:           $qb-neutral-200;
 $stroke-weak:          $qb-neutral-300;   // Trennlinie
 $stroke-strong:        $qb-neutral-400;   // Feldrahmen
-$text-disabled:        $qb-neutral-600;
+$text-subtle:          $qb-neutral-600;   // --text-3, zurueckgenommen aber bedienbar
+$text-disabled:        $qb-neutral-600;   // --text-3, nicht bedienbar
 $text-weak:            $qb-neutral-700;
 $text-strong:          $qb-neutral-900;
 

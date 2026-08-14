@@ -63,7 +63,10 @@ $input-disabled-background-color: var(--qb-surface-border) !default;
 $input-disabled-color: var(--qb-text) !default;
 $input-disabled-border-block-end: 1px solid var(--qb-border-strong) !default;
 
-$input-placeholder-color: var(--qb-text-muted) !default;
+// Prototyp: `.field input::placeholder { color: var(--text-3) }`. Stand hier
+// auf --qb-text-muted (--text-2, eine Stufe zu dunkel), weil es für --text-3
+// keine Rolle gab; seit 2026-08-14 gibt es --qb-text-subtle.
+$input-placeholder-color: var(--qb-text-subtle) !default;
 $input-shadow: none !default;
 $input-focus-shadow: none !default;
 $input-transition: all 0.2s ease, width 0, height 0 !default;

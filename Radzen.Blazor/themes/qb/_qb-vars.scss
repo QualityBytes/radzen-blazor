@@ -69,9 +69,16 @@
   --qb-neutral-dark: #{$qb-neutral-dark};
   --qb-neutral-darker: #{$qb-neutral-darker};
 
-  /* ── Text ────────────────────────────────────────────── */
+  /* ── Text ──────────────────────────────────────────────
+     Vier Stufen, drei davon sichtbar verschieden. `subtle` und `disabled`
+     tragen denselben Wert — der Prototyp benutzt für beides --text-3 —, sind
+     aber getrennte Rollen: `subtle` ist zurückgenommener, *bedienbarer* Text
+     (Platzhalter, Zähler, Zeitstempel, Symbol im Löschknopf), `disabled` ist
+     Nichtbedienbares. Wer den Kontrast einer davon anhebt, soll die andere
+     nicht mitziehen. */
   --qb-text: #{$text-strong};
   --qb-text-muted: #{$text-weak};
+  --qb-text-subtle: #{$text-subtle};
   --qb-text-disabled: #{$text-disabled};
 
   /* ── Marke ────────────────────────────────────────────

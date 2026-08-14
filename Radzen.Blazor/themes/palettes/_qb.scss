@@ -178,6 +178,13 @@ $yellow-solid-1000: #FFEB00 !default;           // HSB(55, 100, 100) – Sterne,
 $text-strong:      $grey-light-1000 !default;      // primärer Text (Überschriften, Fließtext)
 $text-weak:        $grey-light-700 !default;       // sekundärer Text
 $text-brand:       $brand-accent-1000 !default;     // Textlinks, interaktive Elemente
+// Zurückgenommener, aber bedienbarer Text: Platzhalter, Zähler, Zeitstempel,
+// das Symbol im Löschknopf. Der Prototyp führt ihn als --text-3 und benutzt
+// denselben Ton auch für Deaktiviertes ($text-disabled unten) — zwei Rollen,
+// ein Wert. Getrennt, weil ein Token namens "disabled" an einem bedienbaren
+// Element den nächsten Leser in die Irre führt und weil die beiden Rollen
+// auseinanderlaufen dürfen, sobald jemand den Kontrast einer davon anhebt.
+$text-subtle:      $grey-light-100 !default;       // zurückgenommener Text
 $text-disabled:    $grey-light-100 !default;       // deaktivierter Text
 $text-error:       $red-accent-1000 !default;       // Fehler-Text
 $text-warning:     $amber-accent-1000 !default;     // Warnungs-Text
